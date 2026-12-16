@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.74</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.75</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -502,6 +502,7 @@ function contact(c,P,k){
     if(mode==='shin'||mode==='top'){var bk=d.up.clone();bk.y=0;bk.normalize();off.set(-bk.x*14,0,-bk.z*14)} // 腳背貼地
     tip.copy(E).add(off);
   });
+  (c.toef||[]).forEach(function(n){var E=j['f'+n],t=j['t'+n];if(E&&t)t.set(E.x,E.y-1,E.z+14)}); // 腳尖朝正前方（側弓步等）
 }
 function prep(id){
   var c=POSE[id];if(c._ok)return c;
@@ -1652,7 +1653,7 @@ V('bss',S({ll:[[24,4],[-8,4]],rl:[[-22,4],[-92,4]]}),S({ll:[[84,4],[-12,4]],rl:[
 V('rlunge',S(),S({ll:[[86,4],[0,4]],rl:[[-6,4],[-90,4]]}),{pin:'fl',az:70,hl:['quad','glute']});
 V('flunge',S({ra:[[35,12],[95,8]]}),S({rl:[[82,6],[-4,6]],ll:[[-38,8],[-66,8]],lean:14,ra:[[82,8],[92,6]],la:[[-50,30],[-62,30]]}),{pin:'fl',az:70,hl:['quad','glute']});
 V('squat',S({legs:[[0,9],[0,8]],arms:[[22,14],[135,-22]]}),S({legs:[[92,15],[-34,2]],lean:34,arms:[[48,14],[145,-22]]}),{pin:'fr',az:55,p:[['ball','wl','wr',10]],hl:['quad','glute']});
-V('slunge',S({legs:[[0,16],[0,15]],arms:[[30,10],[125,-30]]}),S({ll:[[62,42],[-30,18]],rl:[[12,44],[12,44]],lean:30,arms:[[55,10],[125,-30]]}),{pin:'fr',az:18,hl:['glute','add','quad']});
+V('slunge',S({legs:[[0,16],[0,15]],arms:[[30,10],[125,-30]]}),S({ll:[[80,42],[-36,18]],rl:[[12,54],[12,54]],lean:30,arms:[[55,10],[125,-30]]}),{pin:'fr',az:18,toef:['l','r'],hl:['glute','add','quad']});
 V('rdl',S({arms:[[0,6],[0,4]]}),S({ll:[[14,3],[-6,3]],rl:[[-82,3],[-82,3]],lean:82,arms:[[0,6],[0,4]]}),{pin:'fl',az:75,p:[['wt','wr']],hl:['ham','glute']});
 V('bridge1',S({ll:[[45,6],[-70,6]],rl:[[45,6],[45,6]],arms:[[0,15],[0,15]],pitch:-90}),S({ll:[[-4,6],[-112,6]],rl:[[-4,6],[-4,6]],arms:[[-24,15],[-24,15]],pitch:-114}),{pin:'fl',az:75,hl:['glute','ham']});
 V('stepdown',S({rl:[[20,4],[6,4]],arms:[[40,10],[70,6]]}),S({ll:[[58,3],[-32,3]],rl:[[30,4],[20,4]],lean:22,arms:[[60,10],[80,6]]}),{pin:'fl',ground:'fl',h:32,az:60,p:[['under','fl']],hl:['quad','glute']});
