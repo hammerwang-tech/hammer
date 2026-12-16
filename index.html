@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.00</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.01</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2100,7 +2100,7 @@ V('supbk',S({legs:[[-2,4],[-10,3]],arms:[[30,28],[190,-12]],pitch:90,lean:-3}),S
 mm('cobra','眼鏡蛇伸展','伸展','腹直肌、腹部前側（拉長）',['趴姿，雙手放在肩膀下方，雙腿伸直、腳背貼地，髖部壓在地上。','慢慢用手把胸口撐起，雙手撐在肩膀前方、手臂撐直，上身約抬到 60 度；肩膀遠離耳朵，頭往後仰、眼睛看斜上方。','髖與骨盆保持貼地，停 20 秒，正常呼吸，覺得腹部前側被拉長，下背不痛才可以做。'],'聳肩、髖離地、下背有刺痛還硬撐、憋氣。');
 V('cobra',S({legs:[[0,3],[0,3]],arms:[[90,3],[96,3]],pitch:90,lean:-36,head:-4}),S({legs:[[0,3],[0,3]],arms:[[133,4],[133,4]],pitch:90,lean:-58,head:-52}),{az:80,pf:[90,90],ground:'hip',h:8,ik:[['wl',4],['wr',4]],dur:4000,st:.04,hold:.7,hl:['abs']});
 var XL=[[-12,6],[-24,-34]];V('lraise',S({legs:[[8,-5],[8,0]],la:XL,ra:XL,pitch:-90}),S({legs:[[60,-5],[60,0]],la:XL,ra:XL,pitch:-90}),{pin:'hip',ground:'hip',h:6,az:80,ik:[['wl',4],['wr',4]],dur:1800,st:.04,hold:.12,hl:['abs','hipflex']});
-var tt=[[90,4],[0,4]],UP=[[90,6],[90,4]];V('deadbug',S({ll:[[12,4],[10,4]],rl:tt,ra:[[174,6],[176,4]],la:UP,pitch:-90}),S({rl:[[12,4],[10,4]],ll:tt,la:[[174,6],[176,4]],ra:UP,pitch:-90}),{M:S({legs:tt,arms:UP,pitch:-90}),az:65,el:28,dur:3600,st:.03,hold:.06,hl:['abs']});
+var tt=[[90,4],[0,4]];V('deadbug',S({legs:tt,arms:[[90,6],[90,4]],pitch:-90}),S({ll:[[12,4],[10,4]],rl:tt,ra:[[174,6],[176,4]],la:[[90,6],[90,4]],pitch:-90}),{az:65,el:28,dur:1800,st:.06,hold:.1,hl:['abs']});
 })();
 // ── 殺球力量：彈力帶／徒手可做的爆發與過頭動作。需放在 more2.js 之後、app.js 之前。
 (function(){
