@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.86</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.87</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1277,6 +1277,7 @@ function footPanel(){
     var r=RT.filter(function(x){return x.id===rid})[0];
     q('#rts').innerHTML=RT.map(function(x){return chip('rt',x.id,x.n,x.id===rid)}).join('');
     q('#rtcard').innerHTML='<p class="mute">'+r.lv+'・做 '+r.work+' 秒、休 '+r.rest+' 秒'+(r.half?'（前 '+r.half+' 秒常速、後 '+(r.work-r.half)+' 秒加快）':'')+(r.sets>1?'、每式 '+r.sets+' 組':'')+'</p><div id="rtnow" style="text-align:center;scroll-margin-top:80px"><div id="rtname" style="font-weight:900;font-size:calc(19px*var(--fs,1))"></div><div id="rtsec" style="font-weight:900;font-size:calc(40px*var(--fs,1));line-height:1.3"></div><div class="row" id="rtctl" style="justify-content:center;margin-bottom:8px" hidden><button type="button" class="btn" id="rtpause" style="min-height:48px;min-width:110px">暫停</button><button type="button" class="btn" id="rtstop" style="min-height:48px;min-width:110px">停止</button></div><div id="rtsave"></div><div id="rtstage"></div></div><button type="button" class="btn" id="rtgo" style="width:100%;min-height:52px">開始整套跟練</button><p class="mute" id="rthint" style="margin-top:10px">點任一動作看示範：</p><div class="row">'+r.items.map(function(id,i){return chip('dr',id,(i+1)+' '+nameOf(id),false)}).join('')+'</div>';
+    if(rid==='r3'){var cb=document.createElement('div');cb.className='card';cb.style.marginTop='10px';cb.innerHTML='<b>用影片檢查我的蹬轉</b><p class="mute" style="margin:4px 0 8px">拍一段自己做蹬轉的影片，App 會量轉體角度、起跳前屈膝、跳躍高度和空中收腳，告訴你哪裡要改。</p><button type="button" class="btn" id="corrgo">選影片檢查</button>';q('#rtcard').appendChild(cb);cb.querySelector('#corrgo').onclick=function(){window.openCorr&&openCorr()}}
     savePanel();
   }
   // 跟練完（或中途停止，但已練超過 1 分鐘）可以儲存這次紀錄
@@ -2119,6 +2120,135 @@ mm('bchest','彈力帶胸前推出','殺球力量','胸大肌、三頭肌、前�
 cq('bchest','press',S({legs:[[10,10],[-8,8]],arms:[[.59,-.66,-.38],[-.7,.18,.68]]}),S({legs:[[16,10],[-12,8]],arms:[[.04,-.14,1],[0,-.14,1]],lean:5}),{az:70,el:10,pin:'fl',ik:[['fl',4],['fr',4]],dur:2400,st:.08,hold:.18,p:[['band','wl','wl',0,0,60],['band','wr','wr',0,0,60]],hl:['chest','tri','delt']});
 mm('pullover','仰臥啞鈴過頭拉','殺球力量','背闊肌、胸大肌、三頭肌長頭、腹肌（穩定肋骨）',['仰躺，雙腳平放屈膝，雙手抱住一個啞鈴（居家用裝水的寶特瓶或書包），手肘微彎固定，手臂伸到胸口正上方。','吸氣，手臂幾乎伸直地往頭後方緩慢放下約 3 秒，感覺背兩側被拉開，肋骨不要往上翹、腰不要離地。','吐氣，用背闊肌和胸把啞鈴拉回胸口上方（約 2 秒）。每組 10–12 下，共 3 組。這個動作模擬殺球時手臂由頭後往前下方揮的拉力。'],'手肘大彎變成三頭伸展；腰拱起離地；啞鈴太重肩膀痛（改用輕的，肩有傷請先問物理治療師）。');
 V('pullover',S({legs:[[45,6],[-70,6]],arms:[[90,6],[92,6]],pitch:-90}),S({legs:[[45,6],[-70,6]],arms:[[170,6],[174,6]],pitch:-90}),{az:80,ik:[['fl',4],['fr',4]],ground:'hip',h:6,dur:5600,st:.06,hold:.16,p:[['wt','wl'],['wt','wr']],hl:['back','chest','tri']});
+})();
+// ── 蹬轉影片檢查：選手機裡的影片 → 在手機上做姿態辨識（不上傳）→ 跟標準範圍比對，給文字回饋
+(function(){
+var MPV='1.4.0',CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV,
+    MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task';
+// 標準範圍（教學影片逐格量測，見 drills.js 蹬轉註解）
+var STD={rot:[115,145],load:[105,150],rise:[12,30],tuck:[0,115],air:[.3,.55]};
+var FPS=15,MAXS=20,lmk=null,busy=false;
+var PAIRS=[[25,26],[27,28],[29,30],[31,32]]; // 膝、踝、腳跟、腳尖：左右標籤跳動時用連續性校正
+var BONES=[[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32]];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(){
+  if(lmk)return Promise.resolve(lmk);
+  return import(CDN+'/vision_bundle.mjs').then(function(V){
+    return V.FilesetResolver.forVisionTasks(CDN+'/wasm').then(function(fs){
+      function mk(dev){return V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:dev},runningMode:'VIDEO',numPoses:1})}
+      return mk('GPU').catch(function(){return mk('CPU')})})}).then(function(l){lmk=l;return l})}
+function seek(v,t){return new Promise(function(res){var done=false;function ok(){if(done)return;done=true;v.removeEventListener('seeked',ok);res()}v.addEventListener('seeked',ok);v.currentTime=t;setTimeout(ok,1500)})}
+function d2(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function ang(a,b,c){var u=[a[0]-b[0],a[1]-b[1],(a[2]||0)-(b[2]||0)],w=[c[0]-b[0],c[1]-b[1],(c[2]||0)-(b[2]||0)],n=Math.hypot(u[0],u[1],u[2])*Math.hypot(w[0],w[1],w[2]);return n?Math.acos(Math.max(-1,Math.min(1,(u[0]*w[0]+u[1]*w[1]+u[2]*w[2])/n)))*180/Math.PI:180}
+function mid(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2]}
+function med(a){var b=a.filter(function(x){return x!=null&&isFinite(x)}).sort(function(x,y){return x-y});return b.length?b[b.length>>1]:null}
+function pct(a,p){var b=a.filter(function(x){return x!=null}).sort(function(x,y){return x-y});return b.length?b[Math.min(b.length-1,Math.floor(p*(b.length-1)))]:null}
+function swapLR(p){if(!p)return p;var q=p.slice();PAIRS.forEach(function(k){q[k[0]]=p[k[1]];q[k[1]]=p[k[0]]});return q}
+
+// 逐格跑辨識，回傳每格 2D 座標（像素）
+function scan(v,onp){
+  var dur=Math.min(v.duration||0,MAXS),cv=document.createElement('canvas'),sc=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));
+  cv.width=Math.round(v.videoWidth*sc);cv.height=Math.round(v.videoHeight*sc);var g=cv.getContext('2d'),out=[],i=0,n=Math.floor(dur*FPS);
+  function step(){
+    if(i>n)return Promise.resolve(out);
+    var t=i/FPS;return seek(v,t).then(function(){g.drawImage(v,0,0,cv.width,cv.height);var r=lmk.detectForVideo(cv,Math.round(t*1000)+1);
+      var L=r&&r.landmarks&&r.landmarks[0],Wd=r&&r.worldLandmarks&&r.worldLandmarks[0];out.push({t:t,p:L?L.map(function(q){return [q.x*v.videoWidth,q.y*v.videoHeight,q.visibility==null?1:q.visibility]}):null,w:Wd?Wd.map(function(q){return [q.x,q.y,q.z]}):null});
+      i++;onp(i/(n+1));return step()})}
+  return step()}
+
+// 分析：轉體、蓄力膝角、跳高、空中收腳、騰空時間
+function analyze(F,hcm){
+  var R={ok:false,msg:[]};
+  // 左右腳標籤連續性校正
+  var prev=null;F.forEach(function(f){if(!f.p)return;if(prev){var a=0,b=0;PAIRS.forEach(function(k){a+=d2(f.p[k[0]],prev[k[0]])+d2(f.p[k[1]],prev[k[1]]);b+=d2(f.p[k[0]],prev[k[1]])+d2(f.p[k[1]],prev[k[0]])});if(b<a*.6){f.p=swapLR(f.p);f.w=swapLR(f.w)}}prev=f.p});
+  var G=F.filter(function(f){return f.p});if(G.length<FPS){R.err='影片裡偵測不到完整的人。請全身入鏡、光線充足再拍一次。';return R}
+  G.forEach(function(f){var p=f.p,sh=mid(p[11],p[12]),hp=mid(p[23],p[24]);f.T=d2(sh,hp);f.hip=hp;
+    f.hw=(p[23][0]-p[24][0])/f.T;f.sw=(p[11][0]-p[12][0])/f.T;var K=f.w||p.map(function(x){return [x[0],x[1],0]});f.kl=ang(K[23],K[25],K[27]);f.kr=ang(K[24],K[26],K[28]);f.al=p[27][1];f.ar=p[28][1];f.leg=d2(hp,mid(p[27],p[28]))});
+  var leg=pct(G.map(function(f){return f.leg}),.8),th=leg*.06;
+  // 騰空：兩腳踝都離開地面（地面＝前後 0.5 秒內腳踝最低的位置，人走動也跟得上）
+  G.forEach(function(f){var gL=-1e9,gR=-1e9;G.forEach(function(e){if(Math.abs(e.t-f.t)<=.5){gL=Math.max(gL,e.al);gR=Math.max(gR,e.ar)}});f.upL=gL-f.al;f.upR=gR-f.ar;f.air=f.upL>th&&f.upR>th});
+  var best=null,s=null;G.forEach(function(f,i){if(f.air){if(s==null)s=i}else if(s!=null){if(!best||i-s>best[1]-best[0])best=[s,i];s=null}});if(s!=null&&(!best||G.length-s>best[1]-best[0]))best=[s,G.length];
+  var i1,i2;
+  if(best&&best[1]-best[0]>=2){i1=best[0];i2=Math.min(best[1],G.length-1)}
+  else{var mi=0;G.forEach(function(f,i){if(f.hip[1]<G[mi].hip[1])mi=i});i1=Math.max(0,mi-2);i2=Math.min(G.length-1,mi+2);R.msg.push(['bad','沒有偵測到雙腳同時離地。蹬轉要用右腳蹬地向上跳起來，再在空中轉體。'])}
+  var t1=G[i1].t,t2=G[i2].t;
+  function win(a,b){return G.filter(function(f){return f.t>=a&&f.t<=b})}
+  var pre=win(t1-.9,t1-.05);if(pre.length<3)pre=G.slice(0,Math.max(3,i1));
+  var post=win(t2,t2+.4);if(!post.length)post=G.slice(i2);
+  // 若起始是面向鏡頭（左髖在畫面右邊），代表左右標籤整組對調
+  var st0=win(Math.max(0,t1-1.6),t1-.45);if(st0.length<3)st0=pre;
+  var s0=med(st0.map(function(f){return f.hw}));
+  if(s0>0){G.forEach(function(f){f.hw=-f.hw;f.sw=-f.sw;var k=f.kl;f.kl=f.kr;f.kr=k;k=f.upL;f.upL=f.upR;f.upR=k});s0=-s0}
+  var W=Math.max(.22,Math.abs(s0),pct(G.map(function(f){return Math.abs(f.hw)}),.95)),WS=Math.max(.35,pct(G.map(function(f){return Math.abs(f.sw)}),.95));
+  function psi(x,w,sg){var a=Math.acos(Math.min(1,Math.abs(x)/w))*180/Math.PI;return (x<0)===(sg<0)?a:180-a}
+  var a0=psi(s0,W,s0),sS=med(st0.map(function(f){return f.sw})),b0=psi(sS,WS,sS);
+  G.forEach(function(f){f.rot=((psi(f.hw,W,s0)-a0)+(psi(f.sw,WS,sS)-b0))/2});
+  var rot=pct(post.map(function(f){return f.rot}),.75);
+  if(Math.abs(s0)/W<.55)R.msg.push(['warn','準備時你不是背對手機，轉體角度可能不準。請側身站好時背對手機再拍。']);
+  var base=med(pre.map(function(f){return f.hip[1]})),top=Math.min.apply(null,win(t1,t2).map(function(f){return f.hip[1]})),cm=hcm*.49/leg;
+  var rise=Math.max(0,(base-top)*cm);
+  var ld=win(t1-.7,t1+.05),load=ld.length?Math.min.apply(null,ld.map(function(f){return Math.min(f.kl,f.kr)})):null;
+  var ai=win(t1,t2),tuck=ai.length?pct(ai.map(function(f){return Math.min(f.kl,f.kr)}),.25):null;
+  var t90=null;G.forEach(function(f){if(t90==null&&f.t>=t1-.1&&f.rot>=90)t90=f.t});
+  R.ok=true;R.v={rot:rot,load:load,rise:rise,tuck:tuck,air:t2-t1,t90:t90==null?null:t90-t1};
+  R.key=[{n:'蓄力最低',f:ld.length?ld.reduce(function(a,b){return Math.min(b.kl,b.kr)<Math.min(a.kl,a.kr)?b:a}):G[i1]},{n:'空中最高',f:ai.length?ai.reduce(function(a,b){return b.hip[1]<a.hip[1]?b:a}):G[i1]},{n:'落地',f:G[i2]}];
+  R.G=G;R.i=[i1,i2];R.series=G.map(function(f){return [f.t-t1,f.rot]});
+  // 文字回饋
+  var M=R.msg,v=R.v,r=Math.round;
+  if(rot<100)M.push(['bad','轉體不夠：約 '+r(rot)+' 度，標準約 115–145 度。左腿在空中往後拉、左手幫忙轉，髖要轉過正面。']);
+  else if(rot<STD.rot[0])M.push(['warn','轉體稍微少：約 '+r(rot)+' 度，標準約 115–145 度。左腿再往後拉一點。']);
+  else if(rot>160)M.push(['warn','轉過頭：約 '+r(rot)+' 度，標準約 115–145 度。落地時胸口大約朝前就好，太多會來不及回位。']);
+  else M.push(['ok','轉體約 '+r(rot)+' 度，在標準範圍（115–145 度）。']);
+  if(load!=null){if(load>160)M.push(['bad','起跳前膝蓋幾乎沒彎：最低約 '+r(load)+' 度，標準約 105–150 度。屈膝才有向上蹬的力量。']);
+    else if(load>150)M.push(['warn','起跳前膝蓋彎得少：約 '+r(load)+' 度，標準約 105–150 度。再屈膝一點，蹬地更有力。']);
+    else if(load<95)M.push(['warn','起跳前蹲太深：約 '+r(load)+' 度，標準約 105–150 度。蹲太深起跳會慢。']);
+    else M.push(['ok','起跳前屈膝約 '+r(load)+' 度，在標準範圍。'])}
+  if(rise<8)M.push(['bad','跳得太低：髖只上升約 '+r(rise)+' 公分，標準約 12–30 公分。用右腳蹬地向上。']);
+  else if(rise>35)M.push(['warn','跳很高：髖上升約 '+r(rise)+' 公分。蹬轉重點在轉，不用跳到最高。']);
+  else M.push(['ok','髖上升約 '+r(rise)+' 公分，在標準範圍（12–30 公分）。']);
+  if(tuck!=null){if(tuck>130)M.push(['bad','空中左腳沒有收起來：膝蓋最多只彎到約 '+r(tuck)+' 度，標準約 95 度左右。左腿要往後拉、收起來。']);
+    else M.push(['ok','空中收腳膝蓋約 '+r(tuck)+' 度。'])}
+  M.push([v.air>=STD.air[0]&&v.air<=STD.air[1]?'ok':'warn','騰空約 '+v.air.toFixed(2)+' 秒（標準約 0.3–0.55 秒）。']);
+  return R}
+
+function draw(cv,v,f){var g=cv.getContext('2d'),s=cv.width/v.videoWidth;g.drawImage(v,0,0,cv.width,cv.height);if(!f||!f.p)return;
+  g.lineWidth=Math.max(2,cv.width/90);g.strokeStyle='#5fe3f0';BONES.forEach(function(b){var a=f.p[b[0]],c=f.p[b[1]];g.beginPath();g.moveTo(a[0]*s,a[1]*s);g.lineTo(c[0]*s,c[1]*s);g.stroke()});
+  [25,26,27,28].forEach(function(k){g.fillStyle=k%2?'#ff9b3d':'#4da3ff';g.beginPath();g.arc(f.p[k][0]*s,f.p[k][1]*s,g.lineWidth*1.4,0,7);g.fill()})}
+function chart(ser){var w=300,h=120,x0=-.6,x1=1.2,X=function(t){return (t-x0)/(x1-x0)*w},Y=function(a){return h-8-(Math.max(-20,Math.min(180,a))+20)/200*(h-16)};
+  var pts=ser.filter(function(p){return p[0]>=x0&&p[0]<=x1&&p[1]!=null}).map(function(p){return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)}).join(' ');
+  return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;display:block" role="img" aria-label="轉體角度隨時間"><rect x="0" y="'+Y(STD.rot[1])+'" width="'+w+'" height="'+(Y(STD.rot[0])-Y(STD.rot[1]))+'" fill="#5fe3f0" opacity=".18"/><line x1="'+X(0)+'" x2="'+X(0)+'" y1="0" y2="'+h+'" stroke="#8aa" stroke-dasharray="3 3"/><line x1="0" x2="'+w+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#567"/><polyline points="'+pts+'" fill="none" stroke="#d8f35a" stroke-width="2.5"/><text x="4" y="'+(Y(STD.rot[1])-3)+'" fill="#9cd" font-size="10">標準 115–145°</text><text x="'+(X(0)+3)+'" y="'+(h-2)+'" fill="#9ab" font-size="10">起跳</text></svg>'}
+
+window.openCorr=function(){
+  var S0=window.S||{},hcm=S0.corrH||165,box=document.getElementById('corr');if(box)box.remove();
+  box=document.createElement('div');box.id='corr';box.setAttribute('role','dialog');box.setAttribute('aria-label','蹬轉影片檢查');
+  box.style.cssText='position:fixed;inset:0;z-index:9999;background:#08101c;color:#e9f3f7;overflow:auto;padding:14px 14px 40px;font-size:15px;line-height:1.55';
+  box.innerHTML='<div style="max-width:560px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;font-size:20px">蹬轉影片檢查</h2><button type="button" class="btn" id="cx" style="min-height:44px">關閉</button></div>'+
+  '<div class="card" style="margin-top:10px"><b>怎麼拍</b><ol style="margin:6px 0 0;padding-left:20px"><li>手機固定不動，放在你<b>正後方</b>約 4–5 公尺，全身入鏡。</li><li>側身準備時<b>背對手機</b>（左肩朝網）。</li><li>做 1 次完整蹬轉，前後各多拍 1 秒。影片 20 秒內。</li></ol><p class="mute" style="margin:6px 0 0">影片只在這支手機上分析，不會上傳。第一次要下載約 10 MB 的辨識模型，需要連網。</p></div>'+
+  '<div class="card"><label>身高（公分，用來換算跳躍高度）<input type="number" id="ch" min="120" max="220" value="'+hcm+'" inputmode="numeric" style="width:90px;margin-left:6px"></label>'+
+  '<p style="margin:10px 0 0"><label class="btn" style="display:inline-flex;align-items:center;min-height:48px;cursor:pointer">選擇影片<input type="file" id="cf" accept="video/*" style="position:absolute;opacity:0;width:1px;height:1px"></label></p><p id="cs" class="mute" style="margin:8px 0 0" aria-live="polite"></p><div id="cbar" style="height:8px;background:#1b2a3a;border-radius:4px;overflow:hidden;margin-top:6px" hidden><div style="height:100%;width:0;background:#5fe3f0"></div></div></div>'+
+  '<div id="cres"></div><video id="cv" playsinline muted style="display:none"></video></div>';
+  document.body.appendChild(box);
+  var q=function(s){return box.querySelector(s)},v=q('#cv'),url=null;
+  q('#cx').onclick=function(){if(url)URL.revokeObjectURL(url);box.remove()};
+  q('#ch').onchange=function(){var x=+this.value;if(x>=120&&x<=220&&window.S){S.corrH=x;try{save()}catch(e){}}};
+  q('#cf').onchange=function(){var file=this.files&&this.files[0];if(!file||busy)return;busy=true;
+    var st=q('#cs'),bar=q('#cbar'),fill=bar.firstChild;q('#cres').innerHTML='';
+    hcm=+q('#ch').value||165;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file);v.src=url;
+    st.textContent='載入辨識模型中…';
+    Promise.all([load(),new Promise(function(res,rej){v.onloadeddata=res;v.onerror=function(){rej(new Error('video'))}})]).then(function(){
+      if(v.duration>MAXS)st.textContent='影片超過 '+MAXS+' 秒，只分析前 '+MAXS+' 秒。';else st.textContent='分析中…';
+      bar.hidden=false;return scan(v,function(p){fill.style.width=Math.round(p*100)+'%'})
+    }).then(function(F){bar.hidden=true;var R=analyze(F,hcm);window.__corrR=R;render(R);st.textContent=R.ok?'分析完成。':'';busy=false},
+    function(e){busy=false;bar.hidden=true;st.textContent=e&&e.message==='video'?'這個影片格式手機無法播放，請換一支影片。':'無法載入辨識模型。請確認有連網；若是在 Claude 裡的網頁預覽開啟，請改用安裝到手機的版本（或 hammerwang-tech.github.io/hammer）。'})};
+  function render(R){var o=q('#cres');
+    if(!R.ok){o.innerHTML='<div class="card"><b>'+esc(R.err)+'</b></div>';return}
+    var ic={ok:['✓','#7be495'],warn:['△','#ffd166'],bad:['✗','#ff7b7b']};
+    o.innerHTML='<div class="card"><b>檢查結果</b><ul style="list-style:none;margin:6px 0 0;padding:0">'+R.msg.map(function(m){return '<li style="display:flex;gap:8px;margin:6px 0"><span style="color:'+ic[m[0]][1]+';font-weight:900;flex:none">'+ic[m[0]][0]+'</span><span>'+esc(m[1])+'</span></li>'}).join('')+'</ul>'+
+      '<p class="mute" style="margin:8px 0 0">單一鏡頭只能估計，角度誤差約 ±15 度，數字看趨勢就好。</p></div>'+
+      '<div class="card"><b>轉體角度（從準備姿勢算起）</b>'+chart(R.series)+'</div>'+
+      '<div class="card"><b>關鍵畫面</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px">'+R.key.map(function(k,i){return '<figure style="margin:0"><canvas data-k="'+i+'" style="width:100%;border-radius:6px;background:#000"></canvas><figcaption class="mute" style="text-align:center;font-size:13px">'+k.n+'</figcaption></figure>'}).join('')+'</div></div>';
+    var cs=o.querySelectorAll('canvas[data-k]'),i=0;(function nx(){if(i>=cs.length)return;var c=cs[i],k=R.key[i];c.width=240;c.height=Math.round(240*v.videoHeight/v.videoWidth);seek(v,k.f.t).then(function(){draw(c,v,k.f);i++;nx()})})()}
+};
 })();
 // ── 資料：週菜單（[動作,組數,次數或秒,休息秒,理由]）
 var WARM=[['skip',1,'3 分鐘',0,'讓身體熱起來'],['wgs',1,'每邊 5 次',0,'活動髖關節和上背的轉動'],['hip',1,'每邊 8 下',0,'喚醒髖部肌肉'],['arm',1,'前後各 10 下',0,'讓肩膀先暖起來'],['pogo',2,'10 下',20,'喚醒小腿的彈性']];
