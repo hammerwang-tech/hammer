@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.72</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.73</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -842,17 +842,17 @@ function faceParts(D,ghost){ // 圓頭微笑臉與圓手掌（座標同人體靜
   var head=new T.Group();ball_(head,C,R,skin);ball_(head,[0,6.35,.14],[.58,.78,.56],skin);
   if(!ghost){
     // 臉部比例（動漫／Q 版準則）：眼睛在頭部中線偏下、間距約一眼寬、鼻省略、嘴小且低、腮紅淡
-    [-1,1].forEach(function(s){var ex=s*.5,ey=7.22;
-      ball_(head,[ex,ey,sz(ex,ey,-.03)],[.25,.3,.08],lm(0xfbfbfd));          // 眼白
-      ball_(head,[ex,ey-.02,sz(ex,ey,.02)],[.19,.25,.06],lm(0x5b3a8c));       // 虹膜
-      ball_(head,[ex,ey-.03,sz(ex,ey,.06)],[.1,.14,.04],lm(0x1a1230));        // 瞳孔
-      ball_(head,[ex+s*.04,ey+.09,sz(ex,ey,.09)],[.07,.09,.03],lm(0xffffff)); // 大亮點
+    [-1,1].forEach(function(s){var ex=s*.36,ey=7.2;
+      ball_(head,[ex,ey,sz(ex,ey,-.03)],[.21,.27,.08],lm(0xfbfbfd));          // 眼白
+      ball_(head,[ex,ey-.02,sz(ex,ey,.02)],[.16,.22,.06],lm(0x5b3a8c));       // 虹膜
+      ball_(head,[ex,ey-.03,sz(ex,ey,.06)],[.085,.12,.04],lm(0x1a1230));        // 瞳孔
+      ball_(head,[ex+s*.04,ey+.09,sz(ex,ey,.09)],[.06,.075,.03],lm(0xffffff)); // 大亮點
       ball_(head,[ex-s*.05,ey-.1,sz(ex,ey,.09)],[.03,.04,.02],lm(0xffffff));  // 小亮點
-      ball_(head,[ex,ey+.27,sz(ex,ey+.27,.0)],[.29,.045,.06],lm(0x241410));   // 上睫毛線（較粗）
-      ball_(head,[ex+s*.24,ey+.22,sz(ex+s*.24,ey+.22,.0)],[.1,.04,.05],lm(0x241410));
-      ball_(head,[s*.78,6.78,sz(s*.78,6.78,-.035)],[.2,.1,.05],lm(0xf6b1b1));  // 淡腮紅
-      var bx=s*.52,by=7.76;var br=ball_(head,[bx,by,sz(bx,by,-.01)],[.26,.04,.05],lm(0x4a2c20));br.rotation.z=s*.12});
-    if(!PART.mouth){var pts=[];for(var i=0;i<=12;i++){var x=-.2+.4*i/12,y=6.74-.12*(1-Math.pow(x/.2,2));pts.push(new T.Vector3(x,y,sz(x,y,.015)))}PART.mouth=new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.055,8)}
+      ball_(head,[ex,ey+.27,sz(ex,ey+.27,.0)],[.25,.045,.06],lm(0x241410));   // 上睫毛線（較粗）
+      ball_(head,[ex+s*.2,ey+.2,sz(ex+s*.2,ey+.2,.0)],[.08,.04,.05],lm(0x241410));
+      ball_(head,[s*.64,6.8,sz(s*.64,6.8,-.035)],[.17,.09,.05],lm(0xf6b1b1));  // 淡腮紅
+      var bx=s*.38,by=7.74;var br=ball_(head,[bx,by,sz(bx,by,-.01)],[.22,.04,.05],lm(0x4a2c20));br.rotation.z=s*.12});
+    if(!PART.mouth){var pts=[];for(var i=0;i<=12;i++){var x=-.17+.34*i/12,y=6.72-.1*(1-Math.pow(x/.17,2));pts.push(new T.Vector3(x,y,sz(x,y,.015)))}PART.mouth=new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.055,8)}
     head.add(new T.Mesh(PART.mouth,lm(0xb04a55)));
     // 女主角：深棕短髮（鮑伯）、瀏海、睫毛
     var hc=lm(0x4a2c20),cap=PART.cap2||(PART.cap2=new T.SphereGeometry(1,28,18,0,Math.PI*2,0,Math.PI*.5)),hm=new T.Mesh(cap,hc);
