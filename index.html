@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.64</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.65</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2035,6 +2035,27 @@ V('hinge',S({legs:[[2,7],[-2,7]],arms:[[90,8],[90,6]]}),S({legs:[[18,7],[-8,7]],
 mm('adds','側弓步內收肌伸展','伸展','大腿內收肌群、臀、髖',['雙腳站寬，重心移到一側，該側膝蓋彎曲往側邊蹲，另一腳伸直、腳尖朝上或朝前。','上身挺直，雙手在胸前合十幫助平衡，伸直腿的大腿內側有拉伸感。','維持 20–30 秒，每邊 2 次。膝蓋對準腳尖，不要超過可舒適範圍。'],'彎曲側膝蓋內夾、腳跟離地、上身過度前傾。');
 stat('adds',S({ll:[[62,42],[-30,18]],rl:[[12,44],[12,44]],lean:30,arms:[[55,10],[125,-30]]}),{pin:'fr',az:18,ik:[['fl',4],['fr',4]],hl:['add','glute']});
 })();
+// ── rev. 1.65：5 分鐘羽球核心（10 式，做 20 秒、休約 12 秒）。需放在 more2.js 之後、smash.js 之前。
+(function(){
+function mm(id,n,g,mus,s,x){m(id,n,g,mus,s,x,[0,0])}
+var LEGB=[[55,6],[-90,6]],CAR=[[40,40],[150,30]];
+mm('ktouch','仰臥捲腹觸膝','核心','腹直肌（上腹）',['仰躺，雙腳平放、膝蓋彎約 90 度，雙手向前伸直。','這是一下一下做的動作：吐氣，用腹部把上背捲起，雙手往膝蓋方向摸，肩胛骨離地。','頂端停一下，慢慢放回，但頭與肩不用完全貼地，保持腹部出力。','做 20 秒，節奏約每下 1.2 秒。'],'用手甩上去、下巴貼胸拉脖子、整個人坐起來。');
+V('ktouch',S({legs:LEGB,arms:[[30,4],[30,4]],pitch:-90,lean:12,head:-6}),S({legs:LEGB,arms:[[10,4],[10,4]],pitch:-90,lean:38,head:-10}),{az:80,ik:[['fl',4],['fr',4]],ground:'hip',h:6,dur:1200,st:.04,hold:.12,hl:['abs']});
+mm('scrunch','坐姿屈膝收腹','核心','下腹（腹直肌）、髖屈肌',['坐在墊上，雙手在臀部後方撐地，上身後仰約 40–50 度，雙腿伸直離地約 15–20 公分。','這是一下一下做的動作：吐氣，同時把膝蓋收向胸口、上身稍微前傾。','雙腿慢慢伸回，腳不要碰地，保持核心出力。','做 20 秒，每下約 1.2 秒。'],'聳肩、用手臂把身體撐高、腿放下時碰地、駝背。');
+V('scrunch',S({legs:[[56,5],[54,5]],arms:[[-40,6],[-40,6]],pitch:-48}),S({legs:[[110,6],[-5,6]],arms:[[-24,6],[-24,6]],pitch:-30}),{az:80,pin:'hip',ground:'hip',h:6,ik:[['wl',4],['wr',4]],dur:1200,st:.04,hold:.12,hl:['abs','hipflex']});
+mm('toetch','仰臥交替觸腳跟','核心','腹斜肌、腹直肌',['仰躺，雙腳平放、膝蓋彎曲，雙手貼在身體兩側，肩膀微微離地。','這是一下一下做的動作：上身往一側微彎，右手往右腳跟摸，再換左手摸左腳跟，左右交替。','下背一直貼地，肩膀不要放回地面。','做 20 秒，左右各約 10 下。'],'整個人坐起來、用脖子帶動、下背拱起。');
+V('toetch',S({legs:LEGB,arms:[[24,10],[24,10]],pitch:-90,lean:14,head:-6,side:-16}),S({legs:LEGB,arms:[[24,10],[24,10]],pitch:-90,lean:14,head:-6,side:16}),{az:80,el:30,ik:[['fl',4],['fr',4]],ground:'hip',h:6,dur:1200,st:.04,hold:.04,hl:['obl','abs']});
+mm('bikecr','腳踏車捲腹','核心','腹斜肌、腹直肌、髖屈肌',['仰躺，雙手輕放耳旁（不要拉脖子），上背離地，下背壓地。','這是一下一下做的動作：一腳伸直放低，另一腳膝蓋收向胸口，同時對側手肘去靠近收起來的膝蓋。','換邊，兩腳像踩腳踏車，由胸口轉動帶動，不是手肘亂甩。','做 20 秒，節奏穩定，約每邊 1 秒。'],'用手拉脖子、腿伸得太低讓下背拱起、只動手肘不轉胸口。');
+V('bikecr',S({ll:[[16,4],[16,4]],rl:[[66,6],[-4,6]],arms:CAR,pitch:-90,lean:20,twist:24,head:-6}),S({rl:[[16,4],[16,4]],ll:[[66,6],[-4,6]],arms:CAR,pitch:-90,lean:20,twist:-24,head:-6}),{az:80,el:24,ground:'hip',h:6,dur:2000,st:.02,hold:.02,hl:['obl','abs']});
+mm('rtwist','俄羅斯轉體','核心','腹斜肌、腹直肌、髖屈肌',['坐在墊上，膝蓋彎曲、腳跟微微離地，上身後仰約 40 度，背保持挺直。','雙手在胸前交握，用胸口帶動往右轉，手碰到右側地面（或轉到最大），再轉往左側。','轉的是胸口與肩膀，髖和腳不要跟著晃，下背不要彎。','做 20 秒，每邊約 8–10 下。'],'只動手不轉胸口、駝背、腳放下來借力、憋氣。');
+V('rtwist',S({legs:[[92,6],[12,6]],la:[[48,-26],[100,-40]],ra:[[48,26],[100,40]],pitch:-38,twist:-62}),S({legs:[[92,6],[12,6]],la:[[48,-26],[100,-40]],ra:[[48,26],[100,40]],pitch:-38,twist:62}),{az:60,pin:'hip',ground:'hip',h:6,dur:2600,st:.02,hold:.04,hl:['obl','abs']});
+mm('vup','V 字起（雙腿抬起）','核心','腹直肌（上下腹）、髖屈肌',['仰躺，雙手伸過頭頂、雙腿伸直併攏，離地一點點，下背貼地。','這是一下一下做的動作：吐氣，同時把上身與雙腿一起抬起，雙手去摸腳尖，身體成 V 字。','慢慢放回，手腳在離地前停住，保持腹部出力。','做 20 秒，每下約 1.5 秒；做不到就膝蓋微彎。'],'用甩的、下背拱起、頭先動拉脖子、放回時整個癱在地上。');
+V('vup',S({legs:[[8,3],[8,3]],arms:[[176,4],[176,4]],pitch:-90,head:-4}),S({legs:[[98,4],[94,4]],arms:[[92,4],[90,4]],pitch:-28,head:-2}),{az:80,pin:'hip',ground:'hip',h:6,dur:1700,st:.04,hold:.12,hl:['abs','hipflex']});
+mm('supbk','俯臥背伸展（屈膝）','核心','豎脊肌、臀大肌',['趴姿，雙手彎曲放在頭兩側或胸前，雙腿膝蓋彎約 40 度。','這是一下一下做的動作：收緊背與臀，把胸口和雙腿一起抬離地面，眼睛看地板。','頂端停一下，慢慢放下。','做 20 秒，每下約 1.2 秒；不要把頭用力往後仰。'],'脖子用力後仰、抬太高壓到下背、憋氣。');
+V('supbk',S({legs:[[-2,4],[-40,3]],arms:[[150,45],[195,-20]],pitch:90,lean:-2}),S({legs:[[-14,4],[-56,3]],arms:[[150,45],[195,-20]],pitch:90,lean:-20}),{az:80,ground:'hip',h:9,dur:1200,st:.04,hold:.12,hl:['lowback','glute']});
+mm('cobra','眼鏡蛇伸展','伸展','腹直肌、腹部前側（拉長）',['趴姿，雙手放在肩膀下方，雙腿伸直、腳背貼地，髖部壓在地上。','慢慢用手把胸口撐起，手臂幾乎伸直、肩膀遠離耳朵，眼睛看前方。','髖與骨盆保持貼地，停 20 秒，正常呼吸，覺得腹部前側被拉長，下背不痛才可以做。'],'聳肩、髖離地、下背有刺痛還硬撐、憋氣。');
+V('cobra',S({legs:[[0,3],[0,3]],arms:[[85,12],[150,8]],pitch:90,lean:-6,head:0}),S({legs:[[0,3],[0,3]],arms:[[92,8],[92,8]],pitch:90,lean:-46,head:-10}),{az:80,ground:'hip',h:8,ik:[['wl',4],['wr',4]],dur:4000,st:.04,hold:.7,hl:['abs']});
+})();
 // ── 殺球力量：彈力帶／徒手可做的爆發與過頭動作。需放在 more2.js 之後、app.js 之前。
 (function(){
 function mm(id,n,g,mus,s,x){m(id,n,g,mus,s,x,[0,0])}
@@ -2255,6 +2276,10 @@ band:'<ellipse class="a" cx="12" cy="12" rx="9.500" ry="5" transform="rotate(-35
 week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle class="a" cx="8.500" cy="15" r="2"/>'};
 function vWeek(){return '<h2 style="margin-top:0">一週安排</h2>'+DAYS.map(function(d,i){return '<button type="button" class="card" data-go="'+i+'" style="display:block;width:100%;text-align:left"><h3>週'+d.d+'　'+d.t+'</h3><p class="mute">約 '+d.min+' 分鐘・'+baseList(i).map(function(x){return M[x[0]].n}).join('、')+'</p></button>'}).join('')+'<p class="mute">球隊練球日和下肢力量日撞期時，先練球再做力量；或把週一、週四往後挪一天。比賽前 48 小時不做北歐腿後彎舉和大量蹲跳。</p>'}
 
+var CORE5=['deadbug','ktouch','scrunch','toetch','lraise','bikecr','rtwist','vup','supbk','cobra'],C5WHY={deadbug:'穩住軀幹，殺球時下背不塌。',ktouch:'練上腹，快速收腹的力量。',scrunch:'練下腹和髖屈肌，回位拉腿的速度。',toetch:'練腹斜肌，側向防守弓步更穩。',lraise:'練下腹，控制放下、不拱腰。',bikecr:'練腹斜肌的旋轉，殺球轉體的力量。',rtwist:'練轉體的控制與穩定。',vup:'爆發式收腹，跳殺時身體的收放。',supbk:'練下背與臀，預防下背受傷。',cobra:'拉長腹部前側，收操放鬆。'};
+function core5Items(){return CORE5.map(function(id){return [id,1,'20 秒',12,C5WHY[id]]})}
+function vCore5(){list={};var items=core5Items(),done=items.filter(function(i,n){return (S.sets[iso()+'c5'+n+i[0]]||0)>=1}).length;
+  return '<h2 style="margin-top:0">5 分鐘核心</h2><div class="card"><p>10 個核心動作，每個做 20 秒、休 12 秒，總共約 6 分鐘。重點是殺球的轉體力量、跳殺落地的軀幹穩定，和下背保護。每週 3–4 次，放在步法練習後或當作居家日課。</p><div class="row" style="margin-top:12px"><button type="button" class="go" data-act="start5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'+(done?'重新開始':'開始跟練')+'</button></div><p class="mute" style="margin-top:8px">跟練會自動倒數、換動作，點下面每個動作可以先看 3D 示範。</p></div>'+items.map(function(it,n){return card(it,'c5'+n+it[0])}).join('')}
 function vSmash(){
   list={};
   var th=[['① 動力鏈：力量從地面傳到球拍','殺球不是「手臂的動作」。力量依序由腳蹬地、髖與軀幹旋轉、肩內旋、前臂旋前、手腕甩動，一環接一環傳到拍頭，每一環都比前一環更快。前面的環節弱或太慢，手臂再用力也補不回來。所以訓練要同時練下肢、軀幹和肩手。'],
@@ -2272,15 +2297,15 @@ function vSmash(){
   o+='<div class="card warn"><h3>怎麼排進一週</h3><p>每週 2 天力量日（A＋D＋一個 B 動作），1 天爆發日（B＋C，先做爆發再做其他）。爆發日前一天不要練腿到很痠。肩如果有痛或曾經受傷，C 的動作要先減量，並先完成「復健」的階段測驗。</p></div>';
   return o;
 }
-var TABS=[['today','今天'],['foot','步法'],['hub','訓練'],['rehab','復健'],['lib','動作'],['log','紀錄']],SUB={week:1,smash:1,band:1};
+var TABS=[['today','今天'],['foot','步法'],['hub','訓練'],['rehab','復健'],['lib','動作'],['log','紀錄']],SUB={week:1,smash:1,band:1,core5:1};
 ICON.hub='<rect class="a" x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
 var goMain=false,secOpen={adj:false,warm:false,main:true};
-function vHub(){var T=[['smash','殺球力量','動力鏈理論，加四組彈力帶與徒手訓練','M5 19L15 9M14 4l6 6-3 3-6-6z'],['band','彈力帶','六組居家彈力帶菜單，依場合挑一組','M8 8a4 4 0 1 1 6 3l-4 4a4 4 0 1 1-6-3z'],['week','週表','一週七天各練什麼，點進去看當天菜單','M4 6h16M4 12h16M4 18h10']];
+function vHub(){var T=[['smash','殺球力量','動力鏈理論，加四組彈力帶與徒手訓練','M5 19L15 9M14 4l6 6-3 3-6-6z'],['band','彈力帶','六組居家彈力帶菜單，依場合挑一組','M8 8a4 4 0 1 1 6 3l-4 4a4 4 0 1 1-6-3z'],['week','週表','一週七天各練什麼，點進去看當天菜單','M4 6h16M4 12h16M4 18h10'],['core5','5 分鐘核心','10 式核心，各做 20 秒休 12 秒，跟著做','M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z']];
   return '<h2 style="margin-top:4px">選一個要練的項目</h2><div class="hub">'+T.map(function(t){return '<button type="button" class="tile" data-tab="'+t[0]+'"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+t[3]+'"/></svg></span><b>'+t[1]+'</b><small>'+t[2]+'</small><i class="tgo">›</i></button>'}).join('')+'</div>'+'<button type="button" class="tile wide" data-tab="rehab"><span class="ti warnc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M7 11a4 4 0 0 1 0-5.500 4 4 0 0 1 5.500 0l5 5a4 4 0 0 1-5.500 5.500 4 4 0 0 1-5.500 0"/></svg></span><b>受傷或疼痛？</b><small>點身體部位，照階段做復健</small><i class="tgo">›</i></button>';}
 
 function render(){
   var act=SUB[tab]?'hub':tab;$('#tabs').innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(act===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>'}).join('');
-  $('#view').innerHTML=(SUB[tab]?'<button type="button" class="back" data-tab="hub">‹ 訓練</button>':'')+{today:vToday,hub:vHub,week:vWeek,smash:vSmash,foot:vFoot,rehab:vRehab,band:vBand,lib:vLib,log:vLog}[tab]();
+  $('#view').innerHTML=(SUB[tab]?'<button type="button" class="back" data-tab="hub">‹ 訓練</button>':'')+{today:vToday,hub:vHub,week:vWeek,smash:vSmash,core5:vCore5,foot:vFoot,rehab:vRehab,band:vBand,lib:vLib,log:vLog}[tab]();
   hydrate();
 }
 var io=null,no3d=false;
@@ -2320,7 +2345,8 @@ function sesLock(){try{if(navigator.wakeLock&&!sesWL)navigator.wakeLock.request(
 document.addEventListener('visibilitychange',function(){if(ses&&!document.hidden)sesLock()});
 function sesEl(){var el=$('#ses');if(el)return el;el=document.createElement('div');el.id='ses';el.hidden=true;document.body.appendChild(el);
   el.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;e.stopPropagation();sesAct(b.dataset.s,b.dataset.v)});return el}
-function sesStart(){var p=plan(),mk=function(arr,pre,lab){return arr.map(function(i,n){return {key:pre+n+(pre==='w'?'':i[0]),it:i,lab:lab,pr:sesParse(i)}})};
+function sesStart(kind){if(kind==='core5'){var its=core5Items().map(function(i,n){return {key:'c5'+n+i[0],it:i,lab:'5 分鐘核心',pr:sesParse(i)}});its.forEach(function(x){delete S.sets[iso()+x.key]});save();ses={main:its,warm:[],withWarm:false,sound:true,phase:'intro',paused:false,t0:0,elapsed:0};try{sesAC=sesAC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}sesEl().hidden=false;document.body.classList.add('ses-on');try{history.pushState({ses:1},'')}catch(e){}sesLock();sesView();return}
+  var p=plan(),mk=function(arr,pre,lab){return arr.map(function(i,n){return {key:pre+n+(pre==='w'?'':i[0]),it:i,lab:lab,pr:sesParse(i)}})};
   var main=mk(p.main.map(function(i){return i}),'',''),mainK=p.main.map(function(i,n){return day+'m'+n+i[0]});main.forEach(function(x,n){x.key=mainK[n];x.lab='主訓練'});
   var warm=p.d.rest?[]:WARM.map(function(i,n){return {key:'w'+n,it:i,lab:'熱身',pr:sesParse(i)}});
   ses={main:main,warm:warm,withWarm:warm.length>0&&warm.some(function(x){return (S.sets[iso()+x.key]||0)<x.it[1]}),sound:true,phase:'intro',paused:false,t0:0,elapsed:0};
@@ -2374,7 +2400,7 @@ function sesView(){var el=sesEl(),h='';if(ses.vp!==ses.phase+ses.i+'|'+ses.s+'|'
     var list=function(arr){return arr.map(function(x){var v=M[x.it[0]];return '<li><b>'+v.n+'</b><span>'+x.it[1]+' 組 × '+x.it[2]+'</span></li>'}).join('')};
     h='<div class="sh"><div class="sp"><b style="font-size:calc(22px*var(--fs,1))">準備開始</b></div><button type="button" class="sx" data-s="cancel">取消</button></div><p class="mute sint">約 '+mins+' 分鐘。會依序帶你做每個動作：先 5 秒準備、再做、組間休息，全程自動換組換動作。螢幕會保持亮著。</p>'+
       (ses.warm.length?'<label class="swarm"><input type="checkbox" data-s="warm"'+(ses.withWarm?' checked':'')+'> 先做熱身（'+ses.warm.length+' 個動作）</label>':'')+
-      (ses.withWarm?'<h3 class="sl">熱身</h3><ul class="slist">'+list(ses.warm)+'</ul>':'')+'<h3 class="sl">主訓練</h3><ul class="slist">'+list(ses.main)+'</ul><div class="sbtn one"><button type="button" class="pri" data-s="go">▶ 開始</button></div><p class="mute sint">時間說明：寫「秒／分鐘」的動作照時間倒數；寫「下」的動作依你設定的下數、每下約 3 秒的節奏帶你數（快速動作約 1 秒），做完或做不到都可按「完成這組」。</p>';
+      (ses.withWarm?'<h3 class="sl">熱身</h3><ul class="slist">'+list(ses.warm)+'</ul>':'')+'<h3 class="sl">'+(ses.main[0]&&ses.main[0].lab||'主訓練')+'</h3><ul class="slist">'+list(ses.main)+'</ul><div class="sbtn one"><button type="button" class="pri" data-s="go">▶ 開始</button></div><p class="mute sint">時間說明：寫「秒／分鐘」的動作照時間倒數；寫「下」的動作依你設定的下數、每下約 3 秒的節奏帶你數（快速動作約 1 秒），做完或做不到都可按「完成這組」。</p>';
     el.innerHTML=h;return}
   if(ses.phase==='fin'||ses.phase==='fin2'){var T=sesTotals(),mi=Math.max(1,Math.round(ses.elapsed/60)),all=ses.phase==='fin';
     h='<div class="sfin"><div class="sbig">'+(all?'🎉':'👍')+'</div><h2>'+(all?'今天練完了！':'先到這裡')+'</h2><p class="mute">完成 '+T[0]+' / '+T[1]+' 組・用時約 '+mi+' 分鐘</p><h3 class="sl" style="text-align:center">今天感覺多累？（1 很輕～10 盡全力）</h3><div class="rpes">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button type="button" data-s="rpe" data-v="'+n+'" aria-pressed="'+((ses.rpe||0)===n)+'">'+n+'</button>'}).join('')+'</div><div class="sbtn one"><button type="button" class="pri" data-s="save"'+(ses.rpe?'':' disabled')+'>記錄並回到今天</button></div><div class="sbtn one"><button type="button" data-s="close">不記錄，直接回去</button></div></div>';
@@ -2401,6 +2427,7 @@ document.addEventListener('click',function(e){
   var el=e.target.closest('button,[data-area]');if(!el||el.closest('#timer')||el.closest('.v3d')||el.closest('.fw'))return;
   var d=el.dataset,y=window.scrollY,top=false;
   if(d.act==='start'){sesStart();return}
+  else if(d.act==='start5'){sesStart('core5');return}
   else if(d.act==='edit'){secOpen.main=true;editing=true;S.custom[day]=S.custom[day]||undefined;goMain=true}
   else if(d.sec){secOpen[d.sec]=!secOpen[d.sec]}
   else if(d.fsz!==undefined){S.fsz=+d.fsz;save();fsApply()}
