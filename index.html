@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.73</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.74</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -842,16 +842,16 @@ function faceParts(D,ghost){ // 圓頭微笑臉與圓手掌（座標同人體靜
   var head=new T.Group();ball_(head,C,R,skin);ball_(head,[0,6.35,.14],[.58,.78,.56],skin);
   if(!ghost){
     // 臉部比例（動漫／Q 版準則）：眼睛在頭部中線偏下、間距約一眼寬、鼻省略、嘴小且低、腮紅淡
-    [-1,1].forEach(function(s){var ex=s*.36,ey=7.2;
-      ball_(head,[ex,ey,sz(ex,ey,-.03)],[.21,.27,.08],lm(0xfbfbfd));          // 眼白
-      ball_(head,[ex,ey-.02,sz(ex,ey,.02)],[.16,.22,.06],lm(0x5b3a8c));       // 虹膜
-      ball_(head,[ex,ey-.03,sz(ex,ey,.06)],[.085,.12,.04],lm(0x1a1230));        // 瞳孔
-      ball_(head,[ex+s*.04,ey+.09,sz(ex,ey,.09)],[.06,.075,.03],lm(0xffffff)); // 大亮點
-      ball_(head,[ex-s*.05,ey-.1,sz(ex,ey,.09)],[.03,.04,.02],lm(0xffffff));  // 小亮點
-      ball_(head,[ex,ey+.27,sz(ex,ey+.27,.0)],[.25,.045,.06],lm(0x241410));   // 上睫毛線（較粗）
-      ball_(head,[ex+s*.2,ey+.2,sz(ex+s*.2,ey+.2,.0)],[.08,.04,.05],lm(0x241410));
+    [-1,1].forEach(function(s){var ex=s*.35,ey=7.18;
+      ball_(head,[ex,ey,sz(ex,ey,-.03)],[.155,.2,.08],lm(0xfbfbfd));          // 眼白
+      ball_(head,[ex,ey-.02,sz(ex,ey,.02)],[.12,.165,.06],lm(0x5b3a8c));       // 虹膜
+      ball_(head,[ex,ey-.03,sz(ex,ey,.06)],[.062,.09,.04],lm(0x1a1230));        // 瞳孔
+      ball_(head,[ex+s*.03,ey+.07,sz(ex,ey,.09)],[.045,.055,.03],lm(0xffffff)); // 大亮點
+      ball_(head,[ex-s*.04,ey-.07,sz(ex,ey,.09)],[.022,.03,.02],lm(0xffffff));  // 小亮點
+      ball_(head,[ex,ey+.2,sz(ex,ey+.2,.0)],[.19,.04,.06],lm(0x241410));   // 上睫毛線（較粗）
+      ball_(head,[ex+s*.15,ey+.15,sz(ex+s*.15,ey+.15,.0)],[.06,.035,.05],lm(0x241410));
       ball_(head,[s*.64,6.8,sz(s*.64,6.8,-.035)],[.17,.09,.05],lm(0xf6b1b1));  // 淡腮紅
-      var bx=s*.38,by=7.74;var br=ball_(head,[bx,by,sz(bx,by,-.01)],[.22,.04,.05],lm(0x4a2c20));br.rotation.z=s*.12});
+      var bx=s*.38,by=7.62;var br=ball_(head,[bx,by,sz(bx,by,-.01)],[.22,.04,.05],lm(0x4a2c20));br.rotation.z=s*.12});
     if(!PART.mouth){var pts=[];for(var i=0;i<=12;i++){var x=-.17+.34*i/12,y=6.72-.1*(1-Math.pow(x/.17,2));pts.push(new T.Vector3(x,y,sz(x,y,.015)))}PART.mouth=new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.055,8)}
     head.add(new T.Mesh(PART.mouth,lm(0xb04a55)));
     // 女主角：深棕短髮（鮑伯）、瀏海、睫毛
@@ -1647,7 +1647,7 @@ V('pogo',S({legs:[[7,5],[-8,5]],arms:[[0,12],[75,8]]}),S({arms:[[0,12],[80,8]]})
 V('split',S({legs:[[10,6],[-10,6]],arms:[[25,18],[95,12]],lean:15}),S({legs:[[38,24],[-28,16]],arms:[[30,22],[100,12]],lean:22}),{pin:'hip',lift:[14,0],az:25,hl:['quad','calf'],dur:1000,st:.05,hold:.15});
 V('bound',S({ll:[[32,6],[-28,6]],rl:[[5,22],[-85,12]],arms:[[10,35],[55,30]],lean:18,shift:28}),S({rl:[[32,6],[-28,6]],ll:[[5,22],[-85,12]],arms:[[10,35],[55,30]],lean:18,shift:-28}),{pin:'hip',arc:20,az:10,hl:['glute','quad'],dur:1600,st:.04,hold:.12});
 V('sjump',S({legs:[[58,9],[-28,5]],arms:[[-45,9],[-40,9]],lean:32}),S({arms:[[168,9],[172,9]]}),{lift:[0,24],pf:[0,35],az:60,hl:['quad','glute','calf'],dur:1600,st:.08,hold:.12});
-V('ssq',S({ll:[[25,4],[-5,4]],rl:[[-22,4],[-30,4]]}),S({ll:[[86,4],[0,4]],rl:[[-4,4],[-92,4]]}),{pin:'fl',az:75,hl:['quad','glute']});
+V('ssq',S({ll:[[31,4],[29,4]],rl:[[-33,4],[-31,4]]}),S({ll:[[86,4],[0,4]],rl:[[-4,4],[-92,4]]}),{pin:'fl',az:75,hl:['quad','glute']});
 V('bss',S({ll:[[24,4],[-8,4]],rl:[[-22,4],[-92,4]]}),S({ll:[[84,4],[-12,4]],rl:[[-14,4],[-116,4]]}),{pin:'fl',az:75,p:[['under','fr']],ground:'fl',hl:['quad','glute']});
 V('rlunge',S(),S({ll:[[86,4],[0,4]],rl:[[-6,4],[-90,4]]}),{pin:'fl',az:70,hl:['quad','glute']});
 V('flunge',S({ra:[[35,12],[95,8]]}),S({rl:[[82,6],[-4,6]],ll:[[-38,8],[-66,8]],lean:14,ra:[[82,8],[92,6]],la:[[-50,30],[-62,30]]}),{pin:'fl',az:70,hl:['quad','glute']});
@@ -1786,7 +1786,7 @@ upd('cph',{A:S({roll:88,side:9,ra:UN,la:[[0,6],[0,0]],ll:[[0,6],[-6,6]],rl:[[10,
   B:S({roll:88,side:4,ra:UN,la:[[0,6],[0,0]],ll:[[0,8],[-6,8]],rl:[[6,3],[-30,3]]}),p:[['bench','kl']],az:28,el:14});
 // ② 後腳抬高分腿蹲：後腳背放在長凳上固定不動，後膝往下沉、不碰地
 var BZ=-60,BH=31;
-upd('bss',{A:S({ll:[[22,4],[-6,4]],rl:[[-20,4],[-80,4]]}),B:S({ll:[[82,4],[-10,4]],rl:[[-14,4],[-100,4]],lean:12}),ik:[['fl',4]],p:[['seat']],az:80,
+upd('bss',{A:S({ll:[[24,4],[22,4]],rl:[[-5,4],[-35,4]]}),B:S({ll:[[82,4],[-10,4]],rl:[[-14,4],[-100,4]],lean:12}),ik:[['fl',4]],p:[['seat']],az:80,
   fix:function(P){var j=P.j,hp=j.hr,E=V3(j.fr.x,BH+4,j.fl.z+BZ),v=E.clone().sub(hp),len=Math.min(v.length(),83.6),dir=v.normalize(),a1=(len*len+42*42-42*42)/(2*len),pole=V3(0,-1,.35);pole.addScaledVector(dir,-pole.dot(dir)).normalize();
     j.kr.copy(hp).addScaledVector(dir,a1).addScaledVector(pole,Math.sqrt(Math.max(0,1764-a1*a1)));j.fr.copy(hp).addScaledVector(dir,len);j.tr.set(j.fr.x,j.fr.y-2,j.fr.z-14)}});
 // ③ 肩胛前推：手掌平貼不動、手肘全程打直，只有胸廓在兩片肩胛骨之間下沉／頂高
