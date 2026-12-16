@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.84</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.85</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1519,7 +1519,23 @@ function net(id,n,cue,hit){var a=function(d,L,R,o){return P(d,L,R,Object.assign(
     hit,a(.45,[-20,8],[-46,42],{y:-25,h:68}),a(.45,[24,-55],[-24,-62],{lift:12})],{rk:1,hit:[-80,120]})}
 net('nethi','前場搶高點','右腳在前、拍子舉高，在網帶上方擊球，打完立刻退回。',P(.45,[-24,2],[-64,100],{h:66,y:-30,ln:14,arm:'netHi'}));
 net('d_netlow','前場擊球（低點位）','最後一步跨大成弓步、腳跟先著地，重心壓低撈球。',P(.45,[-20,6],[-80,118],{h:50,y:-34,ln:24,arm:'netF'}));
-var AZ={fbhop:62,scissor:66,fblunge:0,bigstep:66,crossjump:28,sqlunge:70,hipin:10,hipout:10,chf:6,chb:6,hknee:40,nethi:40,d_netlow:40,chjump:20,archjump:90,vjump:25};
+
+/* 蹬轉（4 支教學影片逐格看＋姿態辨識）：側身站、重心壓在右腳 → 右腳蹬地向上跳，左腳在空中往後拉、髖從側面轉到朝前 → 落地重心換到左腳、右腳順勢往前 */
+var DZ=function(dur,y,L,R,o){return Q(dur,y,L,R,Object.assign({arm:'hips',sy:y,ln:6},o||{}))};
+// 1 側身單腳跳：側身、右腳站，膝蓋微彎，原地輕跳（左腳離地一點）
+drill('dz1','蹬轉① 側身單腳跳','側身站（左肩朝網），重心壓在右腳；右腳膝蓋微彎，用右腳蹬地向上小跳，左腳輕輕離地、不要碰地；落地回到原位。',[
+  DZ(.25,-90,[11,14],[-11,-14],{h:66,w:1,aL:6,ln:12}),DZ(.25,-90,[11,14],[-11,-14],{h:74,w:1,aL:10,hop:10,ln:8})]);
+// 2 轉腿：右腳站穩，左腿在空中往後拉，髖從側面轉到朝前
+drill('dz2','蹬轉② 轉腿','右腳站穩、雙手叉腰；左腿往後拉（腳離地約 20 公分），右腿頂髖，骨盆從側身轉到正對前方，肩膀跟著轉正。',[
+  DZ(.3,-90,[11,14],[-11,-14],{h:70,w:1,aL:4,ln:8}),DZ(.4,-45,[10,-24],[-11,-2],{h:72,w:1,aL:20,ln:8}),DZ(.4,0,[10,-34],[-11,0],{h:74,w:1,aL:22,ln:6}),DZ(.4,-90,[11,14],[-11,-14],{h:70,w:1,aL:4,ln:8})]);
+// 3 連貫：蹬地跳 → 空中轉體 → 左腳落地、右腳往前
+drill('dz','蹬轉（完整）','側身、重心在右腳 → 右腳蹬地起跳、左腿往後拉 → 空中髖轉到朝前 → 左腳先落地、重心換到左腳 → 右腳順勢往前一步。',[
+  DZ(.35,-90,[11,14],[-11,-14],{h:64,w:1,ln:14,arm:'wide'}),
+  DZ(.3,-60,[10,-6],[-11,-2],{h:84,w:.7,hop:26,aL:30,ln:6,arm:'wide'}),
+  DZ(.3,-10,[10,-30],[-11,-4],{h:70,w:.1,hop:4,aR:16,ln:8,arm:'wide'}),
+  DZ(.3,15,[10,-30],[-11,22],{h:68,w:.15,ln:14,arm:'wide'}),
+  DZ(.4,-90,[11,14],[-11,-14],{h:72,w:.8,ln:8,arm:'wide'})]);
+var AZ={fbhop:62,scissor:66,fblunge:0,bigstep:66,crossjump:28,sqlunge:70,hipin:10,hipout:10,chf:6,chb:6,hknee:40,nethi:40,d_netlow:40,chjump:20,archjump:90,vjump:25,dz1:180,dz2:180,dz:180};
 FW.forEach(function(f){if(f.drill)f.az=AZ[f.id]!=null?AZ[f.id]:8});
 var HL={march:['calf','hipflex'],jj:['calf','quad','add'],xstep:['add','glute'],fbhop:['calf'],lrhop:['calf','glute'],hiprot:['obl','glute','add'],hknee:['hipflex','abs','calf'],kin:['add','hipflex'],kout:['glute','hipflex'],padhip:['glute','add','obl'],sqhip:['quad','glute','add'],bigstep:['quad','glute','ham'],sqlunge:['quad','glute'],vjump:['quad','glute','calf'],archjump:['glute','lowback','calf'],crossjump:['calf','quad'],xjump:['add','calf'],scissor:['quad','glute','calf'],patter:['calf'],fblunge:['quad','glute','ham'],lrlunge:['quad','glute','add'],pad:['calf','quad'],chf:['glute','quad','calf'],chb:['glute','quad','calf'],hipin:['add','hipflex','obl'],hipout:['glute','obl'],nethi:['quad','glute','delt'],d_netlow:['quad','glute','ham'],chjump:['quad','calf','delt'],d_split:['calf','quad'],d_side:['glute','calf'],d_cross:['add','glute'],split:['calf','quad'],chasse:['glute','calf'],cross:['add','glute'],jump:['calf','glute','delt']};
 FW.forEach(function(f){if(HL[f.id])f.hl=HL[f.id]});
@@ -1531,7 +1547,9 @@ var RT=[
  T2:{jj:.42,xstep:1,lrhop:.8,hiprot:.5,kout:1.0,padhip:1.12,vjump:.6,archjump:.8},
  items:['jj','d_split','xstep','fbhop','lrhop','hiprot','hknee','kout','padhip','sqhip','bigstep','sqlunge','vjump','archjump','crossjump','patter','climber']},
 {id:'r2',n:'16 分鐘基礎版（10 式 × 3 組）',work:20,rest:10,sets:3,lv:'中強度',T:{fblunge:2.25},
- items:['jj','xjump','hiprot','scissor','crossjump','kin','kout','fblunge','lrlunge','sqhip']}];
+ items:['jj','xjump','hiprot','scissor','crossjump','kin','kout','fblunge','lrlunge','sqhip']},
+{id:'r3',n:'蹬轉練習（3 步＋完整）',work:30,rest:15,sets:3,lv:'中強度',T:{dz1:.5,dz2:1.5,dz:1.35},
+ items:['dz1','dz2','dz']}];
 // 圖示跟練的姿勢內插：重心與手臂連續不停頓，跳躍走拋物線、著地的腳不滑
 function v2(f,t){
   var s=fwAt(f,t),i=s[3]||1,a=s[0],b=s[1],u=Math.max(0,Math.min(1,s[2])),k=f.keys,n=k.length-1;
