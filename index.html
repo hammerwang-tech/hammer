@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.63</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.64</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1243,8 +1243,8 @@ function footPanel(){
   S.fw=S.fw||{pts:[1,2],gap:3,work:20,rest:40,sets:4,voice:true};if(!S.hand)S.hand='r';
   var cur='p1',el=document.createElement('div');el.className='fw';
   var lr=function(s){return S.hand==='l'?s.replace(/[左右]/g,function(c){return c==='左'?'右':'左'}):s};
-  var GRP=[['base','基本步伐',['split','chasse','cross']],['front','前場網前',['p1','p2']],['mid','中場',['p3','p4','jump']],['back','後場',['p5','p6','p7']]],grp='front',sub='learn';
-  el.innerHTML='<div class="seg seg3" id="subs"><button type="button" data-sub="learn">學步法</button><button type="button" data-sub="follow">圖示跟練</button><button type="button" data-sub="call">報點練習</button></div>'+
+  var GRP=[['base','基本步伐',['split','chasse','cross']],['front','前場網前',['p1','p2']],['mid','中場',['p3','p4','jump']],['back','後場',['p5','p6','p7']]],grp='front',sub='follow';
+  el.innerHTML='<div class="seg seg3" id="subs"><button type="button" data-sub="follow">圖示跟練</button><button type="button" data-sub="learn">學步法</button><button type="button" data-sub="call">報點練習</button></div>'+
   '<div class="row handrow" id="hand"><span class="mute">持拍手</span><button type="button" class="chip" data-h="r">右手</button><button type="button" class="chip" data-h="l">左手</button></div>'+
   '<div data-pane="learn"><div class="seg seg4" id="grps"></div><div class="seg" id="fwlist"></div><div id="fwstage"></div><p id="fwtip" class="card"></p></div>'+
   '<div data-pane="follow"><p class="mute" style="margin-bottom:8px">選一套菜單，可整套計時跟練，也可點單一動作看示範。</p><div class="row" id="rts"></div><div class="card" id="rtcard" style="margin-top:10px"></div></div>'+
@@ -1331,7 +1331,7 @@ function footPanel(){
     q('#voice').textContent=F.voice?'🔊 語音報點：開':'🔇 語音報點：關';
     if(!TRN.run)q('#court').innerHTML=court(0);
   }
-  function show(){if(sub!=='learn')return;var f=FW.filter(function(x){return x.id===cur})[0];try{var v=footView();var st=q('#fwstage');st.innerHTML='';var rs=q('#rtstage');if(rs)rs.innerHTML='';st.appendChild(v.el);v.show(f,S.hand==='l')}catch(e){q('#fwstage').textContent='這支手機無法顯示 3D，請看下面的文字說明。'}}
+  function show(){if(sub==='follow'){try{var rs0=q('#rtstage');if(!RUN.on&&rs0&&!rs0.firstChild){var r0=RT.filter(function(x){return x.id===rid})[0],id0=r0&&r0.items[0];if(id0){demo(id0);q('#rtname').textContent=nameOf(id0)}}}catch(e){}return}if(sub!=='learn')return;var f=FW.filter(function(x){return x.id===cur})[0];try{var v=footView();var st=q('#fwstage');st.innerHTML='';var rs=q('#rtstage');if(rs)rs.innerHTML='';st.appendChild(v.el);v.show(f,S.hand==='l')}catch(e){q('#fwstage').textContent='這支手機無法顯示 3D，請看下面的文字說明。'}}
   var AC=null,lock=null;
   function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
   // 語音：手機的系統語音常常沒聲音，改播預錄的聲音（跟嗶聲同一條聲道）；沒有錄到的句子才用系統語音
