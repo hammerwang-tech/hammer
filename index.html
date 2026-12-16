@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.95</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.96</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2083,14 +2083,14 @@ stat('adds',S({ll:[[62,42],[-30,18]],rl:[[12,44],[12,44]],lean:30,arms:[[55,10],
 (function(){
 function mm(id,n,g,mus,s,x){m(id,n,g,mus,s,x,[0,0])}
 var LEGB=[[47,6],[-66,6]],LEGT=[[56,6],[-78,6]],CAR=[[60,75],[160,0]],CAR2=[[60,-75],[160,0]];
-mm('ktouch','仰臥捲腹觸膝','核心','腹直肌（上腹）',['仰躺，雙腳平放、膝蓋彎約 90 度，雙手向前伸直。','這是一下一下做的動作：吐氣，用腹部把上背捲起，雙手往膝蓋方向摸，肩胛骨離地。','頂端停一下，慢慢放回，但頭與肩不用完全貼地，保持腹部出力。','做 20 秒，節奏約每下 1.2 秒。'],'用手甩上去、下巴貼胸拉脖子、整個人坐起來。');
-V('ktouch',S({legs:LEGB,arms:[[1,4],[17,4]],pitch:-90,lean:3,head:-6}),S({legs:LEGB,arms:[[21,4],[33,4]],pitch:-90,lean:32,head:-10}),{az:80,ik:[['fl',4],['fr',4]],ground:'hip',h:6,dur:1200,st:.04,hold:.12,hl:['abs']});
+mm('ktouch','坐姿摸膝','核心','腹直肌（上腹）',['仰躺，雙腳平放、膝蓋彎約 90 度，雙手手掌放在大腿上。','頭和肩膀先抬起來，眼睛看膝蓋，整組做完前頭都不放回地面。','吐氣，用腹部把上身捲起，雙手沿著大腿往前滑，摸過膝蓋。','再沿大腿慢慢滑回來，肩膀不碰地就再往上，做 20 秒，每下約 1.4 秒。'],'頭放回地面休息、用手甩上去、下巴貼胸拉脖子、整個人坐起來。');
+V('ktouch',S({legs:LEGB,arms:[[13,-7],[13,-7]],pitch:-90,lean:14,head:22}),S({legs:LEGB,arms:[[22,-7],[-24,-7]],pitch:-90,lean:55,head:16}),{az:80,ik:[['fl',4],['fr',4]],ground:'hip',h:6,dur:1400,st:.04,hold:.1,hl:['abs']});
 mm('scrunch','坐姿屈膝收腹','核心','下腹（腹直肌）、髖屈肌',['坐在墊上，雙手在臀部後方撐地，上身後仰（軀幹約離地 30–55 度），雙腳離地、膝蓋微彎。','這是一下一下做的動作：吐氣，同時把膝蓋收向胸口、上身稍微挺起。','雙腿慢慢放回（膝蓋仍微彎），腳不要碰地，保持核心出力。','做 20 秒，每下約 1.2 秒。'],'聳肩、用手臂把身體撐高、腿放回時碰地、駝背。');
 V('scrunch',S({legs:[[64,5],[25,5]],arms:[[-40,6],[-40,6]],pitch:-58}),S({legs:[[129,6],[22,6]],arms:[[-24,6],[-24,6]],pitch:-33}),{az:80,pin:'hip',ground:'hip',h:6,ik:[['wl',4],['wr',4]],dur:1200,st:.04,hold:.12,hl:['abs','hipflex']});
 mm('toetch','仰臥交替觸腳跟','核心','腹斜肌、腹直肌',['仰躺，雙腳平放、膝蓋彎曲，雙手貼在身體兩側，肩膀微微離地。','這是一下一下做的動作：上身往一側微彎，右手往右腳跟摸，再換左手摸左腳跟，左右交替。','下背一直貼地，肩膀不要放回地面。','做 20 秒，左右各約 10 下。'],'整個人坐起來、用脖子帶動、下背拱起。');
 V('toetch',S({legs:LEGT,arms:[[-13,12],[-13,12]],pitch:-90,lean:13,head:-6,side:-20}),S({legs:LEGT,arms:[[-13,12],[-13,12]],pitch:-90,lean:13,head:-6,side:20}),{az:80,el:30,ik:[['fl',4],['fr',4]],ground:'hip',h:6,dur:2400,st:.04,hold:.04,hl:['obl','abs']});
-mm('bikecr','腳踏車捲腹','核心','腹斜肌、腹直肌、髖屈肌',['仰躺，雙手輕放耳旁（不要拉脖子），肩胛骨離地，下背壓地。','這是一下一下做的動作：左膝往胸口收（大腿約垂直、小腿平行地面），同時上身往左轉，讓右手肘靠近左膝；右腿往前伸直，離地約 20 度。','換邊：右膝收回、左腿伸出，左手肘靠近右膝，像踩腳踏車一樣左右交替。','做 20 秒，節奏穩定，左右各一下約 1.6 秒；轉的是胸口，不是只甩手肘。'],'用手拉脖子、肩膀放回地面、伸直的腿太低讓下背拱起、只動手肘不轉胸口。');
-V('bikecr',S({ll:[[85,4],[8,4]],rl:[[22,4],[20,4]],la:CAR,ra:CAR2,pitch:-90,lean:26,twist:28,head:-8}),S({rl:[[85,4],[8,4]],ll:[[22,4],[20,4]],la:CAR,ra:CAR2,pitch:-90,lean:26,twist:-28,head:-8}),{az:80,el:24,ground:'hip',h:6,dur:1600,st:.03,hold:.1,hl:['obl','abs']});
+mm('bikecr','仰臥交叉','核心','下腹（腹直肌）、髖屈肌、大腿內側',['仰躺，雙手手掌朝下壓在屁股下面，幫忙穩住骨盆、下背貼地。','頭和肩膀微微抬起，眼睛看腳；雙腿伸直抬離地面約 30 度。','雙腿在空中左右打開再交叉：左腿疊在右腿上，打開，換右腿疊在左腿上，連續交替。','做 20 秒，腳全程不放下、不碰地，節奏穩定，約 1 秒交叉一次。'],'腳放下碰地休息、腿抬太高變輕鬆、下背拱起離地、頭肩放回地面、膝蓋彎曲。');
+var XA=[[-22,6],[-16,-34]],XB=XA;V('bikecr',S({ll:[[64,-11],[0,0]],rl:[[46,-11],[0,0]],la:XA,ra:XB,pitch:-90,lean:14,head:24}),S({rl:[[64,-11],[0,0]],ll:[[46,-11],[0,0]],la:XA,ra:XB,pitch:-90,lean:14,head:24}),{M:S({legs:[[56,17],[0,0]],la:XA,ra:XB,pitch:-90,lean:14,head:24}),az:80,el:24,ground:'hip',h:6,pin:'hip',ik:[['wl',4],['wr',4]],dur:2000,st:0,hold:0,hl:['abs','hipflex']});
 mm('rtwist','俄羅斯轉體','核心','腹斜肌、腹直肌、髖屈肌',['坐在墊上，膝蓋彎曲、腳跟微微離地，上身後仰約 40 度，背保持挺直。','雙手在胸前交握，用胸口帶動往右轉，手碰到右側地面（或轉到最大），再轉往左側。','轉的是胸口與肩膀，髖和腳不要跟著晃，下背不要彎。','做 20 秒，每邊約 8–10 下。'],'只動手不轉胸口、駝背、腳放下來借力、憋氣。');
 V('rtwist',S({legs:[[94,6],[18,6]],arms:[[40,-12],[95,-30]],pitch:-38,twist:-60}),S({legs:[[94,6],[18,6]],arms:[[40,-12],[95,-30]],pitch:-38,twist:60}),{az:60,pin:'hip',ground:'hip',h:6,dur:2400,st:.02,hold:.04,hl:['obl','abs']});
 mm('vup','V 字起（雙腿抬起）','核心','腹直肌（上下腹）、髖屈肌',['仰躺，雙手伸過頭頂、雙腿伸直併攏，離地一點點，下背貼地。','這是一下一下做的動作：吐氣，同時把上身與雙腿一起抬起，膝蓋收起來（屈膝約 90 度），雙手往小腿伸，身體成 V 字。','慢慢放回，手腳在離地前停住，保持腹部出力。','做 20 秒，每下約 1.8 秒。'],'用甩的、下背拱起、頭先動拉脖子、放回時整個癱在地上。');
@@ -2451,7 +2451,7 @@ band:'<ellipse class="a" cx="12" cy="12" rx="9.500" ry="5" transform="rotate(-35
 week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle class="a" cx="8.500" cy="15" r="2"/>'};
 function vWeek(){return '<h2 style="margin-top:0">一週安排</h2>'+DAYS.map(function(d,i){return '<button type="button" class="card" data-go="'+i+'" style="display:block;width:100%;text-align:left"><h3>週'+d.d+'　'+d.t+'</h3><p class="mute">約 '+d.min+' 分鐘・'+baseList(i).map(function(x){return M[x[0]].n}).join('、')+'</p></button>'}).join('')+'<p class="mute">球隊練球日和下肢力量日撞期時，先練球再做力量；或把週一、週四往後挪一天。比賽前 48 小時不做北歐腿後彎舉和大量蹲跳。</p>'}
 
-var CORE5=['deadbug','ktouch','scrunch','toetch','lraise','bikecr','rtwist','vup','supbk','cobra'],C5WHY={deadbug:'穩住軀幹，殺球時下背不塌。',ktouch:'練上腹，快速收腹的力量。',scrunch:'練下腹和髖屈肌，回位拉腿的速度。',toetch:'練腹斜肌，側向防守弓步更穩。',lraise:'練下腹，控制放下、不拱腰。',bikecr:'練腹斜肌的旋轉，殺球轉體的力量。',rtwist:'練轉體的控制與穩定。',vup:'爆發式收腹，跳殺時身體的收放。',supbk:'練下背與臀，預防下背受傷。',cobra:'拉長腹部前側，收操放鬆。'};
+var CORE5=['deadbug','ktouch','scrunch','toetch','lraise','bikecr','rtwist','vup','supbk','cobra'],C5WHY={deadbug:'穩住軀幹，殺球時下背不塌。',ktouch:'練上腹，快速收腹的力量。',scrunch:'練下腹和髖屈肌，回位拉腿的速度。',toetch:'練腹斜肌，側向防守弓步更穩。',lraise:'練下腹，控制放下、不拱腰。',bikecr:'練下腹，腿在空中控制住，殺球時核心穩定。',rtwist:'練轉體的控制與穩定。',vup:'爆發式收腹，跳殺時身體的收放。',supbk:'練下背與臀，預防下背受傷。',cobra:'拉長腹部前側，收操放鬆。'};
 function core5Items(){return CORE5.map(function(id){return [id,1,'20 秒',12,C5WHY[id]]})}
 function vCore5(){list={};var items=core5Items(),done=items.filter(function(i,n){return (S.sets[iso()+'c5'+n+i[0]]||0)>=1}).length;
   return '<h2 style="margin-top:0">5 分鐘核心</h2><div class="card"><p>10 個核心動作，每個做 20 秒、休 12 秒，總共約 6 分鐘。重點是殺球的轉體力量、跳殺落地的軀幹穩定，和下背保護。每週 3–4 次，放在步法練習後或當作居家日課。</p><div class="row" style="margin-top:12px"><button type="button" class="go" data-act="start5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'+(done?'重新開始':'開始跟練')+'</button></div><p class="mute" style="margin-top:8px">跟練會自動倒數、換動作，點下面每個動作可以先看 3D 示範。</p></div>'+items.map(function(it,n){return card(it,'c5'+n+it[0])}).join('')}
