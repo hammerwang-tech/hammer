@@ -345,7 +345,7 @@ body.ses-on{overflow:hidden}body.ses-on nav,body.ses-on #timer{display:none}
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.58</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.59</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2288,7 +2288,7 @@ function sesStart(){var p=plan(),mk=function(arr,pre,lab){return arr.map(functio
   var warm=p.d.rest?[]:WARM.map(function(i,n){return {key:'w'+n,it:i,lab:'熱身',pr:sesParse(i)}});
   ses={main:main,warm:warm,withWarm:warm.length>0&&warm.some(function(x){return (S.sets[iso()+x.key]||0)<x.it[1]}),sound:true,phase:'intro',paused:false,t0:0,elapsed:0};
   try{sesAC=sesAC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-  sesEl().hidden=false;document.body.classList.add('ses-on');sesLock();sesView()}
+  sesEl().hidden=false;document.body.classList.add('ses-on');try{history.pushState({ses:1},'')}catch(e){}sesLock();sesView()}
 function sesGo(){ses.items=(ses.withWarm?ses.warm:[]).concat(ses.main);var i=0;for(var k=0;k<ses.items.length;k++){if((S.sets[iso()+ses.items[k].key]||0)<ses.items[k].it[1]){i=k;break}}
   ses.i=i;ses.s=(S.sets[iso()+ses.items[i].key]||0)+1;ses.p=0;ses.t0=Date.now();ses.last=Date.now();ses.elapsed=0;sesPhase('prep')}
 function sesCur(){return ses.items[ses.i]}
@@ -2326,7 +2326,7 @@ function sesAct(a,v){if(!ses)return;
   if(a==='skip'){sesAdvance(1);return}
   if(a==='prev'){sesAdvance(-1);return}}
 function sesSave(){var rp=ses.rpe||6,mi=Math.max(1,Math.round(ses.elapsed/60)),t2=iso(),o=S.log[t2]||{load:0,min:0},fl=0,fm=0;S.fwlog.forEach(function(x){if(x.d===t2){fl+=x.rpe*x.min;fm+=x.min}});S.log[t2]={load:rp*mi+fl,min:mi+fm};save();msg='已記錄：'+mi+' 分鐘、費力 '+rp+'，訓練量 '+rp*mi+'。';sesClose()}
-function sesClose(){clearInterval(sesTick);var el=$('#ses');if(el)el.hidden=true;document.body.classList.remove('ses-on');try{if(sesFig)sesFig.el.remove()}catch(e){}sesFig=null;if(sesWL){try{sesWL.release()}catch(e){}sesWL=null}ses=null;render()}
+function sesClose(fromPop){var hadEntry=ses&&!fromPop&&history.state&&history.state.ses;clearInterval(sesTick);var el=$('#ses');if(el)el.hidden=true;document.body.classList.remove('ses-on');try{if(sesFig)sesFig.el.remove()}catch(e){}sesFig=null;if(sesWL){try{sesWL.release()}catch(e){}sesWL=null}ses=null;render();if(hadEntry){try{history.back()}catch(e){}}}
 function sesUI(){if(!ses)return;var c=$('#sesClock'),x=sesCur(),D=sesDur(),left=Math.max(0,Math.ceil(D-ses.t-.001));
   if(c){if(ses.phase==='work'&&x.pr.kind==='rep'){c.textContent=Math.min(x.pr.n,Math.floor(ses.t/x.pr.tempo))+' / '+x.pr.n}else c.textContent=left+' 秒'}
   var pb=$('#sesPb');if(pb)pb.style.width=Math.min(100,ses.t/D*100)+'%'}
@@ -2355,14 +2355,19 @@ function sesView(){var el=sesEl(),h='';if(ses.vp!==ses.phase+ses.i+'|'+ses.s+'|'
   var slot=$('#sesFig');if(slot){try{if(!sesFig)sesFig=viewer();slot.appendChild(sesFig.el);if(ses.figId!==showId){ses.figId=showId;sesFig.show(showId)}}catch(e){slot.textContent='這支手機無法顯示 3D，請看下面的文字步驟。'}}
   sesUI()}
 
+function navPush(t){try{history.pushState({tab:t},'')}catch(e){}}
+try{history.replaceState({tab:'today'},'')}catch(e){}
+window.addEventListener('popstate',function(e){
+  if(ses){if(ses.phase==='intro'){sesClose(true)}else{if(/^(prep|work|swap|rest)$/.test(ses.phase)&&!ses.paused)sesAct('pause');try{history.pushState({ses:1},'')}catch(x){}}return}
+  var st=e.state;tab=(st&&st.tab)||'today';open=null;msg='';render();window.scrollTo(0,0)});
 document.addEventListener('click',function(e){
   var el=e.target.closest('button,[data-area]');if(!el||el.closest('#timer')||el.closest('.v3d')||el.closest('.fw'))return;
   var d=el.dataset,y=window.scrollY,top=false;
   if(d.act==='start'){sesStart();return}
   else if(d.act==='edit'){secOpen.main=true;editing=true;S.custom[day]=S.custom[day]||undefined;goMain=true}
   else if(d.sec){secOpen[d.sec]=!secOpen[d.sec]}
-  else if(d.tab){tab=d.tab;open=null;msg='';top=true}
-  else if(d.go){tab='today';day=+d.go;open=null;top=true}
+  else if(d.tab){if(d.tab!==tab)navPush(d.tab);tab=d.tab;open=null;msg='';top=true}
+  else if(d.go){if(tab!=='today')navPush('today');tab='today';day=+d.go;open=null;top=true}
   else if(d.day){day=+d.day;open=null;ready=null;msg=''}
   else if(d.mode){S.mode=d.mode;save()}
   else if(d.ready){ready=d.ready;open=null}
