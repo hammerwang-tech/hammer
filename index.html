@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.69</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.70</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -765,7 +765,7 @@ function bodyData(){
     hands[s]={o:a,y:y,x:v}});
   return BD={hands:hands,HP:HP,J:J,face:face,pos:new T.BufferAttribute(new Float32Array(pos),3),nor:new T.BufferAttribute(new Float32Array(nor),3),si:new T.BufferAttribute(new Uint16Array(si),4),sw:new T.BufferAttribute(new Float32Array(sw),4),eye:eyeC,n:n3};
 }
-var SKC={skin:0xf0e0d0,shirt:0x7b5cf0,shorts:0x222f55,sole:0xf6f6f4,bandL:0x2f7fd0,bandR:0xf08a24,sockL:0x2f7fd0,sockR:0xf08a24};
+var SKC={skin:0xf0e0d0,shirt:0xffc83d,shorts:0x4f7cf0,sole:0xf6f6f4,bandL:0x2f7fd0,bandR:0xf08a24,sockL:0x2f7fd0,sockR:0xf08a24};
 function topo(D){ // 同位置的頂點視為同一點，供顏色漸層用
   if(D.uid)return;var map={},id=new Int32Array(D.n),p=D.pos.array,nb=[],i,k;
   for(i=0;i<D.n;i++){var key=Math.round(p[i*3]*50)+','+Math.round(p[i*3+1]*50)+','+Math.round(p[i*3+2]*50);if(map[key]===undefined){map[key]=nb.length;nb.push([])}id[i]=map[key]}
@@ -841,17 +841,17 @@ function faceParts(D,ghost){ // 圓頭微笑臉與圓手掌（座標同人體靜
   function sz(x,y,lift){var q=1-Math.pow(x/R[0],2)-Math.pow((y-C[1])/R[1],2);return C[2]+R[2]*Math.sqrt(Math.max(0,q))+(lift||0)}
   var head=new T.Group();ball_(head,C,R,skin);ball_(head,[0,6.35,.14],[.58,.78,.56],skin);
   if(!ghost){
-    [-1,1].forEach(function(s){ball_(head,[s*.4,7.64,sz(s*.4,7.64,-.02)],[.13,.18,.08],lm(0x243044));ball_(head,[s*.4+.04,7.71,sz(s*.4,7.64,.07)],[.042,.055,.025],lm(0xffffff));
-      ball_(head,[s*.68,7.22,sz(s*.68,7.22,-.035)],[.18,.11,.05],lm(0xf2a0a0))});
-    if(!PART.mouth){var pts=[];for(var i=0;i<=12;i++){var x=-.44+.88*i/12,y=7.2-.24*(1-Math.pow(x/.44,2));pts.push(new T.Vector3(x,y,sz(x,y,.015)))}PART.mouth=new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.055,8)}
+    [-1,1].forEach(function(s){ball_(head,[s*.46,7.55,sz(s*.46,7.55,-.02)],[.21,.31,.09],lm(0x1d2a44));ball_(head,[s*.46+.06,7.68,sz(s*.46,7.55,.08)],[.075,.1,.03],lm(0xffffff));ball_(head,[s*.46-.05,7.42,sz(s*.46,7.55,.08)],[.035,.045,.02],lm(0xffffff));
+      ball_(head,[s*.72,7.1,sz(s*.72,7.1,-.035)],[.22,.13,.05],lm(0xff9aa8))});
+    if(!PART.mouth){var pts=[];for(var i=0;i<=12;i++){var x=-.26+.52*i/12,y=7.0-.17*(1-Math.pow(x/.26,2));pts.push(new T.Vector3(x,y,sz(x,y,.015)))}PART.mouth=new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.055,8)}
     head.add(new T.Mesh(PART.mouth,lm(0x9c3b3b)));
-    // 女主角：深棕髮帽、瀏海、高馬尾、睫毛
+    // 女主角：深棕短髮（鮑伯）、瀏海、睫毛
     var hc=lm(0x3a2418),cap=PART.cap||(PART.cap=new T.SphereGeometry(1,28,18,0,Math.PI*2,0,Math.PI*.6)),hm=new T.Mesh(cap,hc);
-    hm.position.set(C[0],C[1]+.06,C[2]-.1);hm.scale.set(R[0]*1.06,R[1]*1.05,R[2]*1.08);hm.rotation.x=-.5;hm.castShadow=true;head.add(hm);
-    ball_(head,[0,8.5,1.22],[.98,.2,.38],hc);ball_(head,[-.78,8.1,1.05],[.34,.5,.3],hc);ball_(head,[.78,8.1,1.05],[.34,.5,.3],hc);
-    ball_(head,[0,8.75,-.55],[.3,.3,.3],lm(0xff6f91));
-    ball_(head,[0,8.2,-1.2],[.34,.55,.3],hc);ball_(head,[0,7.35,-1.5],[.38,.7,.32],hc);ball_(head,[0,6.5,-1.55],[.3,.6,.26],hc);
-    [-1,1].forEach(function(sd){ball_(head,[sd*.4,7.9,sz(sd*.4,7.9,.0)],[.22,.04,.05],lm(0x1c1410))});
+    hm.position.set(C[0],C[1]+.06,C[2]-.1);hm.scale.set(R[0]*1.07,R[1]*1.06,R[2]*1.08);hm.rotation.x=-.5;hm.castShadow=true;head.add(hm);
+    ball_(head,[0,8.55,1.2],[1.0,.2,.38],hc);ball_(head,[-.62,8.35,1.15],[.4,.28,.3],hc);ball_(head,[.62,8.35,1.15],[.4,.28,.3],hc);
+    [-1,1].forEach(function(sd){ball_(head,[sd*1.12,7.2,.05],[.2,.8,.7],hc);ball_(head,[sd*.7,6.6,-.75],[.4,.5,.4],hc)});
+    ball_(head,[0,7.0,-1.25],[1.0,.95,.4],hc);
+    [-1,1].forEach(function(sd){ball_(head,[sd*.46,7.9,sz(sd*.46,7.9,.0)],[.27,.05,.05],lm(0x1c1410))});
   }
   var hands={};['L','R'].forEach(function(s){var h=D.hands[s],g=new T.Group(),x=h.x.clone(),y=h.y.clone(),z=new T.Vector3().crossVectors(x,y).normalize(),m=new T.Matrix4().makeBasis(x,y,z),q=new T.Quaternion().setFromRotationMatrix(m);
     var palm=new T.Group();palm.position.copy(h.o);palm.quaternion.copy(q);g.add(palm);
