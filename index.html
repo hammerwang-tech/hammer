@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.85</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.86</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1520,24 +1520,37 @@ function net(id,n,cue,hit){var a=function(d,L,R,o){return P(d,L,R,Object.assign(
 net('nethi','前場搶高點','右腳在前、拍子舉高，在網帶上方擊球，打完立刻退回。',P(.45,[-24,2],[-64,100],{h:66,y:-30,ln:14,arm:'netHi'}));
 net('d_netlow','前場擊球（低點位）','最後一步跨大成弓步、腳跟先著地，重心壓低撈球。',P(.45,[-20,6],[-80,118],{h:50,y:-34,ln:24,arm:'netF'}));
 
-/* 蹬轉（4 支教學影片逐格看＋姿態辨識）：側身站、重心壓在右腳 → 右腳蹬地向上跳，左腳在空中往後拉、髖從側面轉到朝前 → 落地重心換到左腳、右腳順勢往前 */
-var DZ=function(dur,y,L,R,o){return Q(dur,y,L,R,Object.assign({arm:'hips',sy:y,ln:6},o||{}))};
-// 1 側身單腳跳：側身、右腳站，膝蓋微彎，原地輕跳（左腳離地一點）
-drill('dz1','蹬轉① 側身單腳跳','側身站（左肩朝網），重心壓在右腳；右腳膝蓋微彎，用右腳蹬地向上小跳，左腳輕輕離地、不要碰地；落地回到原位。',[
-  DZ(.25,-90,[11,14],[-11,-14],{h:66,w:1,aL:6,ln:12}),DZ(.25,-90,[11,14],[-11,-14],{h:74,w:1,aL:10,hop:10,ln:8})]);
-// 2 轉腿：右腳站穩，左腿在空中往後拉，髖從側面轉到朝前
-drill('dz2','蹬轉② 轉腿','右腳站穩、雙手叉腰；左腿往後拉（腳離地約 20 公分），右腿頂髖，骨盆從側身轉到正對前方，肩膀跟著轉正。',[
-  DZ(.3,-90,[11,14],[-11,-14],{h:70,w:1,aL:4,ln:8}),DZ(.4,-45,[10,-24],[-11,-2],{h:72,w:1,aL:20,ln:8}),DZ(.4,0,[10,-34],[-11,0],{h:74,w:1,aL:22,ln:6}),DZ(.4,-90,[11,14],[-11,-14],{h:70,w:1,aL:4,ln:8})]);
-// 3 連貫：蹬地跳 → 空中轉體 → 左腳落地、右腳往前
-drill('dz','蹬轉（完整）','側身、重心在右腳 → 右腳蹬地起跳、左腿往後拉 → 空中髖轉到朝前 → 左腳先落地、重心換到左腳 → 右腳順勢往前一步。',[
-  DZ(.35,-90,[11,14],[-11,-14],{h:64,w:1,ln:14,arm:'wide'}),
-  DZ(.3,-60,[10,-6],[-11,-2],{h:84,w:.7,hop:26,aL:30,ln:6,arm:'wide'}),
-  DZ(.3,-10,[10,-30],[-11,-4],{h:70,w:.1,hop:4,aR:16,ln:8,arm:'wide'}),
-  DZ(.3,15,[10,-30],[-11,22],{h:68,w:.15,ln:14,arm:'wide'}),
-  DZ(.4,-90,[11,14],[-11,-14],{h:72,w:.8,ln:8,arm:'wide'})]);
+/* 蹬轉（逐格量測：固定鏡頭的教學片段，用姿態辨識算髖／肩連線的轉角、膝角、腳踝離地高度）
+   量到：起跳前膝蓋約 140–150 度、蓄力時支撐腳彎到約 110–120 度；騰空時推蹬腳伸到約 150–165 度、另一腳收起約 95 度；
+   髖從起始側身到落地共轉約 115–145 度（取 130 度：側身 → 轉過正面約 40 度），髖上升約 15–25 公分、腳離地約 10–15 公分；
+   起跳到落地約 0.4–0.5 秒，起跳後約 0.25 秒就轉了 120 度左右；落地時左腳先著地、接著右腳往前一步。
+   世界座標：+z＝朝網，y=-90＝側身（左肩朝網），y=0＝胸口正對網。 */
+var DW=function(dur,y,L,R,o){return P(dur,L,R,Object.assign({y:y,sy:y,ln:7},o||{}))};
+var DL=[-8,16],DR=[8,-16];
+// 1 側身單腳跳：重心壓右腳、膝蓋微彎，右腳蹬地小跳，左腳離地往後勾
+drill('dz1','蹬轉① 側身單腳跳','側身站（左肩朝網），重心壓在右腳，膝蓋微彎蓄力；右腳蹬地向上小跳（約 10 公分），左腳離地往後勾、不要碰地；右腳落地時膝蓋彎曲緩衝。屈膝才有向上蹬的力量。',[
+  DW(.3,-90,DL,DR,{h:82,w:.95,aL:6,arm:'hips'}),
+  DW(.22,-90,DL,DR,{h:76,w:1,aL:9,arm:'hips',ln:11}),
+  DW(.3,-90,[-10,10],DR,{h:86,w:1,aL:12,hop:12,arm:'hips',ln:5})]);
+// 2 轉腿：右腳站穩，左腿往外、往後拉，帶動髖轉過正面；重心換到左腳，右膝順勢往前提
+drill('dz2','蹬轉② 轉腿','雙手叉腰、右腳站穩（膝蓋微彎）；左腿往外、往後拉，腳跟往外擺，帶動髖從側身轉過正面；左腳落地、重心換到左腳，右膝順勢往前提，再放下回到側身。腳跟外擺是為了轉胯，過程中收緊核心。',[
+  DW(.4,-90,DL,DR,{h:84,w:.95,aL:4,arm:'hips'}),
+  DW(.4,-60,[-30,0],DR,{h:84,w:1,aL:24,arm:'hips',fl:-20}),
+  DW(.35,10,[-14,-10],DR,{h:82,w:.5,aL:6,arm:'hips'}),
+  DW(.3,40,[-14,-10],[8,-6],{h:83,w:0,aR:4,arm:'hips'}),
+  DW(.35,30,[-14,-10],[6,10],{h:85,w:0,aR:30,arm:'hips',ln:5})]);
+// 3 完整（加揮拍）：引拍蓄力 → 右腳蹬地起跳、左腿往後拉 → 空中轉髖揮拍 → 左腳落地、右腳往前一步
+drill('dz','蹬轉揮拍（完整）','側身引拍、重心壓右腳屈膝 → 右腳蹬地起跳、左腿往後拉、左手幫忙轉體 → 空中轉髖揮拍擊球 → 左腳先落地、重心換到左腳 → 右腳順勢往前一步。',[
+  DW(.5,-90,DL,DR,{h:80,w:.8,arm:'prep'}),
+  DW(.25,-95,DL,DR,{h:72,w:1,arm:'prep',ln:11}),
+  DW(.12,-60,[-14,6],DR,{h:87,w:1,aL:20,aR:4,arm:'prep',ln:6}),
+  DW(.15,-5,[-16,-4],[8,-12],{h:98,w:.8,aL:40,aR:12,arm:'smash',ln:4}),
+  DW(.13,30,[-14,-8],[10,-8],{h:82,w:.1,aR:14,arm:'over',ln:8}),
+  DW(.12,40,[-14,-8],[10,-6],{h:73,w:0,aR:8,arm:'follow',ln:12}),
+  DW(.3,10,[-14,-8],[14,28],{h:76,w:.45,arm:'follow',ln:12})],{rk:1});
 var AZ={fbhop:62,scissor:66,fblunge:0,bigstep:66,crossjump:28,sqlunge:70,hipin:10,hipout:10,chf:6,chb:6,hknee:40,nethi:40,d_netlow:40,chjump:20,archjump:90,vjump:25,dz1:180,dz2:180,dz:180};
 FW.forEach(function(f){if(f.drill)f.az=AZ[f.id]!=null?AZ[f.id]:8});
-var HL={march:['calf','hipflex'],jj:['calf','quad','add'],xstep:['add','glute'],fbhop:['calf'],lrhop:['calf','glute'],hiprot:['obl','glute','add'],hknee:['hipflex','abs','calf'],kin:['add','hipflex'],kout:['glute','hipflex'],padhip:['glute','add','obl'],sqhip:['quad','glute','add'],bigstep:['quad','glute','ham'],sqlunge:['quad','glute'],vjump:['quad','glute','calf'],archjump:['glute','lowback','calf'],crossjump:['calf','quad'],xjump:['add','calf'],scissor:['quad','glute','calf'],patter:['calf'],fblunge:['quad','glute','ham'],lrlunge:['quad','glute','add'],pad:['calf','quad'],chf:['glute','quad','calf'],chb:['glute','quad','calf'],hipin:['add','hipflex','obl'],hipout:['glute','obl'],nethi:['quad','glute','delt'],d_netlow:['quad','glute','ham'],chjump:['quad','calf','delt'],d_split:['calf','quad'],d_side:['glute','calf'],d_cross:['add','glute'],split:['calf','quad'],chasse:['glute','calf'],cross:['add','glute'],jump:['calf','glute','delt']};
+var HL={dz1:['calf','quad','glute'],dz2:['glute','obl','add'],dz:['quad','glute','obl','calf'],march:['calf','hipflex'],jj:['calf','quad','add'],xstep:['add','glute'],fbhop:['calf'],lrhop:['calf','glute'],hiprot:['obl','glute','add'],hknee:['hipflex','abs','calf'],kin:['add','hipflex'],kout:['glute','hipflex'],padhip:['glute','add','obl'],sqhip:['quad','glute','add'],bigstep:['quad','glute','ham'],sqlunge:['quad','glute'],vjump:['quad','glute','calf'],archjump:['glute','lowback','calf'],crossjump:['calf','quad'],xjump:['add','calf'],scissor:['quad','glute','calf'],patter:['calf'],fblunge:['quad','glute','ham'],lrlunge:['quad','glute','add'],pad:['calf','quad'],chf:['glute','quad','calf'],chb:['glute','quad','calf'],hipin:['add','hipflex','obl'],hipout:['glute','obl'],nethi:['quad','glute','delt'],d_netlow:['quad','glute','ham'],chjump:['quad','calf','delt'],d_split:['calf','quad'],d_side:['glute','calf'],d_cross:['add','glute'],split:['calf','quad'],chasse:['glute','calf'],cross:['add','glute'],jump:['calf','glute','delt']};
 FW.forEach(function(f){if(HL[f.id])f.hl=HL[f.id]});
 // T＝各菜單裡該動作一個循環的秒數（沒寫就用動作本身的節奏）
 var RT=[
@@ -1548,7 +1561,7 @@ var RT=[
  items:['jj','d_split','xstep','fbhop','lrhop','hiprot','hknee','kout','padhip','sqhip','bigstep','sqlunge','vjump','archjump','crossjump','patter','climber']},
 {id:'r2',n:'16 分鐘基礎版（10 式 × 3 組）',work:20,rest:10,sets:3,lv:'中強度',T:{fblunge:2.25},
  items:['jj','xjump','hiprot','scissor','crossjump','kin','kout','fblunge','lrlunge','sqhip']},
-{id:'r3',n:'蹬轉練習（3 步＋完整）',work:30,rest:15,sets:3,lv:'中強度',T:{dz1:.5,dz2:1.5,dz:1.35},
+{id:'r3',n:'蹬轉練習（3 步＋完整）',work:30,rest:15,sets:3,lv:'中強度',T:{dz1:.82,dz2:1.8,dz:1.57},
  items:['dz1','dz2','dz']}];
 // 圖示跟練的姿勢內插：重心與手臂連續不停頓，跳躍走拋物線、著地的腳不滑
 function v2(f,t){
