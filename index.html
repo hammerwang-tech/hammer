@@ -335,6 +335,17 @@ body.ses-on{overflow:hidden}body.ses-on nav,body.ses-on #timer{display:none}
 #ses .sbtn.one .pri{min-height:56px;font-size:calc(18px*var(--fs,1));color:#04222b}
 #ses .sclock b{min-height:56px}
 #ses .cv{height:min(38vh,300px)!important;min-height:0!important;overflow:hidden}#ses .cv canvas{height:100%!important;object-fit:contain!important}
+/* 自訂菜單：清楚的邊界與層次 */
+.card.ed{background:linear-gradient(180deg,#16233a,#101a2c);border:1.5px solid rgba(79,217,238,.32);border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);padding:14px}
+.card.ed select,.card.ed .edsw{width:100%;min-height:46px;border:1.5px solid rgba(79,217,238,.55);border-radius:12px;background:#0a1322;color:#fff;padding:0 12px;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+.card.ed input.edr{border-radius:12px;color:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+.card.ed input.edr{width:auto!important;min-height:46px!important;border:1.5px solid rgba(79,217,238,.55)!important;background:#0a1322!important;padding:0 12px!important}
+.card.ed select:focus,.card.ed input.edr:focus{outline:none;border-color:#4fd9ee;box-shadow:0 0 0 3px rgba(79,217,238,.28)}
+.card.ed .chip{border:1.5px solid rgba(79,217,238,.5);background:#1b2c47;color:#e8f0fc;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.card.ed .chip:active{transform:translateY(1px);box-shadow:none}
+.card.ed .chip[data-ed=del]{border-color:rgba(255,122,133,.7);color:#ffb3ba;background:#2a1822}
+.card.ed .chip:disabled{opacity:.4;border-color:rgba(79,217,238,.2)}
+.card.ed .row+.row{padding-top:10px;border-top:1px dashed rgba(79,217,238,.22)}
 </style>
 </head>
 <body>
@@ -345,7 +356,7 @@ body.ses-on{overflow:hidden}body.ses-on nav,body.ses-on #timer{display:none}
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.61</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.62</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
