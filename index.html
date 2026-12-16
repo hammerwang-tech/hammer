@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.81</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.82</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1832,11 +1832,11 @@ upd('tilt',{az:90,el:10,dia:function(k){var t=k<.5,gap=lerp(30,0,k),rot=lerp(16,
 // ── 幅度小或靜止撐住的動作：直接寫出「現在在做什麼」
 function cue(fn,more){return function(){var g=new T.Group(),s=tagSprite(),last=0,dir=1,ex=more?more():null;s.scale.set(92,23,1);g.add(s);if(ex)g.add(ex.g);
   return {g:g,set:function(P,k){var d=k-last;if(Math.abs(d)>1e-4&&Math.abs(d)<.5)dir=d>0?1:-1;last=k;s.say(fn(k,dir));s.position.set(P.j.hip.x,Math.max(P.j.head.y,P.j.neck.y,P.j.kl.y,P.j.kr.y)+30,P.j.hip.z);if(ex)ex.set(P,k)}}}}
-function hold(id,t){upd(id,{ov:cue(function(){return t})})}
+window.__cue=cue;function hold(id,t){upd(id,{ov:cue(function(){return t})})}
 hold('plank','撐住不動：身體一直線');
 hold('wsit','撐住不動：背貼牆');
-hold('side','撐住不動：髖不下掉');
-hold('squeeze','兩膝用力夾球，停住');
+upd('side',{ov:cue(function(k,d){return k>.97?'髖頂高，停 1 秒':(d>0?'慢慢頂起髖':'慢慢放下')})});
+hold('squeeze','兩膝用力夾球，停住');upd('nordic',{ov:cue(function(k,d){return d>0?'很慢：用大腿後側撐住往前倒':'用手推地回來'})});
 // 靠牆外旋等長：畫出推的方向、接觸點、手肘 90 度、夾毛巾，下面再加俯視圖
 var ISO_DIA='<svg viewBox="0 0 320 236" role="img" aria-label="從頭頂往下看：手肘彎90度，手背往外推牆">'+
   '<text x="160" y="16" text-anchor="middle" font-size="14" font-weight="700">從頭頂往下看（右手為例）</text>'+
@@ -1987,6 +1987,8 @@ cp('invert','evert',POSE.evert.B,POSE.evert.A,{p:[['under','hip',16],['band','fr
 // 標示未指定節奏的新動作：慢一點、終點停一下
 ['hhigh','kick','jjack'].forEach(function(){});
 })();
+
+Object.assign(POSE.catcow,{_ok:false,ov:__cue(function(k,d){return d>0?'慢慢吐氣，低頭拱背':'慢慢吸氣，抬頭塌腰'})});
 // ── 動作庫擴充（rev. 1.12）：徒手（不需器材）動作。需放在 more.js 之後、app.js 之前。
 (function(){
 function mm(id,n,g,mus,s,x){m(id,n,g,mus,s,x,[0,0])}
@@ -2033,7 +2035,7 @@ mm('wraise','俯臥 W 字抬手','傷害預防','下斜方肌、菱形肌、旋�
 cp('wraise','yraise',S({arms:[[.55,-.4,.2],[.55,.8,.1]],pitch:90}),S({arms:[[.55,-.35,-.25],[.55,.78,-.25]],pitch:90,head:-10}),{dur:5000,st:.06,hold:.3,hl:['trap','back','cuff']});
 
 // ── 伸展（靜態，每個 20–30 秒）
-function stat(id,pose,o,from){V(id,from||pose,pose,Object.assign({noarrow:true,noaxis:true,leg:'示範：慢慢進入姿勢、停住，實際要維持 20–30 秒，不要彈震。',dur:6000,st:.1,hold:.4},o||{}))}
+function stat(id,pose,o,from){V(id,from||pose,pose,Object.assign({noarrow:true,noaxis:true,leg:'示範：慢慢進入姿勢、停住，實際要維持 20–30 秒，不要彈震。',dur:6000,st:.1,hold:.4,ov:__cue(function(k,d){return k>.97?'停住 20–30 秒':(d>0?'慢慢進入…':'放鬆回來')})},o||{}))}
 mm('hflexs','髖屈肌伸展（半跪弓步）','伸展','髂腰肌、股直肌（後腿側）',['一腳跪地、另一腳在前成半跪姿，前膝在腳踝正上方。','骨盆微後傾（想像肚臍往上收），上身挺直，慢慢把髖往前推，後腿大腿前側與髖前方有拉伸感。','雙手可向上舉得到更多拉伸。維持 20–30 秒，每邊 2 次。'],'腰過度後仰、前膝超出腳尖太多、後腳膝蓋壓在硬地上沒墊。');
 stat('hflexs',S({ll:[[88,4],[0,4]],rl:[[-8,4],[-98,4]],arms:[[170,10],[175,10]]}),{pin:'fl',az:75,hl:['hipflex','quad']},S({ll:[[84,4],[0,4]],rl:[[-3,4],[-98,4]],arms:[[120,10],[125,10]]}));
 mm('calfw','小腿靠牆伸展','伸展','腓腸肌、比目魚肌、阿基里斯腱',['面向牆，雙手撐牆，一腳在前屈膝，另一腳伸直在後。','後腳腳跟壓在地上、腳尖朝前，身體往牆壓，感覺後腳小腿拉伸（腓腸肌）。','再把後腳膝蓋微彎，維持腳跟貼地，感覺偏下方（比目魚肌／阿基里斯腱）。各 20–30 秒，每邊 2 次。'],'後腳跟抬起、腳尖朝外、彈震。');
