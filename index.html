@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.90</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.91</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1529,6 +1529,8 @@ net('d_netlow','前場擊球（低點位）','最後一步跨大成弓步、腳�
    著地判斷：畫面上腳踝離自己附近最低點的高度（兩腳都離地才算騰空）；著地的腳固定不滑。
    世界座標：+z＝朝網，y=-90＝側身（左肩朝網），y=0＝胸口正對網。每段最後 0.45 秒接回第一格。 */
 // 手：③和完整版用「架拍 → 最高點擊球 → 收拍 → 回到架拍」，依該段起跳／最高點的幀數對時（腳和身體仍是逐幀資料）
+ARMS.dzF1=[[[-.05,.5,.86],[-.1,.25,.96],[-.05,-.1,.99]],[[.45,-.55,.7],[-.2,-.2,.96]]];
+ARMS.dzF2=[[[-.3,.05,.95],[-.35,-.2,.91],[-.25,-.45,.86]],[[.5,-.7,.5],[.1,-.6,.8]]];
 function armTL(tl,i){var k=0;while(k<tl.length-2&&i>=tl[k+1][0])k++;var a=tl[k],b=tl[k+1],u=Math.max(0,Math.min(1,(i-a[0])/(b[0]-a[0]))),e=u*u*(3-2*u),A=ARMS[a[1]],B=ARMS[b[1]];
   return [0,1].map(function(s){return A[s].map(function(v,j){var w=B[s][j]||v;return v.map(function(x,c){return x+(w[c]-x)*e})})})}
 function dzk(c,tl){var F=DZD[c],out=[];
@@ -1539,8 +1541,8 @@ function dzk(c,tl){var F=DZD[c],out=[];
   return out}
 drill('dz1','蹬轉① 側身單腳跳','側身站（左肩朝網），左腳全程離地、往後勾，只用右腳。右膝微彎蓄力，再蹬地向上小跳（髖上升約 15 公分），空中左腳跟往上收；右腳落地時膝蓋彎曲緩衝。屈膝才有向上蹬的力量。',dzk('s1'));
 drill('dz2','蹬轉② 轉腿','雙手叉腰、右腳站穩；左腿抬起往外、往後畫弧，腳跟往外擺帶動髖轉；右腳順勢小跳，空中髖從側身轉過正面（約 160 度）→ 左腳落地接住重心，右膝往前提起 → 右腳踩下去，再轉回側身。過程中收緊核心。',dzk('s2'));
-drill('dz3','蹬轉③ 落地重心轉換','側身架拍（右手肘抬高、拍頭朝上，左手往上指）、重心在右腳 → 蹬地跳起，空中轉髖約 150 度，在跳到最高點時伸直手臂擊球 → 收拍，左腳先落地、膝蓋彎曲接住重心，右膝提起 → 右腳往前踩、左腳跟上，再轉回側身重新架拍。',dzk('s3',[[0,'prep'],[8,'prep'],[12,'smash'],[15,'over'],[20,'follow'],[30,'follow'],[44,'prep'],[56,'prep']]),{rk:1});
-drill('dz','蹬轉揮拍（完整）','側身引拍、重心壓右腳 → 右腳蹬地起跳、左腿往後拉、左手帶動轉體 → 空中轉髖約 150 度揮拍擊球 → 左腳先落地接住重心、右腳順勢往前。',dzk('sf',[[0,'prep'],[17,'prep'],[21,'smash'],[24,'over'],[29,'follow'],[42,'follow']]),{rk:1});
+drill('dz3','蹬轉③ 落地重心轉換','側身架拍（右手肘抬高、拍頭朝上，左手往上指）、重心在右腳 → 蹬地跳起，空中轉髖約 150 度，在跳到最高點時伸直手臂擊球 → 拍子順勢往前揮出去，左腳先落地、膝蓋彎曲接住重心，右膝提起 → 右腳往前踩、左腳跟上，再轉回側身重新架拍。',dzk('s3',[[0,'prep'],[8,'prep'],[12,'smash'],[15,'dzF1'],[20,'dzF2'],[30,'dzF2'],[44,'prep'],[56,'prep']]),{rk:1});
+drill('dz','蹬轉揮拍（完整）','側身引拍、重心壓右腳 → 右腳蹬地起跳、左腿往後拉、左手帶動轉體 → 空中轉髖約 150 度，在最高點擊球、拍子往前揮出去 → 左腳先落地接住重心、右腳順勢往前。',dzk('sf',[[0,'prep'],[17,'prep'],[21,'smash'],[24,'dzF1'],[29,'dzF2'],[42,'dzF2']]),{rk:1});
 var AZ={fbhop:62,scissor:66,fblunge:0,bigstep:66,crossjump:28,sqlunge:70,hipin:10,hipout:10,chf:6,chb:6,hknee:40,nethi:40,d_netlow:40,chjump:20,archjump:90,vjump:25,dz1:100,dz2:110,dz3:100,dz:100};
 FW.forEach(function(f){if(f.drill)f.az=AZ[f.id]!=null?AZ[f.id]:8});
 var HL={dz3:['quad','glute','calf'],dz1:['calf','quad','glute'],dz2:['glute','obl','add'],dz:['quad','glute','obl','calf'],march:['calf','hipflex'],jj:['calf','quad','add'],xstep:['add','glute'],fbhop:['calf'],lrhop:['calf','glute'],hiprot:['obl','glute','add'],hknee:['hipflex','abs','calf'],kin:['add','hipflex'],kout:['glute','hipflex'],padhip:['glute','add','obl'],sqhip:['quad','glute','add'],bigstep:['quad','glute','ham'],sqlunge:['quad','glute'],vjump:['quad','glute','calf'],archjump:['glute','lowback','calf'],crossjump:['calf','quad'],xjump:['add','calf'],scissor:['quad','glute','calf'],patter:['calf'],fblunge:['quad','glute','ham'],lrlunge:['quad','glute','add'],pad:['calf','quad'],chf:['glute','quad','calf'],chb:['glute','quad','calf'],hipin:['add','hipflex','obl'],hipout:['glute','obl'],nethi:['quad','glute','delt'],d_netlow:['quad','glute','ham'],chjump:['quad','calf','delt'],d_split:['calf','quad'],d_side:['glute','calf'],d_cross:['add','glute'],split:['calf','quad'],chasse:['glute','calf'],cross:['add','glute'],jump:['calf','glute','delt']};
