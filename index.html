@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.75</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.76</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1783,8 +1783,8 @@ function angles(list,stage){return function(){var g=new T.Group(),items=list.map
     if(st){var w=stage(P,k);st.say(w.t);st.position.copy(w.p)}}}}}
 
 // ① 哥本哈根：長凳（上腳放在凳面、下腳從凳子下面穿過）
-upd('cph',{A:S({roll:88,side:9,ra:UN,la:[[0,6],[0,0]],ll:[[0,6],[-6,6]],rl:[[10,-20],[-20,-20]]}),
-  B:S({roll:88,side:4,ra:UN,la:[[0,6],[0,0]],ll:[[0,8],[-6,8]],rl:[[6,3],[-30,3]]}),p:[['bench','kl']],az:28,el:14});
+upd('cph',{A:S({roll:88,side:-12,ra:UN,la:[[0,6],[0,0]],ll:[[0,10],[8,10]],rl:[[10,-20],[-20,-20]]}),
+  B:S({roll:88,side:-12,ra:UN,la:[[0,6],[0,0]],ll:[[0,10],[8,10]],rl:[[6,3],[-18,3]]}),p:[['bench','kl']],az:28,el:14});
 // ② 後腳抬高分腿蹲：後腳背放在長凳上固定不動，後膝往下沉、不碰地
 var BZ=-60,BH=31;
 upd('bss',{A:S({ll:[[24,4],[22,4]],rl:[[-5,4],[-35,4]]}),B:S({ll:[[82,4],[-10,4]],rl:[[-14,4],[-100,4]],lean:12}),ik:[['fl',4]],p:[['seat']],az:80,
