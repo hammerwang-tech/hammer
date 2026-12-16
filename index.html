@@ -377,7 +377,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 1.70</p>
+<p class="ver">千錘百練 Hammer ・ rev. 1.71</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1630,16 +1630,16 @@ function L2(a,b){return [a,b]}
 var bent=[[45,5],[-70,5]],sit=[[90,8],[0,8]];
 var POSE={};
 function V(id,A,B,o){POSE[id]=Object.assign({A:A,B:B},o||{})}
-V('skip',S({rl:[[30,3],[-40,3]],arms:[[0,22],[65,30]]}),S({ll:[[30,3],[-40,3]],arms:[[0,22],[65,30]]}),{pin:'hip',arc:9,hl:['calf']});
+V('skip',S({rl:[[30,3],[-40,3]],arms:[[0,22],[65,30]]}),S({ll:[[30,3],[-40,3]],arms:[[0,22],[65,30]]}),{pin:'hip',arc:9,hl:['calf'],dur:900,st:.02,hold:.02});
 V('arm',S({arms:[[22,88],[22,88]]}),S({arms:[[-22,96],[-22,96]]}),{az:15,hl:['delt']});
 // 世界最偉大伸展：前膝在腳踝正上方、後腿幾乎伸直、撐地手在肩下前腳內側、胸椎往前腳側打開、骨盆不動
 var lf={ll:[[95,16],[0,9]],rl:[[-58,6],[-76,6]]},dn=[.02,-1,.04],up_=[.06,1,0];
 V('wgs',S(Object.assign({la:[dn,dn],ra:[dn,dn],lean:73},lf)),S(Object.assign({la:[up_,up_],ra:[dn,dn],lean:60,twist:-62},lf)),{pin:'fl',ground:'fl',h:6,armWorld:true,tspine:true,az:38,el:12,hl:['hipflex','back']});
 V('hip',S({ll:[[85,0],[-10,0]],arms:[[10,30],[50,30]]}),S({ll:[[55,55],[-5,30]],arms:[[10,30],[50,30]]}),{az:25,pin:'fr',hl:['hipflex']});
-V('pogo',S({legs:[[7,5],[-8,5]],arms:[[0,12],[75,8]]}),S({arms:[[0,12],[80,8]]}),{pin:'hip',lift:[0,16],pf:[0,40],hl:['calf']});
-V('split',S({legs:[[10,6],[-10,6]],arms:[[25,18],[95,12]],lean:15}),S({legs:[[38,24],[-28,16]],arms:[[30,22],[100,12]],lean:22}),{pin:'hip',lift:[14,0],az:25,hl:['quad','calf']});
-V('bound',S({ll:[[32,6],[-28,6]],rl:[[5,22],[-85,12]],arms:[[10,35],[55,30]],lean:18,shift:28}),S({rl:[[32,6],[-28,6]],ll:[[5,22],[-85,12]],arms:[[10,35],[55,30]],lean:18,shift:-28}),{pin:'hip',arc:20,az:10,hl:['glute','quad']});
-V('sjump',S({legs:[[58,9],[-28,5]],arms:[[-45,9],[-40,9]],lean:32}),S({arms:[[168,9],[172,9]]}),{lift:[0,24],pf:[0,35],az:60,hl:['quad','glute','calf']});
+V('pogo',S({legs:[[7,5],[-8,5]],arms:[[0,12],[75,8]]}),S({arms:[[0,12],[80,8]]}),{pin:'hip',lift:[0,16],pf:[0,40],hl:['calf'],dur:700,st:0,hold:0});
+V('split',S({legs:[[10,6],[-10,6]],arms:[[25,18],[95,12]],lean:15}),S({legs:[[38,24],[-28,16]],arms:[[30,22],[100,12]],lean:22}),{pin:'hip',lift:[14,0],az:25,hl:['quad','calf'],dur:1000,st:.05,hold:.15});
+V('bound',S({ll:[[32,6],[-28,6]],rl:[[5,22],[-85,12]],arms:[[10,35],[55,30]],lean:18,shift:28}),S({rl:[[32,6],[-28,6]],ll:[[5,22],[-85,12]],arms:[[10,35],[55,30]],lean:18,shift:-28}),{pin:'hip',arc:20,az:10,hl:['glute','quad'],dur:1600,st:.04,hold:.12});
+V('sjump',S({legs:[[58,9],[-28,5]],arms:[[-45,9],[-40,9]],lean:32}),S({arms:[[168,9],[172,9]]}),{lift:[0,24],pf:[0,35],az:60,hl:['quad','glute','calf'],dur:1600,st:.08,hold:.12});
 V('ssq',S({ll:[[25,4],[-5,4]],rl:[[-22,4],[-30,4]]}),S({ll:[[86,4],[0,4]],rl:[[-4,4],[-92,4]]}),{pin:'fl',az:75,hl:['quad','glute']});
 V('bss',S({ll:[[24,4],[-8,4]],rl:[[-22,4],[-92,4]]}),S({ll:[[84,4],[-12,4]],rl:[[-14,4],[-116,4]]}),{pin:'fl',az:75,p:[['under','fr']],ground:'fl',hl:['quad','glute']});
 V('rlunge',S(),S({ll:[[86,4],[0,4]],rl:[[-6,4],[-90,4]]}),{pin:'fl',az:70,hl:['quad','glute']});
@@ -1690,7 +1690,7 @@ V('evert',S({ll:sit,rl:[[90,3],[-.06,-.74,.67]]}),S({ll:sit,rl:[[90,3],[.4,-.66,
 V('balance',S({rl:[[36,4],[-48,4]],arms:[[0,48],[20,48]]}),S({rl:[[36,4],[-48,4]],arms:[[0,62],[20,62]],side:6}),{pin:'fl',az:20,hl:['glute','calf']});
 V('reach',S({ll:[[32,3],[-22,3]],rl:[[48,3],[34,3]],lean:10,arms:[[30,30],[70,20]]}),S({ll:[[32,3],[-22,3]],rl:[[4,44],[4,40]],lean:10,arms:[[30,30],[70,20]]}),{pin:'fl',az:25,el:25,hl:['glute','quad']});
 var mcA={ll:[[122,10],[-16,6]],rl:[[0,3],[0,2]],arms:[[66,10],[66,4]],pitch:66},mcB={rl:[[122,10],[-16,6]],ll:[[0,3],[0,2]],arms:[[66,10],[66,4]],pitch:66};
-V('climber',S(mcA),S(mcB),{pin:'wr',az:70,el:16,hl:['abs','hipflex']});
+V('climber',S(mcA),S(mcB),{pin:'wr',az:70,el:16,hl:['abs','hipflex'],dur:1000,st:0,hold:0});
 
 V('bpull',S({arms:[[90,4],[90,2]]}),S({arms:[[90,82],[90,88]]}),{az:28,el:18,p:[['link','wl','wr']],hl:['back','delt','cuff']});
 V('er90',S({ra:[[90,86],[0,0,1]]}),S({ra:[[90,86],[0,1,0]]}),{az:48,el:14,p:[['band','wr','wr',0,-12,62]],hl:['cuff','delt']});
@@ -2338,7 +2338,7 @@ $('#timer button').onclick=function(){rest(0)};
 
 // ── 自動跟練（今天頁「開始訓練」）
 var ses=null,sesTick=null,sesFig=null,sesAC=null,sesWL=null;
-var FASTMV={skip:1.1,pogo:1,jj:1,hknee:1,kick:1};
+var FASTMV={skip:1.1,pogo:1,jj:1,hknee:1,kick:1,split:1,bound:1.3,sjump:1.5,ljump:1.2,brotx:2,bslam:2,bchest:2};
 function sesParse(it){var m=String(it[2]),parts=[''];
   if(/每(邊|側|腿|手)|左右/.test(m))parts=['左邊','右邊'];else if(/前後各/.test(m))parts=['往前','往後'];
   var mi=m.match(/(\d+)\s*分鐘/),sc=m.match(/(\d+)\s*秒/);
