@@ -322,6 +322,7 @@ body.ses-on{overflow:hidden}body.ses-on nav,body.ses-on #timer{display:none}
 
 #ses .sr{display:flex;gap:8px}#ses .sq{min-height:38px;padding:0 12px;border-radius:99px;border:1px solid rgba(79,217,238,.35);background:none;color:var(--ink);font-weight:700;font-size:calc(13px*var(--fs,1))}
 .eqp{display:flex;align-items:center;gap:10px;padding:8px 16px 4px}.eqp small{color:var(--mute);white-space:nowrap}.eqp .row{flex-wrap:wrap;gap:6px}
+#ses .sfig{position:relative}#ses.isrest .sfig .v3d{opacity:.22}#ses.isrest .sfig .v3d.x{opacity:.5}#ses .rovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}#ses .rovl b{font-size:calc(72px*var(--fs,1));color:#ffd9a0;letter-spacing:.1em;text-shadow:0 0 24px rgba(255,184,84,.7),0 2px 6px #000}#ses .rovl small{font-size:calc(16px*var(--fs,1));color:#ffcf8a}#ses .rovl.pre b{font-size:calc(48px*var(--fs,1))}
 #ses.isrest .sfig{border-color:rgba(255,184,84,.6);background:#1a1408}#ses.isrest .sclock b{text-shadow:0 0 18px rgba(255,184,84,.5);color:#ffd9a0}#ses.isrest .spb i{background:#ffb454;box-shadow:0 0 8px rgba(255,184,84,.6)}#ses.isrest .sbtn .pri{background:linear-gradient(180deg,#ffc56e,#e8902a);box-shadow:0 0 20px rgba(255,184,84,.35)}
 #ses .sname span.rest{background:rgba(255,184,84,.16);color:#ffb454}
 #ses .spb{height:5px;border-radius:3px;background:#28405e;margin:8px 0 6px;overflow:hidden}#ses .spb i{display:block;height:100%;width:0;background:var(--neon);box-shadow:0 0 8px rgba(79,217,238,.6)}
@@ -379,7 +380,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.04</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.05</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2590,15 +2591,15 @@ function sesView(){var el=sesEl(),h='';if(ses.vp!==ses.phase+ses.i+'|'+ses.s+'|'
   var x=sesCur(),ph=ses.phase,v=M[x.it[0]],pr=x.pr,showId=v.id,label='',sub='',big='',hint='',mainBtn='';
   var partTxt=pr.parts[ses.p]?('・'+pr.parts[ses.p]):'';
   if(ph==='prep'){label='準備 · '+x.lab;sub='第 '+ses.s+' / '+x.it[1]+' 組・'+x.it[2];hint='看一下示範，倒數結束就開始';mainBtn='直接開始'}
-  else if(ph==='work'){label=x.lab+' · 進行中'+partTxt;sub='第 '+ses.s+' / '+x.it[1]+' 組・'+x.it[2];hint=pr.kind==='rep'?('跟著節拍數，目標 '+(pr.lo===pr.hi?pr.lo:pr.lo+'–'+pr.hi)+' 下；做不到就按「完成這組」'):'倒數結束自動記一組';mainBtn='完成這組'}
-  else if(ph==='swap'){label='換邊';sub='接著做：'+pr.parts[ses.p+1];hint='換到另一邊，倒數結束繼續';mainBtn='直接開始'}
+  else if(ph==='work'){label=x.lab+' · 進行中'+partTxt;sub='第 '+ses.s+' / '+x.it[1]+' 組・'+x.it[2]+(pr.parts.length>1?'（'+pr.parts.join('、')+'都做完才算 1 組）':'');hint=pr.kind==='rep'?('跟著節拍數，目標 '+(pr.lo===pr.hi?pr.lo:pr.lo+'–'+pr.hi)+' 下；做不到就按「完成這組」'):'倒數結束自動記一組';mainBtn='完成這組'}
+  else if(ph==='swap'){label='換邊';sub='接著做：'+pr.parts[ses.p+1]+'（同一組，做完才算 1 組）';hint='換到另一邊，倒數結束繼續';mainBtn='直接開始'}
   else {var nextSame=ses.s<x.it[1],nx=null;if(!nextSame){var n=ses.items.length;for(var c=1;c<=n;c++){var q=ses.items[(ses.i+c)%n];if((S.sets[iso()+q.key]||0)<q.it[1]){nx=q;break}}}
     var tg=nextSame?x:nx||x;showId=M[tg.it[0]].id;v=M[tg.it[0]];label='休息';sub=nextSame?('下一組：'+v.n+' 第 '+(ses.s+1)+' / '+x.it[1]+' 組'):('接下來：'+v.n+'（'+tg.it[1]+' 組 × '+tg.it[2]+'）');hint='放鬆呼吸，時間到自動開始';mainBtn='略過休息';
-    if(ses.core5){if(ses.pre){label='休息 · 準備換動作';sub='下一個：'+v.n;hint='現在換到起始姿勢，倒數結束就開始'}else{showId='c5rest';label='休息 · 躺平放鬆';sub='下一個：'+v.n;hint='全身放鬆、慢慢呼吸；最後 5 秒會示範下一個動作的起始姿勢'}}}
+    if(ses.core5&&ses.pre){label='休息 · 準備換動作';hint='現在換到起始姿勢，倒數結束就開始'}}
   var steps=v.s.map(function(z){return '<li>'+z+'</li>'}).join('');
-  h=sesViewHead()+'<div class="sname"><span class="'+(ph==='rest'?'rest':'')+'">'+label+'</span><h2>'+(ph==='rest'&&showId==='c5rest'?'休息一下':v.n)+'</h2><small>'+sub+'</small></div><div class="sfig" id="sesFig"></div><div class="sclock"><b id="sesClock"></b><div class="spb"><i id="sesPb"></i></div><small>'+(ses.paused?'已暫停':hint)+'</small></div><div class="sbtn"><button type="button" data-s="pause">'+(ses.paused?'▶ 繼續':'⏸ 暫停')+'</button><button type="button" class="pri" data-s="main">'+mainBtn+'</button><button type="button" data-s="'+(ph==='rest'?'plus':'skip')+'">'+(ph==='rest'?'＋15 秒':'跳過動作')+'</button></div><div class="sbtn two"><button type="button" data-s="prev">‹ 上一個動作</button><button type="button" data-s="skip">下一個動作 ›</button></div><ol class="ssteps">'+steps+'</ol><p class="mute sint"><b>練到：</b>'+v.mus+'</p>';
+  h=sesViewHead()+'<div class="sname"><span class="'+(ph==='rest'?'rest':'')+'">'+label+'</span><h2>'+v.n+'</h2><small>'+sub+'</small></div><div class="sfig" id="sesFig"></div><div class="sclock"><b id="sesClock"></b><div class="spb"><i id="sesPb"></i></div><small>'+(ses.paused?'已暫停':hint)+'</small></div><div class="sbtn"><button type="button" data-s="pause">'+(ses.paused?'▶ 繼續':'⏸ 暫停')+'</button><button type="button" class="pri" data-s="main">'+mainBtn+'</button><button type="button" data-s="'+(ph==='rest'?'plus':'skip')+'">'+(ph==='rest'?'＋15 秒':'跳過動作')+'</button></div><div class="sbtn two"><button type="button" data-s="prev">‹ 上一個動作</button><button type="button" data-s="skip">下一個動作 ›</button></div><ol class="ssteps">'+steps+'</ol><p class="mute sint"><b>練到：</b>'+v.mus+'</p>';
   el.className=ph==='rest'?'isrest':'';el.innerHTML=h;
-  var slot=$('#sesFig');if(slot){try{if(!sesFig)sesFig=viewer();slot.appendChild(sesFig.el);if(ses.figId!==showId){ses.figId=showId;sesFig.show(showId)}}catch(e){slot.textContent='這支手機無法顯示 3D，請看下面的文字步驟。'}}
+  var slot=$('#sesFig');if(slot){try{if(!sesFig)sesFig=viewer();slot.appendChild(sesFig.el);if(ph==='rest'){var ov=document.createElement('div');ov.className='rovl'+(ses.pre?' pre':'');ov.innerHTML='<b>'+(ses.pre?'準備':'休息')+'</b><small>'+(ses.pre?'換到起始姿勢':'放鬆呼吸')+'</small>';slot.appendChild(ov)}if(ses.figId!==showId){ses.figId=showId;sesFig.show(showId)}}catch(e){slot.textContent='這支手機無法顯示 3D，請看下面的文字步驟。'}}
   sesUI()}
 
 function navPush(t){try{history.pushState({tab:t},'')}catch(e){}}
