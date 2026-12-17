@@ -544,6 +544,29 @@ body:not([data-tab="today"]) .cta{display:none}
 </style>
 </head>
 <body>
+<style>
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(520px 360px at 50% 42%,#0f3a5c 0,transparent 70%),#060b16;transition:opacity .45s ease,visibility .45s;overflow:hidden}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+#splash:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(79,217,238,.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(79,217,238,.05) 1px,transparent 1px) 0 0/32px 32px;animation:spIn .8s ease both}
+#splash .sp-ring{position:relative;width:104px;height:104px;display:grid;place-items:center}
+#splash .sp-ring:before,#splash .sp-ring:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #4fd9ee;opacity:0;animation:spRing 1.5s ease-out .25s both}
+#splash .sp-ring:after{animation-delay:.55s}
+#splash img{width:84px;height:84px;border-radius:20px;image-rendering:auto;filter:drop-shadow(0 0 14px rgba(79,217,238,.75));animation:spLogo .7s cubic-bezier(.2,1.4,.4,1) both}
+#splash .sp-t{position:relative;font-size:34px;font-weight:800;letter-spacing:.14em;color:#e8f6ff;text-shadow:0 0 18px rgba(79,217,238,.7);display:flex}
+#splash .sp-t i{font-style:normal;opacity:0;animation:spChar .5s ease both}
+#splash .sp-h{position:relative;font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.7em;margin-right:-.7em;color:#4fd9ee;opacity:0;animation:spIn .5s ease 1s both}
+#splash .sp-bar{position:relative;width:150px;height:2px;background:rgba(79,217,238,.18);overflow:hidden;border-radius:2px}
+#splash .sp-bar:after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#4fd9ee,transparent);animation:spBar 1.1s ease-in-out .5s infinite}
+@keyframes spIn{from{opacity:0}to{opacity:1}}
+@keyframes spLogo{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes spRing{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes spChar{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spBar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+</style>
+<div id="splash" aria-hidden="true"><div class="sp-ring"><img alt="" src="data:image/png;base64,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"></div><div class="sp-t"><i style="animation-delay:.45s">千</i><i style="animation-delay:.55s">錘</i><i style="animation-delay:.65s">百</i><i style="animation-delay:.75s">練</i></div><div class="sp-h">HAMMER</div><div class="sp-bar"></div></div>
+<script>(function(){var e=document.getElementById('splash');if(!e)return;var d=0,t0=Date.now();function go(){if(d)return;d=1;e.classList.add('out');setTimeout(function(){e.remove()},600)}e.addEventListener('click',go);setTimeout(go,Math.max(300,1900-(Date.now()-t0)));setTimeout(go,4000)})()</script>
+
 <main>
 <header>
 <img src="data:image/png;base64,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" alt="" width="42" height="42">
@@ -551,7 +574,7 @@ body:not([data-tab="today"]) .cta{display:none}
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.16</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.18</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2913,76 +2936,6 @@ document.addEventListener('change',function(e){
   if(t.classList.contains('edr')&&L){var it2=L[+t.dataset.i];if(it2){it2[2]=t.value.trim()||it2[2];save()}}
 if(e.target.classList.contains('tst'))$('#pass').disabled=[].some.call(document.querySelectorAll('.tst'),function(c){return!c.checked})});
 fsApply();render();
-// ── 匿名使用統計（rev 2.15）
-// 記錄：第一次使用、每次使用的開始與結束時間、各分頁停留秒數、點開哪些動作、跟練開始／完成／中途結束與時長、步法跟練。
-// 不記姓名、帳號、位置；裝置代號是隨機產生的。使用者可在「紀錄」頁最下面關閉。
-// 資料先存在手機（最多 1500 筆），有網路時批次送到 TRACK_URL（Google Apps Script 網址）；網址空白時只累積不送。
-var TRACK_URL='https://script.google.com/macros/s/AKfycbzos5Esnc1T0rk3SWy0x-GEHxq4rqG7G5-uYrUD2pGfCbJViBJJClRgZ3MzOr5-ulg36g/exec';
-(function(){
-  var TK='yulian-track',st;
-  try{st=JSON.parse(localStorage.getItem(TK))||{}}catch(e){st={}}
-  if(!st.id){st.id=Math.random().toString(36).slice(2,6)+Date.now().toString(36).slice(-4);st.first=new Date().toISOString();st.on=true;st.q=[];st.seen=false}
-  if(!st.q)st.q=[];
-  function keep(){try{localStorage.setItem(TK,JSON.stringify(st))}catch(e){}}
-  var VER=(((document.querySelector('.ver')||{}).textContent||'').match(/rev\. ([\d.]+)/)||[])[1]||'';
-  var SRC=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'app':/github\.io$/.test(location.hostname)?'web':/claude|anthropic/.test(location.hostname)?'claude':'other';
-  function log(ev,name,val){if(!st.on)return;st.q.push([new Date().toISOString(),st.id,VER,SRC,ev,String(name==null?'':name).slice(0,40),Math.round(val||0)]);if(st.q.length>1500)st.q=st.q.slice(-1500);keep()}
-  var sending=false;
-  function flush(beacon){
-    if(!TRACK_URL||!st.on||!st.q.length||sending)return;
-    var rows=st.q.slice(0,300),body=JSON.stringify({rows:rows,first:st.first});
-    if(beacon&&navigator.sendBeacon){try{if(navigator.sendBeacon(TRACK_URL,new Blob([body],{type:'text/plain'}))){st.q=st.q.slice(rows.length);keep()}}catch(e){}return}
-    if(!window.fetch||navigator.onLine===false)return;sending=true;
-    fetch(TRACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:body,keepalive:true})
-      .then(function(){st.q=st.q.slice(rows.length);keep();sending=false;if(st.q.length)setTimeout(flush,1500)})
-      .catch(function(){sending=false});
-  }
-  // 停留時間：只算畫面在前景的時間，切分頁或切走時結算
-  var curTab=null,since=0;
-  function nameTab(t){return (window.TTL&&TTL[t])||({today:'今天'})[t]||t}
-  function settle(){if(curTab&&since){var s=(Date.now()-since)/1000;if(s>=1)log('time',nameTab(curTab),Math.min(s,3600))}since=document.hidden?0:Date.now()}
-  function onTab(t){if(t===curTab)return;settle();curTab=t;log('tab',nameTab(t),0)}
-  // 每次使用：open＝開始（name 帶第一次使用日期），close＝結束（val＝這次用了幾秒）。App 在前景的一段時間算一次
-  var sesT=0;
-  function begin(){sesT=Date.now();log('open',st.first.slice(0,10),0)}
-  function end(){if(!sesT)return;log('close',st.first.slice(0,10),(Date.now()-sesT)/1000);sesT=0}
-  begin();
-  document.addEventListener('visibilitychange',function(){if(document.hidden){settle();end();flush(true)}else{since=Date.now();begin();flush()}});
-  window.addEventListener('pagehide',function(){if(!document.hidden){settle();end()}flush(true)});
-  setInterval(function(){if(!document.hidden){settle();flush()}},60000);
-  // 包住現有函式（都在全域）
-  if(typeof render==='function'){var _r=render;render=function(){var x=_r.apply(this,arguments);try{onTab(tab);if(tab==='log')logPanel();notice()}catch(e){}return x}}
-  var sk='';
-  if(typeof sesStart==='function'){var _s=sesStart;sesStart=function(kind){sk=kind==='core5'?'5 分鐘核心':'今天的課表';log('train_open',sk,0);return _s.apply(this,arguments)}}
-  if(typeof sesPhase==='function'){var _p=sesPhase;sesPhase=function(ph){var was=window.ses&&ses.phase;var x=_p.apply(this,arguments);try{
-    if(ph==='prep'&&was==='intro')log('train_start',sk,0);
-    if(ph==='fin')log('train_done',sk,ses.elapsed||0);
-    if(ph==='fin2')log('train_stop',sk,ses.elapsed||0)}catch(e){}return x}}
-  // 點擊：動作卡、步法跟練、訓練子頁
-  var rid='r1',ft=0;
-  document.addEventListener('click',function(e){try{
-    var b=e.target.closest('button,[data-open]');if(!b)return;var d=b.dataset;
-    if(d.open&&typeof list==='object'&&list[d.open]&&open!==d.open){var id=list[d.open][0];log('move',(M[id]&&M[id].n)||id,0)}
-    else if(d.rt){rid=d.rt}
-    else if(b.id==='rtgo'){var r=(window.RT||[]).filter(function(x){return x.id===rid})[0],n=r?r.n:rid;
-      if(/停止/.test(b.textContent)){log('foot_stop',n,ft?(Date.now()-ft)/1000:0);ft=0}else{log('foot_start',n,0);ft=Date.now()}}
-    else if(b.id==='go'){log('foot_learn','步法練習',0)}
-    else if(d.f){var f=(window.FW||[]).filter(function(x){return x.id===d.f})[0];log('foot_pick',f?f.n:d.f,0)}
-    else if(d.sub){log('foot_sub',d.sub,0)}
-  }catch(x){}},true);
-  // 第一次打開的告知
-  function notice(){if(st.seen||document.getElementById('trknote'))return;var el=document.createElement('div');el.id='trknote';
-    el.setAttribute('style','position:fixed;left:10px;right:10px;bottom:84px;z-index:60;padding:12px 14px;border-radius:14px;background:rgba(8,20,36,.96);border:1px solid rgba(79,217,238,.45);color:#e6f4ff;font-size:calc(14px*var(--fs,1));line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)');
-    el.innerHTML='為了把 App 做得更好，會匿名記錄你用了哪些功能、用了多久，不會記姓名或位置。可以在「紀錄」頁最下面關閉。<div style="text-align:right;margin-top:8px"><button type="button" class="chip" id="trkok">知道了</button></div>';
-    document.body.appendChild(el);el.querySelector('#trkok').onclick=function(ev){ev.stopPropagation();st.seen=true;keep();el.remove()}}
-  // 紀錄頁最下面的開關
-  function logPanel(){var v=document.getElementById('view');if(!v||document.getElementById('trkpanel'))return;var c=document.createElement('div');c.className='card';c.id='trkpanel';
-    c.innerHTML='<h3>匿名使用統計</h3><p class="mute">記錄用了哪些功能和時間，幫助決定之後要做什麼。不含姓名、位置。裝置代號：'+st.id+'</p><div class="row"><button type="button" class="chip" data-trk="1" aria-pressed="'+!!st.on+'">開啟</button><button type="button" class="chip" data-trk="0" aria-pressed="'+!st.on+'">關閉</button></div>';
-    c.addEventListener('click',function(ev){var b=ev.target.closest('[data-trk]');if(!b)return;ev.stopPropagation();st.on=b.dataset.trk==='1';if(!st.on)st.q=[];keep();c.querySelectorAll('[data-trk]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})});
-    v.appendChild(c)}
-  window.__trk={st:st,flush:flush,log:log};
-  setTimeout(function(){try{onTab(tab);if(tab==='log')logPanel();notice()}catch(e){}flush()},800);
-})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})</script>
 </body>
