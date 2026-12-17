@@ -370,6 +370,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 .planbox .acc{margin:0;border:0;border-top:1px solid rgba(79,217,238,.18);border-radius:0;background:none;counter-increment:pb}
 .planbox .acc.open{border-color:rgba(79,217,238,.18)}
 .planbox .acch b::before{content:counter(pb);display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:8px;border-radius:50%;background:var(--neon);color:#06222b;font-size:.8em;font-weight:900;vertical-align:.05em}
+.dose{border-radius:12px;padding:2px 10px}.dose>span{white-space:nowrap}.tempo{display:table;margin-top:6px;padding:1px 9px;border:1px solid var(--neon);border-radius:12px;color:var(--neon);font-weight:700;font-size:calc(12.5px*var(--fs,1))}
 </style>
 </head>
 <body>
@@ -380,7 +381,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.09</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.10</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2379,6 +2380,7 @@ function smartRows(di){
   return rows;
 }
 var NOBAND={row:'traise',face:'wraise',rot:'rtwist',pallof:'plkleg',evert:'reach',brotx:'rtwist',bslam:'hollow'};
+function doseH(it){var s=String(it[2]),m=s.match(/^(.*?)（(.+)）$/),main=m?m[1]:s,tp=m?m[2]:'';var TP={'下 3 秒':'往下數 3 秒','3 秒下 3 秒上':'下 3 秒、上 3 秒'};tp=TP[tp]||tp;return '<span class="dose"><span>'+it[1]+' 組 ×</span> <span>'+main+'</span></span>'+(tp?'<span class="tempo">'+tp+'</span>':'')}
 function baseList(di){var r=baseList0(di);if(!(S.custom&&S.custom[di])){var sd={};r=r.map(function(i){if(i[0]!=='nordic'||!M.rdl)return i;return ['rdl',i[1],'每邊 8 下（下 3 秒）',i[3],'不用人幫忙壓腳，也能練大腿後側的離心控制，降低拉傷風險。']}).filter(function(i){if(sd[i[0]])return false;sd[i[0]]=1;return true})}if(S.noband&&!(S.custom&&S.custom[di])){var seen={};r=r.map(function(i){var k=NOBAND[i[0]];if(!k||!M[k])return i;var j=i.slice();j[0]=k;return j}).filter(function(i){if(seen[i[0]])return false;seen[i[0]]=1;return true})}return r}
 function baseList0(di){
   if(S.custom&&S.custom[di])return S.custom[di].filter(function(i){return M[i[0]]}).map(function(i){return i.slice()});
@@ -2406,7 +2408,7 @@ function vEdit(){
 function card(it,key){
   var v=M[it[0]],done=S.sets[iso()+key]||0,isOpen=open===key,o='';
   list[key]=it;
-  o+='<article class="card ex'+(done>=it[1]?' done':'')+'"><button class="exh" type="button" data-open="'+key+'" aria-expanded="'+isOpen+'"><img class="fig" alt="'+v.n+'示意圖" data-thumb="'+v.id+'"><span><h3>'+v.n+'</h3><span class="dose">'+it[1]+' 組 × '+it[2]+'</span><span class="why" style="display:block">'+it[4]+'</span></span></button>';
+  o+='<article class="card ex'+(done>=it[1]?' done':'')+'"><button class="exh" type="button" data-open="'+key+'" aria-expanded="'+isOpen+'"><img class="fig" alt="'+v.n+'示意圖" data-thumb="'+v.id+'"><span><h3>'+v.n+'</h3>'+doseH(it)+'<span class="why" style="display:block">'+it[4]+'</span></span></button>';
   if(isOpen){
     o+='<div class="more"><div data-3d="'+v.id+'"></div><ol>'+v.s.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><p class="mute"><b>常見錯誤：</b>'+v.x+'<br><b>練到：</b>'+v.mus+(it[3]?'<br><b>組間休息：</b>'+it[3]+' 秒':'')+'</p><div class="sets"><span class="mute">做完一組點一下</span>';
     for(var k=1;k<=it[1];k++)o+='<button type="button" data-set="'+key+'" data-k="'+k+'" aria-pressed="'+(k<=done)+'">'+k+'</button>';
