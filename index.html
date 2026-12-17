@@ -582,7 +582,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.22</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.23</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2878,11 +2878,17 @@ function sesView(){var el=sesEl(),h='';if(ses.vp!==ses.phase+ses.i+'|'+ses.s+'|'
   var slot=$('#sesFig');if(slot){try{if(!sesFig)sesFig=viewer();slot.appendChild(sesFig.el);if(ses.figId!==showId){ses.figId=showId;sesFig.show(showId)}sesFig.on=(ph==='work'&&!ses.paused);if(ph!=='work')sesFig.k=0}catch(e){slot.textContent='這支手機無法顯示 3D，請按「看做法」看文字步驟。'}}
   sesUI()}
 
-function navPush(t){try{history.pushState({tab:t},'')}catch(e){}}
-try{history.replaceState({tab:'today'},'')}catch(e){}
+var navDepth=0;
+function navPush(t){try{history.pushState({tab:t,depth:navDepth+1},'');navDepth++}catch(e){}}
+// 底部分頁彼此平行：離開今天只多一層，分頁之間切換用取代；回今天直接退回根，按一次返回就離開
+function navTo(t){if(t===tab)return;
+  if(t==='today'){if(navDepth>0){var n=navDepth;navDepth=0;try{history.go(-n)}catch(e){}}return}
+  if(SUB[t]||navDepth===0){navPush(t);return}
+  try{history.replaceState({tab:t,depth:navDepth},'')}catch(e){}}
+try{history.replaceState({tab:'today',depth:0},'')}catch(e){}
 window.addEventListener('popstate',function(e){
   if(ses){if(ses.phase==='intro'){sesClose(true)}else{if(/^(prep|work|swap|rest)$/.test(ses.phase)&&!ses.paused)sesAct('pause');try{history.pushState({ses:1},'')}catch(x){}}return}
-  var st=e.state;tab=(st&&st.tab)||'today';open=null;msg='';render();window.scrollTo(0,0)});
+  var st=e.state;tab=(st&&st.tab)||'today';navDepth=(st&&st.depth)||0;open=null;msg='';render();window.scrollTo(0,0)});
 document.addEventListener('click',function(e){
   var el=e.target.closest('button,[data-area]');if(!el||el.closest('#timer')||el.closest('.v3d')||el.closest('.fw'))return;
   var d=el.dataset,y=window.scrollY,top=false;
@@ -2891,8 +2897,8 @@ document.addEventListener('click',function(e){
   else if(d.act==='edit'){secOpen.main=true;editing=true;S.custom[day]=S.custom[day]||undefined;goMain=true}
   else if(d.sec){secOpen[d.sec]=!secOpen[d.sec]}
   else if(d.fsz!==undefined){S.fsz=+d.fsz;save();fsApply()}
-  else if(d.tab){if(d.tab!==tab)navPush(d.tab);tab=d.tab;open=null;msg='';top=true}
-  else if(d.go){if(tab!=='today')navPush('today');tab='today';day=+d.go;open=null;top=true}
+  else if(d.tab){navTo(d.tab);tab=d.tab;open=null;msg='';top=true}
+  else if(d.go){navTo('today');tab='today';day=+d.go;open=null;top=true}
   else if(d.day){day=+d.day;open=null;ready=null;msg=''}
   else if(d.band){S.noband=d.band==='n';save();render()}
   else if(d.mode){S.mode=d.mode;save()}
