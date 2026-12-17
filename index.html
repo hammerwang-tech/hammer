@@ -380,7 +380,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.08</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.09</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2107,6 +2107,9 @@ V('cobra',S({legs:[[0,3],[0,3]],arms:[[90,3],[96,3]],pitch:90,lean:-36,head:-4})
 var XL=[[-12,6],[-24,-34]];V('lraise',S({legs:[[8,-5],[8,0]],la:XL,ra:XL,pitch:-90}),S({legs:[[60,-5],[60,0]],la:XL,ra:XL,pitch:-90}),{pin:'hip',ground:'hip',h:6,az:80,ik:[['wl',4],['wr',4]],dur:1800,st:.04,hold:.12,hl:['abs','hipflex']});
 var tt=[[90,4],[0,4]],DU=[[90,6],[90,4]];V('deadbug',S({ll:[[12,4],[10,4]],rl:tt,ra:[[174,6],[176,4]],la:DU,pitch:-90}),S({rl:[[12,4],[10,4]],ll:tt,la:[[174,6],[176,4]],ra:DU,pitch:-90}),{M:S({legs:tt,arms:DU,pitch:-90}),pin:'hip',ground:'hip',h:6,az:65,el:28,dur:3600,st:.03,hold:.06,hl:['abs']});
 })();
+
+// rev. 2.09：分腿蹲下蹲時後膝成為最低點會讓地面基準跳一下（抖動）→ 固定用前腳當地面
+if(POSE.ssq){POSE.ssq.ground='fl';POSE.ssq._ok=false}
 // ── 殺球力量：彈力帶／徒手可做的爆發與過頭動作。需放在 more2.js 之後、app.js 之前。
 (function(){
 function mm(id,n,g,mus,s,x){m(id,n,g,mus,s,x,[0,0])}
