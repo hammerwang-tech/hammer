@@ -496,6 +496,7 @@ body:not([data-tab="today"]) .cta{display:none}
 #rtnow.rtfull{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:10px 14px 0;box-sizing:border-box;text-align:center;background:radial-gradient(700px 360px at 50% -60px,#0f3a5c 0,transparent 70%),#060b16;overflow:hidden}
 #rtnow.rtfull .rthd{display:flex;align-items:center;gap:8px;flex:none;text-align:left}
 #rtnow.rtfull .rthd[hidden]{display:none}
+#rtnow .sr2{display:flex;gap:6px;flex:none}#rtnow .sic{width:40px;height:40px;border-radius:50%;border:1px solid rgba(79,217,238,.3);background:none;color:var(--ink);font-size:calc(17px*var(--fs,1));line-height:1;padding:0}
 #rtnow .scount{flex:1;min-width:0;white-space:nowrap}#rtnow .scount b{font-size:calc(17px*var(--fs,1));color:var(--ink)}#rtnow .scount span{font-size:calc(15px*var(--fs,1));color:var(--mute)}
 #rtnow .sline{height:4px;border-radius:2px;background:#28405e;margin-top:6px;overflow:hidden}#rtnow .sline i{display:block;height:100%;width:0;background:var(--neon);box-shadow:0 0 8px rgba(79,217,238,.6)}
 #rtnow .sx2{height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(79,217,238,.35);background:none;color:var(--ink);font-weight:800;font-size:calc(15px*var(--fs,1));white-space:nowrap}
@@ -550,7 +551,7 @@ body:not([data-tab="today"]) .cta{display:none}
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.13</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.14</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1449,7 +1450,7 @@ function footPanel(){
   function rtPaint(){
     var r=RT.filter(function(x){return x.id===rid})[0];
     q('#rts').innerHTML=RT.map(function(x){return chip('rt',x.id,x.n,x.id===rid)}).join('');
-    q('#rtcard').innerHTML='<p class="mute">'+r.lv+'・做 '+r.work+' 秒、休 '+r.rest+' 秒'+(r.half?'（前 '+r.half+' 秒常速、後 '+(r.work-r.half)+' 秒加快）':'')+(r.sets>1?'、每式 '+r.sets+' 組':'')+'</p><div id="rtnow" style="text-align:center;scroll-margin-top:80px"><div class="rthd" id="rthd" hidden><div class="scount"><b id="rtn"></b><span id="rtof"></span><div class="sline"><i id="rtline"></i></div></div><button type="button" class="sx2" id="rtstop">結束</button></div><div class="sph" id="rtbar"></div><div id="rtname" style="font-weight:900;font-size:calc(19px*var(--fs,1))"></div><div id="rtstage"></div><div id="rtsec" style="font-weight:900;font-size:calc(40px*var(--fs,1));line-height:1.3"></div><div id="rtsave"></div><div class="sdock d3" id="rtctl" hidden><button type="button" class="spause pri" id="rtpause">暫停</button><button type="button" class="snset" id="rtmid">下一組</button><button type="button" class="sskip" id="rtskip">下一個動作</button></div><div class="stoast" id="rttoast" hidden></div></div><button type="button" class="btn" id="rtgo" style="width:100%;min-height:52px">開始整套跟練</button><p class="mute" id="rthint" style="margin-top:10px">點任一動作看示範：</p><div class="row">'+r.items.map(function(id,i){return chip('dr',id,(i+1)+' '+nameOf(id),false)}).join('')+'</div>';
+    q('#rtcard').innerHTML='<p class="mute">'+r.lv+'・做 '+r.work+' 秒、休 '+r.rest+' 秒'+(r.half?'（前 '+r.half+' 秒常速、後 '+(r.work-r.half)+' 秒加快）':'')+(r.sets>1?'、每式 '+r.sets+' 組':'')+'</p><div id="rtnow" style="text-align:center;scroll-margin-top:80px"><div class="rthd" id="rthd" hidden><div class="scount"><b id="rtn"></b><span id="rtof"></span><div class="sline"><i id="rtline"></i></div></div><div class="sr2"><button type="button" class="sic" id="rtvoice" aria-label="語音" aria-pressed="true">🔊</button><button type="button" class="sx2" id="rtstop">結束</button></div></div><div class="sph" id="rtbar"></div><div id="rtname" style="font-weight:900;font-size:calc(19px*var(--fs,1))"></div><div id="rtstage"></div><div id="rtsec" style="font-weight:900;font-size:calc(40px*var(--fs,1));line-height:1.3"></div><div id="rtsave"></div><div class="sdock d3" id="rtctl" hidden><button type="button" class="spause pri" id="rtpause">暫停</button><button type="button" class="snset" id="rtmid">下一組</button><button type="button" class="sskip" id="rtskip">下一個動作</button></div><div class="stoast" id="rttoast" hidden></div></div><button type="button" class="btn" id="rtgo" style="width:100%;min-height:52px">開始整套跟練</button><p class="mute" id="rthint" style="margin-top:10px">點任一動作看示範：</p><div class="row">'+r.items.map(function(id,i){return chip('dr',id,(i+1)+' '+nameOf(id),false)}).join('')+'</div>';
     if(rid==='r3'){var cb=document.createElement('div');cb.className='card';cb.style.marginTop='10px';cb.innerHTML='<b>用影片檢查我的蹬轉</b><p class="mute" style="margin:4px 0 8px">拍一段自己做蹬轉的影片，App 會量轉體角度、起跳前屈膝、跳躍高度和空中收腳，告訴你哪裡要改。</p><button type="button" class="btn" id="corrgo">選影片檢查</button>';q('#rtcard').appendChild(cb);cb.querySelector('#corrgo').onclick=function(){window.openCorr&&openCorr()}}
     savePanel();
   }
@@ -1466,7 +1467,8 @@ function footPanel(){
     var f=FW.filter(function(x){return x.id===id})[0],fv=footView();box.appendChild(fv.el);var rr=RT.filter(function(x){return x.id===rid})[0];fv.show(f,S.hand==='l',rr.T[id]);if(still){fv.setOn(false);fv.t=0}
     q('#fwstage').innerHTML='';
   }
-  function rtFull(on){var n=q('#rtnow');if(!n)return;n.classList.toggle('rtfull',on);n.classList.remove('paused','rest','prep');var h=q('#rthd');if(h)h.hidden=!on;var t=q('#rttoast');if(t)t.hidden=true;document.body.classList.toggle('ses-on',on||!!document.querySelector('#ses:not([hidden])'));RUN.arm=0;var sb=q('#rtstop');if(sb)sb.textContent='結束'}
+  function rtVoiceUI(){var b=q('#rtvoice');if(b){b.textContent=S.fw.voice?'🔊':'🔇';b.setAttribute('aria-pressed',!!S.fw.voice)}}
+  function rtFull(on){rtVoiceUI();var n=q('#rtnow');if(!n)return;n.classList.toggle('rtfull',on);n.classList.remove('paused','rest','prep');var h=q('#rthd');if(h)h.hidden=!on;var t=q('#rttoast');if(t)t.hidden=true;document.body.classList.toggle('ses-on',on||!!document.querySelector('#ses:not([hidden])'));RUN.arm=0;var sb=q('#rtstop');if(sb)sb.textContent='結束'}
   function rtStop(msg){clearTimeout(RUN.t);var was=RUN.on;RUN.on=false;RUN.paused=false;RUN.cur=null;var cl=q('#rtctl');if(cl){cl.hidden=true;q('#rtpause').textContent='暫停'}rtFull(false);hush();if(was&&RUN.worked){var ms=Date.now()-RUN.start;if(ms>=60000){PEND={n:RUN.name,min:Math.min(300,Math.round(ms/60000))};SAVED='';savePanel()}}if(was){try{lock&&lock.release()}catch(e){}lock=null}var b=q('#rtgo');if(b){b.textContent='開始整套跟練';mark(null);q('#rthint').textContent='點任一動作看示範：';q('#rtsec').textContent='';if(msg)q('#rtname').textContent=msg}}
   // 暫停／繼續：整個倒數一起停，不只是示範動畫
   function rtPause(){
@@ -1567,6 +1569,7 @@ function footPanel(){
     if(b.id==='fwsave'){saveRun();return}
     if(b.id==='rtpause'){unlock();rtPause();return}
     if(b.id==='rtstop'){unlock();if(RUN.on&&Date.now()-(RUN.arm||0)>3000){RUN.arm=Date.now();b.textContent='再按一次結束';b.classList.add('arm');setTimeout(function(){if(RUN.on&&Date.now()-RUN.arm>=2900){RUN.arm=0;b.textContent='結束';b.classList.remove('arm')}},3000);return}rtStop('已停止');return}
+    if(b.id==='rtvoice'){S.fw.voice=!S.fw.voice;if(!S.fw.voice)hush();save();rtVoiceUI();return}
     if(b.id==='rtmid'){unlock();RUN.ctl&&RUN.ctl('mid');return}
     if(b.id==='rtskip'){unlock();RUN.ctl&&RUN.ctl('skip');return}
     if(b.id==='rtundo'){unlock();RUN.restore&&RUN.restore();return}
