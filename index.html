@@ -551,7 +551,7 @@ body:not([data-tab="today"]) .cta{display:none}
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.15</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.16</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2917,7 +2917,7 @@ fsApply();render();
 // 記錄：第一次使用、每次使用的開始與結束時間、各分頁停留秒數、點開哪些動作、跟練開始／完成／中途結束與時長、步法跟練。
 // 不記姓名、帳號、位置；裝置代號是隨機產生的。使用者可在「紀錄」頁最下面關閉。
 // 資料先存在手機（最多 1500 筆），有網路時批次送到 TRACK_URL（Google Apps Script 網址）；網址空白時只累積不送。
-var TRACK_URL='';
+var TRACK_URL='https://script.google.com/macros/s/AKfycbzos5Esnc1T0rk3SWy0x-GEHxq4rqG7G5-uYrUD2pGfCbJViBJJClRgZ3MzOr5-ulg36g/exec';
 (function(){
   var TK='yulian-track',st;
   try{st=JSON.parse(localStorage.getItem(TK))||{}}catch(e){st={}}
