@@ -582,7 +582,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.24</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.25</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1543,7 +1543,7 @@ function footPanel(){
     // 跳到指定動作：先踏步準備 5 秒再開始
     RUN.again=function(c){phase(c[0],c[1],c[2],c[3],c[4],true)};
     jumpTo=function(id){var i=r.items.indexOf(id)*r.sets;if(i<0)return;clearTimeout(RUN.t);RUN.paused=false;q('#rtpause').textContent='暫停';phase(i,true,5,5,'準備')};
-    phase(0,true,r.rest,r.rest,'休息');
+    phase(0,true,5,5,'準備');
   }
   function paint(){
     var F=S.fw;
@@ -2714,7 +2714,7 @@ function vWeek(){return '<h2 style="margin-top:0">一週安排</h2>'+DAYS.map(fu
 var CORE5=['deadbug','ktouch','toetch','lraise','supbk','scrunch','bikecr','rtwist','vup','cobra'],C5WHY={deadbug:'穩住軀幹，殺球時下背不塌。',ktouch:'練上腹，快速收腹的力量。',scrunch:'練下腹和髖屈肌，回位拉腿的速度。',toetch:'練腹斜肌，側向防守弓步更穩。',lraise:'練下腹，控制放下、不拱腰。',bikecr:'練下腹，腿在空中控制住，殺球時核心穩定。',rtwist:'練轉體的控制與穩定。',vup:'爆發式收腹，跳殺時身體的收放。',supbk:'練下背與臀，預防下背受傷。',cobra:'拉長腹部前側，收操放鬆。'};
 function core5Items(){return CORE5.map(function(id){return [id,1,'20 秒',12,C5WHY[id]]})}
 function vCore5(){list={};var items=core5Items(),done=items.filter(function(i,n){return (S.sets[iso()+'c5'+n+i[0]]||0)>=1}).length;
-  return '<h2 style="margin-top:0">5 分鐘核心</h2><div class="card"><p>10 個核心動作，每個做 20 秒、休 12 秒，總共約 6 分鐘。重點是殺球的轉體力量、跳殺落地的軀幹穩定，和下背保護。每週 3–4 次，放在步法練習後或當作居家日課。</p><div class="row" style="margin-top:12px"><button type="button" class="go" data-act="start5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'+(done?'重新開始':'開始跟練')+'</button></div><p class="mute" style="margin-top:8px">跟練會自動倒數、換動作，點下面每個動作可以先看 3D 示範。</p><p class="mute" style="margin-top:6px">用 Garmin 手錶跟練：按「匯出到手錶」下載訓練檔，用 USB 線接電腦，把檔案放進手錶的 GARMIN\\NewFiles 資料夾，拔掉後手錶的「訓練」裡就會出現「核心5分鐘」。</p></div>'+items.map(function(it,n){return card(it,'c5'+n+it[0])}).join('')}
+  return '<h2 style="margin-top:0">5 分鐘核心</h2><div class="card"><p>10 個核心動作，每個做 20 秒、休 12 秒，總共約 6 分鐘。重點是殺球的轉體力量、跳殺落地的軀幹穩定，和下背保護。每週 3–4 次，放在步法練習後或當作居家日課。</p><div class="row" style="margin-top:12px"><button type="button" class="go" data-act="start5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'+(done?'重新開始':'開始跟練')+'</button></div><p class="mute" style="margin-top:8px">跟練會自動倒數、換動作，點下面每個動作可以先看 3D 示範。</p></div>'+items.map(function(it,n){return card(it,'c5'+n+it[0])}).join('')}
 function vSmash(){
   list={};
   var th=[['① 動力鏈：力量從地面傳到球拍','殺球不是「手臂的動作」。力量依序由腳蹬地、髖與軀幹旋轉、肩內旋、前臂旋前、手腕甩動，一環接一環傳到拍頭，每一環都比前一環更快。前面的環節弱或太慢，手臂再用力也補不回來。所以訓練要同時練下肢、軀幹和肩手。'],
