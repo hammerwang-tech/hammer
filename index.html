@@ -380,7 +380,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.07</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.08</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -548,7 +548,7 @@ function props(c){
       if(f==='front')g.add(boxm(0,H/2,bx.max.z+5,90,H,4,0x9fb0a8,.55));
       if(f==='right')g.add(boxm(A[p[2]].x-5,H/2,A.hip.z+8,4,H,66,0x9fb0a8,.45))}
     if(t==='bench'){var kv=A[p[1]],top=kv.y-6,wd=0x8d6a40;g.add(boxm(kv.x+2,top-2.5,kv.z,18,5,58,0xb98a52));[-26,26].forEach(function(dz){g.add(boxm(kv.x+2,(top-5)/2,kv.z+dz,14,top-5,4,wd))})}
-    if(t==='seat'){var f=A.fr,tp=f.y-4.5,zc=f.z-9;g.add(boxm(f.x,tp-3,zc,30,6,24,0xb98a52));[-1,1].forEach(function(s){[-9,9].forEach(function(dz){g.add(boxm(f.x+s*12,(tp-6)/2,zc+dz,4,tp-6,4,0x8d6a40))})})}
+    if(t==='seat'){var f=A[p[1]||'fr'],tp=f.y-4.5,zc=f.z-9;g.add(boxm(f.x,tp-3,zc,30,6,24,0xb98a52));[-1,1].forEach(function(s){[-9,9].forEach(function(dz){g.add(boxm(f.x+s*12,(tp-6)/2,zc+dz,4,tp-6,4,0x8d6a40))})})}
     if(t==='bag'){var bg=new T.Group();bg.add(boxm(0,0,0,20,24,12,0x8a4fb3));bg.add(boxm(0,-4,7,15,11,3,0x6d3a91));bg.add(boxm(0,14,0,8,3,3,0x4a2766));g.add(bg);ups.push(function(P){bg.position.copy(P.j[p[1]]).add(P.j[p[2]]).multiplyScalar(.5);bg.position.y+=1})}
     if(t==='wt'){var w=new T.Group(),bar=new T.Mesh(cyl(1.6,1.6),mat(0x555e66));bar.scale.y=14;w.add(bar);[-7,7].forEach(function(y){var d=new T.Mesh(cyl(5,5),mat(0x39424a));d.scale.y=4;d.position.y=y;w.add(d);var cap=new T.Mesh(ball(),mat(0x39424a));cap.scale.set(5,2,5);cap.position.y=y;w.add(cap)});g.add(w);
       ups.push(function(P){w.position.copy(P.j[p[1].replace('w','g')]);w.quaternion.setFromUnitVectors(V(0,1,0),P.d.across)})}
@@ -2249,6 +2249,36 @@ window.openCorr=function(){
     var cs=o.querySelectorAll('canvas[data-k]'),i=0;(function nx(){if(i>=cs.length)return;var c=cs[i],k=R.key[i];c.width=240;c.height=Math.round(240*v.videoHeight/v.videoWidth);seek(v,k.f.t).then(function(){draw(c,v,k.f);i++;nx()})})()}
 };
 })();
+// ── rev. 2.08：左右互換的示範姿勢（跟練「換邊真的做」）。mirrorId(id) 回傳鏡像後的 POSE id（id+'~'）。
+(function(){
+var SW={ll:'rl',rl:'ll',la:'ra',ra:'la'},NEG={twist:1,shift:1,side:1,roll:1};
+function sn(n){return typeof n==='string'&&/^[a-z][lr]$/.test(n)?n[0]+(n[1]==='l'?'r':'l'):n}
+function sw1(n){if(n==='l')return 'r';if(n==='r')return 'l';return sn(n)}
+function mp(P){if(!P)return P;var o={};for(var k in P){var t=SW[k]||k,v=P[k];if(NEG[k]&&typeof v==='number')v=-v;o[t]=v}
+  if(o.legs&&!SW.legs){}return o}
+function mirror(c){var o={};for(var k in c){if(k==='_ok'||k==='_pin'||k==='_box'||k==='_c'||k==='_r')continue;var v=c[k];
+  if(k==='A'||k==='B'||k==='M')v=mp(v);
+  else if(k==='pin'||k==='ground')v=sn(v);
+  else if(k==='ik'&&v)v=v.map(function(i){var j=i.slice();j[0]=sn(j[0]);return j});
+  else if(k==='pfSide'||k==='toef')v=Array.isArray(v)?v.map(sw1):sw1(v);
+  else if(k==='p'&&v)v=v.map(function(q){if(q[0]==='seat')return ['seat',q[1]?sn(q[1]):'fl'];return q.map(function(x,i){return i>0&&typeof x==='string'&&/^[wf][lr]$/.test(x)?sn(x):x})});
+  else if((k==='tilt'||k==='level')&&Array.isArray(v))v=v.map(sn);
+  else if(k==='az'&&typeof v==='number')v=-v;
+  o[k]=v}return o}
+var OK={},SIDE={};
+function chk(id,m){var c0=prep(id),c1=prep(m),worst=0;
+  [0,.25,.5,.75,1].forEach(function(k){var j0=pose(c0,k).j,j1=pose(c1,k).j,h0=j0.hip,h1=j1.hip;
+    for(var n in j0){if(/^t[lr]$/.test(n))continue;var q=sn(n),b=j1[q];if(!b)continue;var a=j0[n];
+      worst=Math.max(worst,Math.abs((a.x-h0.x)+(b.x-h1.x)),Math.abs((a.y-h0.y)-(b.y-h1.y)),Math.abs((a.z-h0.z)-(b.z-h1.z)))}});
+  return worst}
+window.mirrorId=function(id){var m=id+'~';if(!POSE[id])return id;if(OK[id]==null){POSE[m]=mirror(POSE[id]);var e=9;try{e=chk(id,m)}catch(x){}OK[id]=e<3;if(!OK[id])delete POSE[m]}return OK[id]?m:id};
+// 原本示範的是哪一邊（'l' 左／'r' 右）：站立腳／前腳／撐地手肘／做動作的那一側；沒列＝左右交替或無法分邊
+var TS={ssq:'l',stepdown:'l',calf:'l',bridge1:'l',balance:'l',rdl:'l',wgs:'l',hip:'l',cph:'r',side:'r',slunge:'l',flunge:'r',bird:'r'};
+window.moveSide=function(id){return TS[id]||''};
+// 要示範的邊：want='l'/'r'；回傳該用的 POSE id
+window.sideId=function(id,want){var s=window.moveSide(id);if(!s||s===want)return id;var m=window.mirrorId(id);return m};
+window.__mirror=mirror;
+})();
 // ── 資料：週菜單（[動作,組數,次數或秒,休息秒,理由]）
 var WARM=[['skip',1,'3 分鐘',0,'讓身體熱起來'],['wgs',1,'每邊 5 次',0,'活動髖關節和上背的轉動'],['hip',1,'每邊 8 下',0,'喚醒髖部肌肉'],['arm',1,'前後各 10 下',0,'讓肩膀先暖起來'],['pogo',2,'10 下',20,'喚醒小腿的彈性']];
 var DAYS=[
@@ -2588,14 +2618,15 @@ function sesView(){var el=sesEl(),h='';if(ses.vp!==ses.phase+ses.i+'|'+ses.s+'|'
   if(ses.phase==='fin'||ses.phase==='fin2'){var T=sesTotals(),mi=Math.max(1,Math.round(ses.elapsed/60)),all=ses.phase==='fin';
     h='<div class="sfin"><div class="sbig">'+(all?'🎉':'👍')+'</div><h2>'+(all?'今天練完了！':'先到這裡')+'</h2><p class="mute">完成 '+T[0]+' / '+T[1]+' 組・用時約 '+mi+' 分鐘</p><h3 class="sl" style="text-align:center">今天感覺多累？（1 很輕～10 盡全力）</h3><div class="rpes">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button type="button" data-s="rpe" data-v="'+n+'" aria-pressed="'+((ses.rpe||0)===n)+'">'+n+'</button>'}).join('')+'</div><div class="sbtn one"><button type="button" class="pri" data-s="save"'+(ses.rpe?'':' disabled')+'>記錄並回到今天</button></div><div class="sbtn one"><button type="button" data-s="close">不記錄，直接回去</button></div></div>';
     el.innerHTML=h;return}
-  var x=sesCur(),ph=ses.phase,v=M[x.it[0]],pr=x.pr,showId=v.id,label='',sub='',big='',hint='',mainBtn='';
+  var x=sesCur(),ph=ses.phase,v=M[x.it[0]],pr=x.pr,ppr=pr,showId=v.id,label='',sub='',big='',hint='',mainBtn='';
   var partTxt=pr.parts[ses.p]?('・'+pr.parts[ses.p]):'';
   if(ph==='prep'){label='準備 · '+x.lab;sub='第 '+ses.s+' / '+x.it[1]+' 組・'+x.it[2];hint='看一下示範，倒數結束就開始';mainBtn='直接開始'}
   else if(ph==='work'){label=x.lab+' · 進行中'+partTxt;sub='第 '+ses.s+' / '+x.it[1]+' 組・'+x.it[2]+(pr.parts.length>1?'（'+pr.parts.join('、')+'都做完才算 1 組）':'');hint=pr.kind==='rep'?('跟著節拍數，目標 '+(pr.lo===pr.hi?pr.lo:pr.lo+'–'+pr.hi)+' 下；做不到就按「完成這組」'):'倒數結束自動記一組';mainBtn='完成這組'}
   else if(ph==='swap'){label='換邊';sub='接著做：'+pr.parts[ses.p+1]+'（同一組，做完才算 1 組）';hint='換到另一邊，倒數結束繼續';mainBtn='直接開始'}
   else {var nextSame=ses.s<x.it[1],nx=null;if(!nextSame){var n=ses.items.length;for(var c=1;c<=n;c++){var q=ses.items[(ses.i+c)%n];if((S.sets[iso()+q.key]||0)<q.it[1]){nx=q;break}}}
-    var tg=nextSame?x:nx||x;showId=M[tg.it[0]].id;v=M[tg.it[0]];label='休息';sub=nextSame?('下一組：'+v.n+' 第 '+(ses.s+1)+' / '+x.it[1]+' 組'):('接下來：'+v.n+'（'+tg.it[1]+' 組 × '+tg.it[2]+'）');hint='放鬆呼吸，時間到自動開始';mainBtn='略過休息';
+    var tg=nextSame?x:nx||x;ppr=tg.pr;showId=M[tg.it[0]].id;v=M[tg.it[0]];label='休息';sub=nextSame?('下一組：'+v.n+' 第 '+(ses.s+1)+' / '+x.it[1]+' 組'):('接下來：'+v.n+'（'+tg.it[1]+' 組 × '+tg.it[2]+'）');hint='放鬆呼吸，時間到自動開始';mainBtn='略過休息';
     if(ses.core5&&ses.pre){label='休息 · 準備換動作';hint='現在換到起始姿勢，倒數結束就開始'}}
+  if(ppr.parts[0]==='左邊'&&window.sideId){var fpart=ph==='rest'?ppr.parts[0]:ph==='swap'?ppr.parts[ses.p+1]:ppr.parts[Math.min(ses.p,1)];try{showId=sideId(showId,fpart==='右邊'?'r':'l')}catch(e){}}
   var steps=v.s.map(function(z){return '<li>'+z+'</li>'}).join('');
   h=sesViewHead()+'<div class="sname"><span class="'+(ph==='rest'?'rest':'')+'">'+label+'</span><h2>'+v.n+'</h2><small>'+sub+'</small></div><div class="sfig" id="sesFig"></div><div class="sclock"><b id="sesClock"></b><div class="spb"><i id="sesPb"></i></div><small>'+(ses.paused?'已暫停':hint)+'</small></div><div class="sbtn"><button type="button" data-s="pause">'+(ses.paused?'▶ 繼續':'⏸ 暫停')+'</button><button type="button" class="pri" data-s="main">'+mainBtn+'</button><button type="button" data-s="'+(ph==='rest'?'plus':'skip')+'">'+(ph==='rest'?'＋15 秒':'跳過動作')+'</button></div><div class="sbtn two"><button type="button" data-s="prev">‹ 上一個動作</button><button type="button" data-s="skip">下一個動作 ›</button></div><ol class="ssteps">'+steps+'</ol><p class="mute sint"><b>練到：</b>'+v.mus+'</p>';
   el.className=ph==='rest'?'isrest':'';el.innerHTML=h;
