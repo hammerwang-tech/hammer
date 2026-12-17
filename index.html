@@ -379,7 +379,7 @@ button.tg.act{min-height:30px;border-color:rgba(79,217,238,.55);color:#aef0fb;ba
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.03</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.04</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2345,7 +2345,7 @@ function smartRows(di){
   return rows;
 }
 var NOBAND={row:'traise',face:'wraise',rot:'rtwist',pallof:'plkleg',evert:'reach',brotx:'rtwist',bslam:'hollow'};
-function baseList(di){var r=baseList0(di);if(S.noband&&!(S.custom&&S.custom[di])){var seen={};r=r.map(function(i){var k=NOBAND[i[0]];if(!k||!M[k])return i;var j=i.slice();j[0]=k;return j}).filter(function(i){if(seen[i[0]])return false;seen[i[0]]=1;return true})}return r}
+function baseList(di){var r=baseList0(di);if(!(S.custom&&S.custom[di])){var sd={};r=r.map(function(i){if(i[0]!=='nordic'||!M.rdl)return i;return ['rdl',i[1],'每邊 8 下（下 3 秒）',i[3],'不用人幫忙壓腳，也能練大腿後側的離心控制，降低拉傷風險。']}).filter(function(i){if(sd[i[0]])return false;sd[i[0]]=1;return true})}if(S.noband&&!(S.custom&&S.custom[di])){var seen={};r=r.map(function(i){var k=NOBAND[i[0]];if(!k||!M[k])return i;var j=i.slice();j[0]=k;return j}).filter(function(i){if(seen[i[0]])return false;seen[i[0]]=1;return true})}return r}
 function baseList0(di){
   if(S.custom&&S.custom[di])return S.custom[di].filter(function(i){return M[i[0]]}).map(function(i){return i.slice()});
   return S.smart===false?DAYS[di].main.map(function(i){return i.slice()}):smartRows(di);
