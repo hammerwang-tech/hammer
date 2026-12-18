@@ -582,7 +582,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.25</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.26</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -2595,11 +2595,13 @@ function smartRows(di){
   }
   return rows;
 }
-var NOBAND={row:'traise',face:'wraise',rot:'rtwist',pallof:'plkleg',evert:'reach',brotx:'rtwist',bslam:'hollow'};
+var NOBAND={row:'traise',blat:'traise',face:'wraise',rot:'rtwist',chop:'rtwist',pallof:'plkleg',evert:'reach',brotx:'rtwist',bslam:'hollow',er:['isoer','每邊 30 秒'],er90:['isoer','每邊 30 秒'],ir:'scap',bchest:'kpush'};
+// 沒有彈力帶時的保險：名稱／步驟提到彈力帶或帶子、或 3D 示範有彈力帶道具的動作，一律視為需要彈力帶
+function needBand(id){var m=M[id];if(!m)return false;if(/彈力帶|帶子/.test(m.n+(m.s||[]).join('')))return true;try{return JSON.stringify(m.p||[]).indexOf('"band"')>=0}catch(e){return false}}
 function doseH(it){var s=String(it[2]),m=s.match(/^(.*?)（(.+)）$/),main=m?m[1]:s,tp=m?m[2]:'';var TP={'下 3 秒':'往下數 3 秒','3 秒下 3 秒上':'下 3 秒、上 3 秒'};tp=TP[tp]||tp;return '<span class="dose"><span>'+it[1]+' 組 ×</span> <span>'+main+'</span></span>'+(tp?'<span class="tempo">'+tp+'</span>':'')}
 function wkDays(){var n=0,d=new Date(),dow=(d.getDay()+6)%7;for(var i=0;i<=dow;i++){var x=new Date(d);x.setDate(d.getDate()-i);var e=S.log[iso(x)];if(e&&(e.min>0||e.load>0))n++}return n}
 function wdT(){var n=wkDays(),t=S.log[iso()];if(!(t&&(t.min>0||t.load>0)))n++;return n}
-function baseList(di){var r=baseList0(di);if(!(S.custom&&S.custom[di])){var sd={};r=r.map(function(i){if(i[0]!=='nordic'||!M.rdl)return i;return ['rdl',i[1],'每邊 8 下（下 3 秒）',i[3],'不用人幫忙壓腳，也能練大腿後側的離心控制，降低拉傷風險。']}).filter(function(i){if(sd[i[0]])return false;sd[i[0]]=1;return true})}if(S.noband&&!(S.custom&&S.custom[di])){var seen={};r=r.map(function(i){var k=NOBAND[i[0]];if(!k||!M[k])return i;var j=i.slice();j[0]=k;return j}).filter(function(i){if(seen[i[0]])return false;seen[i[0]]=1;return true})}return r}
+function baseList(di){var r=baseList0(di);if(!(S.custom&&S.custom[di])){var sd={};r=r.map(function(i){if(i[0]!=='nordic'||!M.rdl)return i;return ['rdl',i[1],'每邊 8 下（下 3 秒）',i[3],'不用人幫忙壓腳，也能練大腿後側的離心控制，降低拉傷風險。']}).filter(function(i){if(sd[i[0]])return false;sd[i[0]]=1;return true})}if(S.noband&&!(S.custom&&S.custom[di])){var seen={};r=r.map(function(i){var k=NOBAND[i[0]],dz=null;if(Array.isArray(k)){dz=k[1];k=k[0]}if(!k||!M[k])return i;var j=i.slice();j[0]=k;if(dz)j[2]=dz;return j}).filter(function(i){if(needBand(i[0]))return false;if(seen[i[0]])return false;seen[i[0]]=1;return true})}return r}
 function baseList0(di){
   if(S.custom&&S.custom[di])return S.custom[di].filter(function(i){return M[i[0]]}).map(function(i){return i.slice()});
   return S.smart===false?DAYS[di].main.map(function(i){return i.slice()}):smartRows(di);
