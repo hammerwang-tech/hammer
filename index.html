@@ -573,6 +573,22 @@ body:not([data-tab="today"]) .cta{display:none}
 .gdl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 10px;font-size:15px}.gdl dt{color:var(--mute);white-space:nowrap}.gdl dd{margin:0}
 .gym h4{margin:12px 0 4px;font-size:16px}.gx{margin:0 0 8px;padding-left:20px}.gtip{border-left:3px solid var(--acc,#2de2e6);padding:6px 10px;margin:8px 0;font-size:15px}.gtip b{display:block;margin-bottom:2px}
 .gsetup{padding:4px 16px 8px}.gsetup small{color:var(--mute)}.gsetup .row{flex-wrap:wrap;gap:6px;margin:6px 0}.gsetup p{margin:4px 0 0}
+/* 一頁解說 */
+.gs{background:rgba(255,255,255,.04);border:1px solid rgba(120,150,200,.18);border-radius:14px;padding:10px 12px;margin:10px 0}
+.gh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;margin-bottom:8px}
+.gn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:16px;flex:none}
+.gr{background:#ef4b57}.go{background:#f7a935;color:#2a1a00}.gg{background:#35b783}.gb{background:#2f7fd0}.gg2{background:#2f9e6a}.gr2{background:#d6303c}.gy{background:#ffd166;color:#3a2800}
+.grow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.gmini{display:flex;gap:2px;background:#f4f7fb;border-radius:10px;padding:6px;flex:none}.gmini svg{display:block;width:62px;height:auto}
+.gul{margin:0;padding-left:20px;font-size:16px;flex:1;min-width:110px}.gnone,.gp{margin:2px 0;font-size:15px;color:var(--mute,#9aa8c2);line-height:1.5}.gp b{color:var(--fg,#e8eefb)}
+.gdiag svg{display:block;width:100%;height:auto}
+.gplane{flex-wrap:nowrap}.gpl{flex:none;width:72px;background:#0d1626;border-radius:10px;padding:6px}.gpl svg{display:block;width:100%;height:auto}
+.gol{margin:0 0 8px;padding-left:22px;font-size:16px;line-height:1.55}.gol li{margin:3px 0}.gol li::marker{color:#35b783;font-weight:700}
+.gerr{list-style:none;margin:0;padding:0;display:grid;gap:6px}.gerr li{display:flex;gap:10px;align-items:flex-start;background:rgba(239,75,87,.1);border:1px solid rgba(239,75,87,.3);border-radius:10px;padding:7px 10px;font-size:15px;line-height:1.45}.gerr b{color:#ff6b76;font-size:17px;line-height:1.2}
+.gjl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}.gjl b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#ffd166;color:#2a1a00;font-size:13px;margin-right:6px}
+.gei{width:76px;height:76px;border-radius:10px;background:#0d1626;border:1px solid rgba(239,75,87,.5);flex:none;object-fit:cover}.gerr li{align-items:center!important}
+.gsum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}.gsum span{background:rgba(61,224,255,.1);border:1px solid rgba(61,224,255,.35);border-radius:999px;padding:4px 11px;font-size:14px}.gsum .c1{background:rgba(239,75,87,.16);border-color:rgba(239,75,87,.5);font-weight:700}
+.gstar{border-color:rgba(255,209,102,.45);background:rgba(255,209,102,.08)}
 </style>
 <div id="splash" aria-hidden="true"><div class="sp-ring"><b style="animation-delay:0.45s"></b><b style="animation-delay:0.87s"></b><b style="animation-delay:1.29s"></b><b style="animation-delay:1.71s"></b><b style="animation-delay:2.13s"></b><img alt="" src="data:image/png;base64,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"></div><div class="sp-t"><i style="animation-delay:1.90s">千</i><i style="animation-delay:2.02s">錘</i><i style="animation-delay:2.14s">百</i><i style="animation-delay:2.26s">練</i></div><div class="sp-h">HAMMER</div><div class="sp-bar"></div></div>
 <script>(function(){var e=document.getElementById('splash');if(!e)return;var d=0,st=0;
@@ -591,7 +607,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.29</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.31</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -727,6 +743,7 @@ function prep(id){
 var G={},MT={};
 function mat(c,o){var k=c+'_'+(o||1);return MT[k]||(MT[k]=new T.MeshLambertMaterial({color:c,transparent:!!o,opacity:o||1,depthWrite:!o}))}
 function cyl(a,b){var k=a+'/'+b;return G[k]||(G[k]=new T.CylinderGeometry(b,a,1,16,1,true))}
+window.__joints=function(id,k){var c=prep(id),j=pose(c,k).j,o={};for(var n in j)o[n]=[j[n].x,j[n].y,j[n].z];return o};
 var UP;
 function between(m,a,b){UP=UP||new T.Vector3(0,1,0);var v=b.clone().sub(a),l=v.length()||.01;m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(1,l,1);m.quaternion.setFromUnitVectors(UP,v.divideScalar(l))}
 var CR=0xf08a24,CL=0x2f7fd0,CM=0xd9122e,CW=0xd6d3ce,CP=0x2b3347;
@@ -1013,9 +1030,9 @@ function bodyGeo(hl){
   topo(D);var U=D.nb.length,sum=new Float32Array(U),cnt=new Float32Array(U),i,q,k;
   for(i=0;i<D.face.length;i++){var hit=D.face[i].m.some(function(x){return hl.indexOf(x)>=0});for(q=0;q<3;q++){var u=D.uid[i*3+q];cnt[u]++;if(hit)sum[u]++}}
   var w=new Float32Array(U);for(i=0;i<U;i++)w[i]=cnt[i]?sum[i]/cnt[i]:0;
-  for(var it=0;it<4&&hl.length;it++){var o=w.slice();for(i=0;i<U;i++){var l=D.nb[i],s=0;for(k=0;k<l.length;k++)s+=o[l[k]];if(l.length)w[i]=o[i]*.45+s/l.length*.55}}
-  var col=new Float32Array(D.face.length*9),c=new T.Color(),red=new T.Color(0xe03040),marks={};
-  for(i=0;i<D.face.length;i++){var f=D.face[i];for(q=0;q<3;q++){c.setHex(SKC[f.col]);if(f.col==='skin'||f.col==='shorts'||f.col==='shirt'){var x=Math.min(1,w[D.uid[i*3+q]]*1.25);c.lerp(red,x*.82)}c.toArray(col,i*9+q*3)}}
+  for(var it=0;it<3&&hl.length;it++){var o=w.slice();for(i=0;i<U;i++){var l=D.nb[i],s=0;for(k=0;k<l.length;k++)s+=o[l[k]];if(l.length)w[i]=o[i]*.45+s/l.length*.55}}
+  var col=new Float32Array(D.face.length*9),c=new T.Color(),red=new T.Color(0xd4202f),dark=new T.Color(0x8c1020),marks={};
+  for(i=0;i<D.face.length;i++){var f=D.face[i];for(q=0;q<3;q++){c.setHex(SKC[f.col]);if(f.col==='skin'||f.col==='shorts'||f.col==='shirt'){var x=Math.min(1,w[D.uid[i*3+q]]*1.3);if(x>.05){var fb=.5+.5*Math.sin(f.c.y*3.1+f.c.x*1.3+f.c.z*.7);c.lerp(red,Math.min(1,x*.9));c.lerp(dark,x*.28*fb*fb)}}c.toArray(col,i*9+q*3)}}
   D.face.forEach(function(f){f.m.forEach(function(x){if(hl.indexOf(x)<0)return;var k=x+f.side,o=marks[k]||(marks[k]={h:x,side:f.side,p:new T.Vector3(),n:0,seg:{}});o.p.add(f.c);o.n++;o.seg[f.seg]=(o.seg[f.seg]||0)+1})});
   var list=[];for(var mk in marks){var m=marks[mk],b=0,sg=0;for(var z in m.seg)if(m.seg[z]>b){b=m.seg[z];sg=+z}list.push({h:m.h,side:m.side,p:m.p.divideScalar(m.n),seg:sg})}
   var g=new T.BufferGeometry();g.setAttribute('position',D.pos);g.setAttribute('normal',D.nor);g.setAttribute('skinIndex',D.si);g.setAttribute('skinWeight',D.sw);g.setAttribute('color',new T.BufferAttribute(col,3));
@@ -2562,6 +2579,8 @@ function body(back,roles,id){
 var uid=0;
 window.gymMap=function(P,S,T){var ro={};(T||[]).forEach(function(k){ro[k]='t'});(S||[]).forEach(function(k){ro[k]='s'});(P||[]).forEach(function(k){ro[k]='p'});uid++;
   return '<div class="gmap"><figure>'+body(false,ro,'f'+uid)+'<figcaption>正面</figcaption></figure><figure>'+body(true,ro,'b'+uid)+'<figcaption>背面</figcaption></figure></div>'};
+window.gymMini=function(keys,role){var ro={};(keys||[]).forEach(function(k){ro[k]=role});uid++;return '<div class="gmini">'+body(false,ro,'m'+uid)+body(true,ro,'n'+uid)+'</div>'};
+window.GYM_OUT=OUT;window.GYM_MIR=mir;
 })();
 // ── 健身房動作庫（rev 2.27）。欄位：id,名稱,分類,器材,肌群(主/協/穩),關節,平面,[組,次,休息],步驟,錯誤,教學重點,課表理由,[起點姿勢,終點姿勢,參數]
 (function(){
@@ -2813,6 +2832,109 @@ window.gymDetail=function(id){var q=G[id];
   '<div class="gleg"><span><i style="background:'+GYM_COL.p+'"></i>主動肌</span><span><i style="background:'+GYM_COL.s+'"></i>協同肌</span><span><i style="background:'+GYM_COL.t+'"></i>穩定肌</span></div>'+
   '<dl class="gdl"><dt>主動肌</dt><dd>'+nm(q.P)+'</dd>'+(q.S.length?'<dt>協同肌</dt><dd>'+nm(q.S)+'</dd>':'')+(q.T.length?'<dt>穩定肌</dt><dd>'+nm(q.T)+'</dd>':'')+'<dt>關節動作</dt><dd>'+q.j+'</dd><dt>運動平面</dt><dd>'+q.pl+'</dd><dt>器材</dt><dd>'+q.eq+'</dd><dt>建議</dt><dd>'+q.dose[0]+' 組 × '+q.dose[1]+'，休息 '+q.dose[2]+' 秒</dd></dl>'+
   '<h4>正確做法</h4><ol>'+q.st.map(function(z){return '<li>'+z+'</li>'}).join('')+'</ol><h4>常見錯誤</h4><ul class="gx">'+q.er.map(function(z){return '<li>'+z+'</li>'}).join('')+'</ul><div class="gtip"><b>教學重點</b>'+q.tip+'</div></div>'};
+})();
+// ── 健身房動作「一頁解說」（rev 2.30）：七個編號區塊＋教學重點。關節動作圖由 3D 引擎的實際關節座標即時畫出。
+(function(){
+var G=window.GYM,NM=window.GYM_NAME;
+function nm(a){return (a||[]).map(function(k){return NM[k]}).join('、')}
+function sub(a,b){return [a[0]-b[0],a[1]-b[1]]}
+function ang(a,b,c){var u=sub(a,b),v=sub(c,b),d=Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1]);return Math.abs(d)*180/Math.PI}
+function planeOf(q){var t=q.pl||'';return t.indexOf('額狀')>=0?'f':t.indexOf('橫切')>=0?'t':'s'}
+// 關節動作圖
+function jointSvg(id,q){
+  if(!window.__joints||!window.POSE||!POSE[id])return '';
+  var J0,J1;try{J0=__joints(id,0);J1=__joints(id,1)}catch(e){return ''}
+  var mode=planeOf(q),W=200,H=150,P=14;
+  (function(){var best=-1,nm2=['sl','sr','el','er','wl','wr','hl','hr','kl','kr','fl','fr'],bm=mode;['s','f','t'].forEach(function(m){var d=0;nm2.forEach(function(n){var a=J0[n],b=J1[n];if(!a||!b)return;var ax=m==='f'?[a[0],a[1]]:m==='t'?[a[0],a[2]]:[a[2],a[1]],bx=m==='f'?[b[0],b[1]]:m==='t'?[b[0],b[2]]:[b[2],b[1]];d+=Math.hypot(ax[0]-bx[0],ax[1]-bx[1])});if(m===mode)d*=1.25;if(d>best){best=d;bm=m}});mode=bm})();
+  function pr(J,n){var p=J[n];if(!p)return null;return mode==='f'?[p[0],p[1]]:mode==='t'?[p[0],p[2]]:[p[2],p[1]]}
+  var face=1;if(mode==='s'){var tl=J0.tl,fl=J0.fl;if(tl&&fl)face=(tl[2]-fl[2])>=0?1:-1}
+  function pt(J,n){var p=pr(J,n);if(!p)return null;return mode==='s'?[p[0]*face,p[1]]:mode==='t'?[p[0],-p[1]]:p}
+  var names=['head','neck','sl','sr','el','er','wl','wr','hip','hl','hr','kl','kr','fl','fr','tl','tr'];
+  var all=[];[J0,J1].forEach(function(J){names.forEach(function(n){var p=pt(J,n);if(p)all.push(p)})});
+  var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;all.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+  if(mode==='s'||mode==='f'){y0=Math.min(y0,0)}
+  var k=Math.min((W-2*P)/Math.max(x1-x0,30),(H-2*P)/Math.max(y1-y0,30)),ox=(W-(x1-x0)*k)/2-x0*k,oy=H-P+y0*k;
+  function T2(p){return p?[ox+p[0]*k,mode==='t'?(H-(H-2*P)/2+ -(p[1])*k*0+(p[1])*k-((y0+y1)/2)*k):(oy-p[1]*k)]:null}
+  if(mode==='t'){T2=function(p){return p?[ox+p[0]*k,H/2+(p[1]-(y0+y1)/2)*k]:null}}
+  var segs=[['neck','hip'],['sl','el'],['el','wl'],['sr','er'],['er','wr'],['hl','kl'],['kl','fl'],['fl','tl'],['hr','kr'],['kr','fr'],['fr','tr'],['sl','sr'],['hl','hr']];
+  var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="關節動作圖"><rect width="'+W+'" height="'+H+'" rx="10" fill="#0d1626"/>';
+  if(mode!=='t'&&y0<=0.5)o+='<path d="M6 '+r1(oy)+'H'+(W-6)+'" stroke="#34445f" stroke-width="1.4"/>';
+  function draw(J,cls,w,col,dash){var s='';segs.forEach(function(sg){var a=T2(pt(J,sg[0])),b=T2(pt(J,sg[1]));if(a&&b)s+='<path d="M'+r1(a[0])+' '+r1(a[1])+'L'+r1(b[0])+' '+r1(b[1])+'"/>'});
+    var h=T2(pt(J,'head'));if(h)s+='<circle cx="'+r1(h[0])+'" cy="'+r1(h[1])+'" r="'+r1(Math.max(5,8*k))+'" fill="none"/>';
+    return '<g fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(dash?' stroke-dasharray="3 3"':'')+'>'+s+'</g>'}
+  function r1(v){return Math.round(v*10)/10}
+  o+=draw(J0,'a',2.2,'#6b7a96',true)+draw(J1,'b',4.2,'#3de0ff',false);
+  // 角度
+  var cand=[['膝','hl','kl','fl'],['髖','sl','hl','kl'],['手肘','sl','el','wl'],['肩','hl','sl','el']];
+  if(mode!=='s'){cand.push(['雙腿夾角','fl','hip','fr']);cand.push(['雙臂夾角','el','smid','er'])}
+  function P3(J,n){if(n==='smid'){var a=pt(J,'sl'),b=pt(J,'sr');return a&&b?[(a[0]+b[0])/2,(a[1]+b[1])/2]:null}return pt(J,n)}
+  var res=[];cand.forEach(function(c){var a0=P3(J0,c[1]),b0=P3(J0,c[2]),c0=P3(J0,c[3]),a1=P3(J1,c[1]),b1=P3(J1,c[2]),c1=P3(J1,c[3]);if(!(a0&&b0&&c0&&a1&&b1&&c1))return;var A0=ang(a0,b0,c0),A1=ang(a1,b1,c1);res.push({n:c[0],A0:A0,A1:A1,d:Math.abs(A1-A0),a:a1,b:b1,c:c1,key:c})});
+  res.sort(function(x,y){return y.d-x.d});var shown=res.filter(function(x){return x.d>=18}).slice(0,3);
+  var lab=[];
+  shown.forEach(function(x,i){var b=T2(x.b),a=T2(x.a),c=T2(x.c),R=15+i*0,ua=Math.atan2(a[1]-b[1],a[0]-b[0]),uc=Math.atan2(c[1]-b[1],c[0]-b[0]);
+    var d=uc-ua;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;var sw=d>0?1:0;
+    var p1=[b[0]+R*Math.cos(ua),b[1]+R*Math.sin(ua)],p2=[b[0]+R*Math.cos(uc),b[1]+R*Math.sin(uc)];
+    o+='<path d="M'+r1(p1[0])+' '+r1(p1[1])+'A'+R+' '+R+' 0 0 '+sw+' '+r1(p2[0])+' '+r1(p2[1])+'" fill="none" stroke="#ffd166" stroke-width="2"/><circle cx="'+r1(b[0])+'" cy="'+r1(b[1])+'" r="3.2" fill="#ffd166"/>';
+    var mid=ua+d/2,lx=b[0]+(R+11)*Math.cos(mid),ly=b[1]+(R+11)*Math.sin(mid);lx=Math.max(10,Math.min(W-10,lx));ly=Math.max(18,Math.min(H-6,ly));
+    o+='<circle cx="'+r1(lx)+'" cy="'+r1(ly)+'" r="7" fill="#ffd166"/><text x="'+r1(lx)+'" y="'+r1(ly+3.4)+'" text-anchor="middle" font-size="9.5" fill="#2a1a00" font-weight="800">'+(i+1)+'</text>';
+    lab.push('<li><b>'+(i+1)+'</b>'+x.n+'：'+Math.round(x.A0)+'° → '+Math.round(x.A1)+'°</li>')});
+  o+='<text x="'+(W-10)+'" y="13" text-anchor="end" font-size="9" fill="#9aa8c2">'+(mode==='s'?'側視':mode==='f'?'正視':'俯視')+'</text><g font-size="8.5"><path d="M8 10h12" stroke="#6b7a96" stroke-width="2.4" stroke-dasharray="3 3"/><text x="24" y="13" fill="#9aa8c2">起點</text><path d="M56 10h12" stroke="#3de0ff" stroke-width="3"/><text x="72" y="13" fill="#9aa8c2">終點</text></g></svg>';
+  return o+(lab.length?'<ul class="gjl">'+lab.join('')+'</ul>':'');
+}
+// 運動平面圖
+function planeSvg(q){
+  var m=planeOf(q),O=window.GYM_OUT,M=window.GYM_MIR,pl='';
+  var fig='<g fill="#cdd6e6" stroke="#8d9bb5" stroke-width="1"><circle cx="50" cy="13" r="9.4"/><path d="'+O+'Z"/><path d="'+M(O)+'Z"/></g>';
+  if(m==='s')pl='<polygon points="50,2 86,14 86,214 50,202" fill="#3de0ff" fill-opacity=".35" stroke="#3de0ff" stroke-width="1.2"/>';
+  else if(m==='f')pl='<polygon points="4,10 96,10 96,200 4,200" fill="#3de0ff" fill-opacity=".28" stroke="#3de0ff" stroke-width="1.2"/>';
+  else pl='<ellipse cx="50" cy="86" rx="46" ry="13" fill="#3de0ff" fill-opacity=".38" stroke="#3de0ff" stroke-width="1.2"/>';
+  return '<svg viewBox="0 0 100 208" role="img" aria-label="運動平面">'+(m==='f'?pl+fig:fig+pl)+'</svg>';
+}
+
+// 錯誤姿勢小圖：把正確動作終點的姿勢依錯誤類型改動，用 3D 引擎畫成小圖
+function faultOf(t){
+  if(/膝蓋.*(內夾|內扣|往內)|內夾/.test(t))return 'knee';
+  if(/太淺|很淺|過淺|蹲淺|半程|只做半|幅度太小|只動到小/.test(t))return 'shallow';
+  if(/挺腰|過度後仰|後仰|腰過度/.test(t))return 'arch';
+  if(/甩|反彈|晃|慣性|彈起/.test(t))return 'swing';
+  if(/手肘(張開|外|太開)|張太開|手肘.*高/.test(t))return 'flare';
+  return '';
+}
+function mutate(kind,B){var X=Object.assign({},B),nz=function(a,f){return a.map(function(r){return [f(r[0],0),r[1]]})};
+  if(kind==='knee'&&B.ll){X.ll=[[B.ll[0][0],-16],[B.ll[1][0],-16]];X.rl=[[B.rl[0][0],-16],[B.rl[1][0],-16]];X._az=0;X._el=8}
+  else if(kind==='shallow'&&B.ll&&B.ll[0][0]>45){X.ll=[[B.ll[0][0]*.45,B.ll[0][1]],[B.ll[1][0]*.45,B.ll[1][1]]];X.rl=[[B.rl[0][0]*.45,B.rl[0][1]],[B.rl[1][0]*.45,B.rl[1][1]]];X.lean=(B.lean||0)*.4}
+  else if(kind==='heel'){X.pf=[36,36]}
+  else if(kind==='arch'||kind==='swing'){X.lean=(B.lean||0)-(kind==='arch'?20:15)}
+  else if(kind==='round'){X.lean=(B.lean||0)+22}
+  else if(kind==='flare'&&B.la){X.la=[[B.la[0][0],70],[B.la[1][0],70]];X.ra=X.la}
+  else return null;
+  return X}
+var ECACHE={};
+window.gymErrImg=function(id,i){
+  var q=G[id],k=id+':'+i;if(ECACHE[k]!==undefined)return ECACHE[k];ECACHE[k]='';
+  try{var kind=faultOf(q.er[i]),base=POSE[id];if(!kind||!base||!window.thumb)return '';
+    var B=base.B,seated=(base.p||[]).some(function(a){return a[0]==='seat'||a[0]==='roman'});
+    if((kind==='arch'||kind==='swing')&&(seated||base.pitch||B.pitch))return '';
+    if(kind==='shallow'&&!/^(gsq|gfsq|ggob|gbss|glunge|grlunge|gstep|glegpress|gsmith|ghack)$/.test(id))return '';
+    var X=mutate(kind,B);if(!X)return '';
+    var P=Object.assign({},base,{_ok:false,M:undefined,A:X,B:X,hl:[],ks:undefined});if(X._az!=null){P.az=X._az;P.el=X._el}delete X._az;delete X._el;
+    var eid='_e_'+id+'_'+i;POSE[eid]=P;ECACHE[k]=thumb(eid)}catch(e){ECACHE[k]=''}
+  return ECACHE[k]};
+window.gymErrFill=function(root){var imgs=[].slice.call((root||document).querySelectorAll('img[data-ei]:not([data-d])')),go=function(im){im.dataset.d=1;var p=im.dataset.ei.split(':'),u=gymErrImg(p[0],+p[1]);if(u)im.src=u;else{var li=im.parentNode;im.remove()}};
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target)}})},{rootMargin:'150px'});imgs.forEach(function(im){io.observe(im)})}else imgs.forEach(go)};
+function num(n,c,t){return '<div class="gh"><b class="gn '+c+'">'+n+'</b><span>'+t+'</span></div>'}
+function role(n,c,t,keys,role){if(!keys||!keys.length)return '<section class="gs">'+num(n,c,t)+'<p class="gnone">此動作不特別要求</p></section>';
+  return '<section class="gs">'+num(n,c,t)+'<div class="grow">'+gymMini(keys,role)+'<ul class="gul">'+keys.map(function(k){return '<li>'+NM[k]+'</li>'}).join('')+'</ul></div></section>'}
+window.gymDetail=function(id){var q=G[id],pn={s:'矢狀面（前後方向）',f:'額狀面（左右方向）',t:'橫切面（水平旋轉）'}[planeOf(q)];
+  var plainTxt={s:'把身體從左右切開，動作發生在前後方向（像側面看人彎腰、蹲下）。',f:'把身體從前後切開，動作發生在左右方向（像從正面看人把手腳往兩側張開）。',t:'把身體從上下切開，動作是水平的轉動或內外夾合。'}[planeOf(q)];
+  return '<div class="gym"><div class="gsum"><span class="c1">主要練：'+nm(q.P)+'</span><span>'+q.eq+'</span><span>'+q.dose[0]+' 組 × '+q.dose[1]+'</span><span>休息 '+q.dose[2]+' 秒</span><span>'+pn.replace(/（.*）/,'')+'</span></div>'+gymMap(q.P,q.S,q.T)+
+  '<div class="gleg"><span><i style="background:'+GYM_COL.p+'"></i>主動肌</span><span><i style="background:'+GYM_COL.s+'"></i>協同肌</span><span><i style="background:'+GYM_COL.t+'"></i>穩定肌</span></div>'+
+  role(1,'gr','主動肌（主要出力）',q.P,'p')+role(2,'go','協同肌（幫忙出力）',q.S,'s')+role(3,'gg','穩定肌（固定身體）',q.T,'t')+
+  '<section class="gs">'+num(4,'gb','關節動作')+'<div class="gdiag">'+jointSvg(id,q)+'</div><p class="gp">'+q.j+'。圖中黃色弧線是這個動作中角度變化最大的關節。</p></section>'+
+  '<section class="gs">'+num(5,'gb','運動平面')+'<div class="grow gplane"><div class="gpl">'+planeSvg(q)+'</div><div><p class="gp"><b>'+pn+'</b></p><p class="gp">'+plainTxt+'</p></div></div></section>'+
+  '<section class="gs">'+num(6,'gg2','正確做法')+'<ol class="gol">'+q.st.map(function(z){return '<li>'+z+'</li>'}).join('')+'</ol><dl class="gdl"><dt>器材</dt><dd>'+q.eq+'</dd><dt>建議</dt><dd>'+q.dose[0]+' 組 × '+q.dose[1]+'，休息 '+q.dose[2]+' 秒</dd></dl></section>'+
+  '<section class="gs">'+num(7,'gr2','常見錯誤')+'<ul class="gerr">'+q.er.map(function(z,i){return '<li>'+(faultOf(z)?'<img class="gei" data-ei="'+id+':'+i+'" alt="錯誤姿勢示意" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">':'')+'<b>✕</b><span>'+z+'</span></li>'}).join('')+'</ul></section>'+
+  '<section class="gs gstar"><div class="gh"><b class="gn gy">★</b><span>教學重點</span></div><p class="gp">'+q.tip+'</p></section></div>'};
 })();
 // ── 健身房動作 3D 姿勢（rev 2.28）。腿 [[大腿前屈,外展],[小腿前屈,外展]]、手臂 [[上臂,外展],[前臂,外展]] 皆為世界座標角度（0 垂下、90 向前、180 過頭）；躺姿用 pitch（仰躺 -90、俯臥 90）。
 (function(){
@@ -3304,6 +3426,7 @@ function hydrate(){
   if(window.IntersectionObserver){io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}})},{rootMargin:'200px'});[].forEach.call(imgs,function(i){io.observe(i)})}
   else[].forEach.call(imgs,fill);
   if(tab==='foot'){var fp=footPanel();$('#fwroot').appendChild(fp.el);fp.show()}else if(FP)FP.stop();
+  if(window.gymErrFill)try{gymErrFill(document)}catch(e){}
   var slot=$('[data-3d]');
   if(slot){try{var v=viewer();slot.appendChild(v.el);v.show(slot.dataset['3d'])}catch(e){slot.textContent='這支手機無法顯示 3D，請看下面的文字步驟。'}}
 }
