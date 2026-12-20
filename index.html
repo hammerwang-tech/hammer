@@ -607,7 +607,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.41</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.42</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -714,6 +714,7 @@ function contact(c,P,k){
   (c.ik||[]).forEach(function(e){ // [末端, 起點高度, 終點高度, 模式] 模式 'flat'＝前臂/小腿平貼（中間關節不動）
     var name=e[0],mode=e[3],w=mode==='k0'?1-k:mode==='k1'?k:1;if(mode==='shin0'){mode='shin';w=1-k}if(mode==='top0'){mode='top';w=1-k}if(w<=0)return;
     var lm=LIMB[name],R=j[lm[0]],M=j[lm[1]],E=j[name],l1=lm[2],l2=lm[3],foot=name[0]==='f',tip=j[(foot?'t':'g')+name[1]],off=tip.clone().sub(E);
+    if(c.hp&&!foot){E.x=(name==='wl'?1:-1)*c.hp[0];E.z=c.hp[1];off.set(0,-1,9)} // 手掌固定在地上不滑（hp=[左右半寬,前後]）
     var y=E.y+(num(e[1],e[2]==null?e[1]:e[2],k)-E.y)*w,dir;
     if(mode==='flat'||mode==='shin'){
       dir=new T.Vector3(E.x-M.x,0,E.z-M.z);if(dir.length()<.1)dir.set(0,0,1);dir.normalize();
@@ -3052,7 +3053,7 @@ V('gdbp',sup({legs:[[-10,12],[-88,12]],arms:[[-36,50],[98,-6]]}),sup({legs:[[-10
 V('gibp',S({legs:[[40,10],[-30,10]],arms:[[-33,24],[122,8]],pitch:-52,lean:0}),S({legs:[[40,10],[-30,10]],arms:[[120,16],[128,0]],pitch:-52}),{pin:'hip',az:70,el:14,p:[dl,dr,['back',74,46,12]],hl:['chest','delt','tri']});
 V('gohp',S({legs:[[0,7],[0,6]],arms:[[30,10],[172,8]]}),S({legs:[[0,7],[0,6]],arms:[[174,8],[176,6]]}),{pin:'fr',az:60,p:[bb],hl:['delt','tri','trap']});
 V('gdohp',S({legs:[[90,8],[3,8]],lean:-4,arms:[[22,70],[172,8]]}),S({legs:[[90,8],[3,8]],lean:-4,arms:[[170,22],[176,10]]}),{pin:'hip',az:65,p:[dl,dr,['seat','fr'],['back',70,46,12]],hl:['delt','tri']});
-cpv('gpush','push',{hl:['chest','tri','delt']});
+cpv('gpush','push',{hl:['chest','tri','delt'],ik:[['wl',4],['wr',4]],hp:[22,47]});
 V('gdip',S({legs:[[8,6],[-52,6]],arms:[[0,16],[0,14]],lean:8}),S({legs:[[16,6],[-62,6]],arms:[[-84,16],[-4,14]],lean:24}),{pin:'gl',hold:['gl',118],az:70,pf:[35,45],p:[['dips']],hl:['chest','tri','delt']});
 V('gcabfly',S({legs:[[0,7],[0,6]],lean:12,arms:[[16,82],[16,82]]}),S({legs:[[0,7],[0,6]],lean:12,arms:[[70,14],[80,10]]}),{pin:'fr',az:25,el:14,p:[['cab','wl','wl',46,48,0],['cab','wr','wr',-46,48,0]],hl:['chest','delt']});
 // ═══ 拉
