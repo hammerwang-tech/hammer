@@ -607,7 +607,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.34</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.35</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -1075,7 +1075,16 @@ function bodyGeo(hl,vr){
   var g=new T.BufferGeometry();g.setAttribute('position',D.pos);g.setAttribute('normal',D.nor);g.setAttribute('skinIndex',D.si);g.setAttribute('skinWeight',D.sw);g.setAttribute('color',new T.BufferAttribute(col,3));
   return GEOC[key]={g:g,marks:list};
 }
-function smat(op,vr){var kk=op+'|'+(vr||'');return SKM[kk]||(SKM[kk]=new T.MeshPhongMaterial({vertexColors:true,skinning:true,specular:vr==='ath'?0x5a4a40:0x1e1b18,shininess:vr==='ath'?42:14,transparent:!!op,opacity:op||1,depthWrite:!op}))}
+var NOISE_GLSL='float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}';
+function skinShader(m){m.onBeforeCompile=function(sh){
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;').replace('#include <skinning_vertex>','#include <skinning_vertex>\nvOP=transformed;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;\n'+NOISE_GLSL)
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{vec3 q=vOP*38.;float c=vn(q);vec3 g=vec3(vn(q+vec3(.7,0,0))-c,vn(q+vec3(0,.7,0))-c,vn(q+vec3(0,0,.7))-c);vec3 q2=vOP*16.;float c2=vn(q2);vec3 g2=vec3(vn(q2+vec3(.5,0,0))-c2,vn(q2+vec3(0,.5,0))-c2,vn(q2+vec3(0,0,.5))-c2);normal=normalize(normal+g*.16+g2*.07);}')
+   .replace('#include <color_fragment>','#include <color_fragment>\n{float mt=vn(vOP*5.)*.5+vn(vOP*23.)*.35;float vein=smoothstep(.62,.7,vn(vOP*vec3(9.,3.,9.)+3.));diffuseColor.rgb*=.93+.14*mt;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.86,.82,.95),vein*.55);}')
+   .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','float rim=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),2.6);outgoingLight+=vec3(.5,.13,.08)*rim*.38*diffuseColor.rgb;gl_FragColor = vec4( outgoingLight, diffuseColor.a );')}}
+function smat(op,vr){var kk=op+'|'+(vr||'');if(SKM[kk])return SKM[kk];var m=new T.MeshPhongMaterial({vertexColors:true,skinning:true,specular:vr==='ath'?0x5a4a40:0x1e1b18,shininess:vr==='ath'?42:14,transparent:!!op,opacity:op||1,depthWrite:!op});if(vr==='ath'&&!op)skinShader(m);return SKM[kk]=m}
+function hairMat(){if(PART.hairM)return PART.hairM;var m=new T.MeshPhongMaterial({color:0x3a261b,specular:0x6a5040,shininess:60});m.onBeforeCompile=function(sh){sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvHP=position;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;\n'+NOISE_GLSL).replace('#include <color_fragment>','#include <color_fragment>\n{float a=atan(vHP.x,vHP.z);float st=vn(vec3(a*34.,vHP.y*3.,vHP.z*2.));float st2=vn(vec3(a*90.,vHP.y*8.,1.));diffuseColor.rgb*=.45+.9*st*(.6+.5*st2);}').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float a2=atan(vHP.x,vHP.z);float k=vn(vec3(a2*60.,vHP.y*6.,2.));normal=normalize(normal+vec3(k-.5,0.,0.)*.5);}')};return PART.hairM=m}
 function frame(y,z){ // y 軸沿骨頭，z 朝參考方向
   y=y.clone().normalize();z=z.clone().addScaledVector(y,-z.dot(y));
   if(z.lengthSq()<.004){z.set(0,0,1).addScaledVector(y,-y.z);if(z.lengthSq()<.004)z.set(0,1,0).addScaledVector(y,-y.y)}
@@ -1134,7 +1143,7 @@ function faceParts(D,ghost,vr){var ATH=vr==='ath'; // 圓頭微笑臉與圓手�
     var ES=D.eyeS;['L','R'].forEach(function(q){var e=ES[q],r=e.r*.92;if(!e.n)return;
       ball_(head,[e.c.x,e.c.y,e.c.z+r*.3],[r,r*.8,r],lm(0xf1ece6,ghost?.13:0));
       if(!ghost){ball_(head,[e.c.x,e.c.y,e.c.z+r*.95],[r*.5,r*.5,r*.3],lm(0x4a3426));ball_(head,[e.c.x,e.c.y,e.c.z+r*1.12],[r*.26,r*.26,r*.2],lm(0x0d0908));ball_(head,[e.c.x+r*.12,e.c.y+r*.14,e.c.z+r*1.2],[r*.1,r*.1,r*.06],lm(0xffffff))}});
-    if(!ghost){var hc3=lm(0x2a1d17),cap3=new T.Mesh(PART.cap3||(PART.cap3=new T.SphereGeometry(1,32,20,0,Math.PI*2,0,Math.PI*.46)),hc3);cap3.position.set(0,7.62,.5);cap3.scale.set(.93,1.1,1.16);cap3.rotation.x=-.42;cap3.castShadow=true;head.add(cap3)}
+    if(!ghost){var hc3=hairMat(),cap3=new T.Mesh(PART.cap3||(PART.cap3=new T.SphereGeometry(1,32,20,0,Math.PI*2,0,Math.PI*.46)),hc3);cap3.position.set(0,7.62,.5);cap3.scale.set(.93,1.1,1.16);cap3.rotation.x=-.42;cap3.castShadow=true;head.add(cap3)}
   }
   if(false){
     [-1,1].forEach(function(s){var ex=s*.38,ey=7.2;ball_(head,[ex,ey,sz(ex,ey,-.02)],[.15,.085,.07],lm(0xf3efe8));ball_(head,[ex,ey,sz(ex,ey,.03)],[.085,.085,.05],lm(0x3a2a22));ball_(head,[ex,ey+.02,sz(ex,ey,.06)],[.04,.04,.03],lm(0x0f0b09));var br=ball_(head,[s*.4,7.5,sz(s*.4,7.5,-.01)],[.27,.055,.06],lm(0x2a1d17));br.rotation.z=s*.1;ball_(head,[s*1.12,7.0,.0],[.12,.3,.2],skin)});
