@@ -591,7 +591,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.28</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.29</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -778,9 +778,14 @@ function props(c){
     if(t==='rack'){var hz=A.hip.z-(p[1]||30),H=p[2]||150;[-1,1].forEach(function(sg){g.add(boxm(sg*62,H/2,hz,6,H,6,0x2b3340));g.add(boxm(sg*62,3,hz+12,8,6,50,0x2b3340));g.add(boxm(sg*62,(p[3]||130),hz+6,6,3,16,0xc0392b))});g.add(boxm(0,H,hz,130,6,6,0x2b3340))}
     if(t==='dbv'){var vg=new T.Group(),PL3=G.cc||(G.cc=new T.CylinderGeometry(1,1,1,28)),vh=new T.Mesh(cyl(1.7,1.7),mat(0x8d969c));vh.scale.y=11;vg.add(vh);[-1,1].forEach(function(sg){var d=new T.Mesh(PL3,mat(0x1b2430));d.scale.set(6.4,5,6.4);d.position.y=sg*7;vg.add(d)});g.add(vg);ups.push(function(P){vg.position.copy(P.j.gl).add(P.j.gr).multiplyScalar(.5)})}
     if(t==='dips'){[-1,1].forEach(function(sg){var q=A[sg>0?'gl':'gr'];g.add(cylm(V(q.x,q.y-3,q.z-40),V(q.x,q.y-3,q.z+40),1.7,0x8d969c));g.add(cylm(V(q.x,0,q.z-40),V(q.x,q.y-3,q.z-40),2.3,0x2b3340));g.add(cylm(V(q.x,0,q.z+40),V(q.x,q.y-3,q.z+40),2.3,0x2b3340))});g.add(boxm(0,1.5,A.gl.z,90,3,110,0x2b3340,.0001))}
-    if(t==='back'){var H0=A.hip.clone(),ub=pose(c,0).d.up,fb=pose(c,0).d.front,len=p[1]||70,bm=boxm(0,0,0,p[2]||46,len,6,0x2b3340);var pos=H0.clone().addScaledVector(ub,len/2-10).addScaledVector(fb,-(p[3]||13));bm.position.copy(pos);bm.quaternion.setFromUnitVectors(V(0,1,0),ub);g.add(bm);
+    if(t==='back'){var H0=A.hip.clone(),ub=pose(c,0).d.up,fb=pose(c,0).d.front,ex=p[4]||0,len=(p[1]||70)+ex,bm=boxm(0,0,0,p[2]||46,len,6,0x2b3340);var pos=H0.clone().addScaledVector(ub,len/2-10-ex).addScaledVector(fb,-(p[3]||13));bm.position.copy(pos);bm.quaternion.setFromUnitVectors(V(0,1,0),ub);g.add(bm);
       g.add(cylm(V(pos.x,0,pos.z),V(pos.x,Math.max(pos.y-len/2,4),pos.z),2.5,0x2b3340));ext.push([pos.clone(),6])}
     if(t==='plate'){var f0=A.fl.clone().add(A.fr).multiplyScalar(.5),sn0=pose(c,0).d.l.sn.clone(),pm=boxm(0,0,0,74,5,54,0x2b3340);pm.position.copy(f0).addScaledVector(sn0,6);pm.quaternion.setFromUnitVectors(V(0,1,0),sn0);g.add(pm);ext.push([pm.position.clone(),10])}
+    if(t==='roman'){var fbR=pose(c,0).d.front.clone(),mf=A.fl.clone().add(A.fr).multiplyScalar(.5),hp=A.hip.clone(),pd=hp.clone().add(V(0,-11,0));g.add(boxm(pd.x,pd.y,pd.z,38,8,24,0x2b3340));g.add(boxm(0,1.5,(hp.z+mf.z)/2,60,3,Math.abs(hp.z-mf.z)+50,0x2b3340,.0001));g.add(cylm(V(-16,0,hp.z),V(-16,pd.y-4,hp.z),2.4,0x8d969c));g.add(cylm(V(16,0,hp.z),V(16,pd.y-4,hp.z),2.4,0x8d969c));var rl=mf.clone().add(V(0,8,0));g.add(cylm(V(rl.x-22,rl.y,rl.z),V(rl.x+22,rl.y,rl.z),3.6,0xc0392b));[-1,1].forEach(function(sg){g.add(cylm(V(sg*22,0,rl.z),V(sg*22,rl.y,rl.z),2.2,0x8d969c));g.add(cylm(V(sg*22,3,rl.z),V(sg*16,pd.y-4,hp.z),1.6,0x8d969c))})}
+    if(t==='smith'){var sm=A.sl.clone().add(A.sr).multiplyScalar(.5),H3=Math.max(sm.y+46,150);[-1,1].forEach(function(sg){g.add(cylm(V(sg*60,0,sm.z),V(sg*60,H3,sm.z),2.4,0x2b3340));g.add(boxm(sg*60,2,sm.z,14,4,30,0x2b3340))});g.add(boxm(0,H3,sm.z,128,3,6,0x2b3340));ext.push([V(0,H3,sm.z),10])}
+    if(t==='preach'){var S2=A.sl.clone().add(A.sr).multiplyScalar(.5),E2=A.el.clone().add(A.er).multiplyScalar(.5),L2=S2.distanceTo(E2)+16,m2=S2.clone().add(E2).multiplyScalar(.5),dir=E2.clone().sub(S2).normalize(),pm2=boxm(0,0,0,44,L2,5,0x2b3340);pm2.position.copy(m2).add(V(0,-7,0));pm2.quaternion.setFromUnitVectors(V(0,1,0),dir);g.add(pm2);g.add(cylm(V(0,0,E2.z-4),V(m2.x,m2.y-8,m2.z),2.4,0x8d969c));ext.push([E2.clone(),8])}
+    if(t==='abdm'){var sgn=(p[1]||1),ox=A.kl.x>A.kr.x?1:-1;[A.kl,A.kr].forEach(function(k,i){var sd=(i===0?ox:-ox)*sgn,pm=k.clone().add(V(sd*(sgn>0?9:-9),-4,0));g.add(boxm(pm.x,pm.y,pm.z,5,26,15,0x2b3340));g.add(boxm(pm.x,pm.y,pm.z,2,22,11,0xc0392b));g.add(cylm(V(pm.x,pm.y+8,pm.z),V(pm.x*.6,A.hip.y-6,A.hip.z-16),1.8,0x8d969c))});g.add(boxm(0,1.5,A.hip.z-10,96,3,60,0x2b3340,.0001))}
+    if(t==='pecd'){var sg2=A.el.x>A.er.x?1:-1;[[A.el,A.wl,sg2],[A.er,A.wr,-sg2]].forEach(function(q){var m=q[0].clone().add(q[1]).multiplyScalar(.5).add(V(q[2]*7,0,0));g.add(boxm(m.x,m.y,m.z,5,44,14,0x2b3340));g.add(boxm(m.x-q[2]*1.5,m.y,m.z,2,40,11,0xc0392b));g.add(cylm(m,V(q[2]*18,m.y,A.hip.z-24),1.8,0x8d969c))});g.add(cylm(V(0,0,A.hip.z-24),V(0,A.sl.y+14,A.hip.z-24),3,0x2b3340))}
     if(t==='link'){var lm=new T.Mesh(cyl(1.5,1.5),mat(0xe8442e));g.add(lm);ups.push(function(P){between(lm,P.j[p[1]],P.j[p[2]])})}
     if(t==='band'){var to=p[2]==='mid'?A.wl.clone().add(A.wr).multiplyScalar(.5):A[p[2]].clone();to.add(V(p[3],p[4],p[5]));ext.push([to.clone(),5]);var mm=new T.Mesh(cyl(1.3,1.3),mat(0xe8442e));g.add(mm);var post=new T.Mesh(ball(),mat(0x555e66));post.scale.setScalar(3.6);post.position.copy(to);g.add(post);g.add(cylm(V(to.x,0,to.z),to,1.6,0x8a959b));ups.push(function(P){between(mm,P.j[p[1]],to)})}
     if(t==='racket'||t==='stick'){var hd=new T.Group(),sh=new T.Mesh(cyl(1.4,1.4),mat(0x333a40));sh.scale.y=26;sh.position.y=13;hd.add(sh);
@@ -2514,6 +2519,50 @@ window.gymPose=function(A,B,x){x=x||{};if(x.static)return '<div class="gpose one
 window.GYM_COL=COL;
 window.gymThumb=function(A,x){x=Object.assign({},x||{},(x||{}).xa||{});return pose(A,x,'示意圖')};
 })();
+// ── 肌群解剖圖（rev 2.29）。覆寫 gymfig.js 的 gymMap：較精細的輪廓＋分頭肌肉＋肌纖維紋路。座標 100×205，只寫左半，右半鏡射。
+(function(){
+var COL={p:'#ef4b57',s:'#f7a935',t:'#35b783'};
+var OUT='M50 23L44 25Q38 28 33 31Q27 33 23 38Q18 44 17 54L15 70L13 86L11 100Q9 108 8 113Q9 118 13 118Q16 117 17 112L20 100L23 86L26 72L28 58L31 70L34 86L33 100Q30 108 30 118L31 130Q31 142 34 152Q34 162 33 172L34 186Q34 192 36 195Q34 199 36 201L45 201Q47 198 44 194L45 184L46 170Q47 160 47 152Q48 138 49 124L50 118';
+var SH={ // [正面, 背面]，每項可含多個子路徑
+ chest:['M49 39Q42 36 33 41Q30 49 33 57Q40 62 49 58Z',''],
+ delt:['M30 35Q23 36 20 43Q19 51 24 55Q30 51 32 42Z',''],
+ sdelt:['M20 41Q16 46 17 54Q19 57 22 56Q19 50 21 43Z','M20 41Q16 46 17 54Q19 57 22 56Q19 50 21 43Z'],
+ rdelt:['','M30 36Q23 37 20 44Q20 52 25 55Q31 50 33 42Z'],
+ trap:['M44 25L49 28L49 38L42 36Q38 32 44 25Z','M50 24L43 27L34 34L40 44L50 62ZM36 36L31 38L32 44L38 42Z'],
+ rhom:['','M42 46L48 49L48 64L41 60Z'],
+ lat:['','M32 52L41 63L47 66L47 88L40 90Q33 76 32 52Z'],
+ erect:['','M44 66L49 68L49 101L45 99Q43 84 44 66Z'],
+ bicep:['M22 57Q27 55 29 59L28 74Q24 77 21 73Q20 63 22 57Z',''],
+ tricep:['','M22 55Q27 53 29 58L28 75Q24 78 21 74Q19 64 22 55Z'],
+ forearm:['M21 78Q26 78 27 84L23 106Q19 108 17 104Q17 90 21 78Z','M21 78Q26 78 27 84L23 106Q19 108 17 104Q17 90 21 78Z'],
+ abs:['M45 62L49 62L49 69Q46 70 45 68ZM45 71Q49 71 49 72L49 78Q46 79 45 77ZM45 80Q49 80 49 81L49 87Q46 88 45 86ZM45 89Q49 89 49 90L49 97Q46 98 45 95Z',''],
+ obl:['M34 62L43 66L43 94L36 96Q32 80 34 62Z',''],
+ glute:['','M49 98Q40 94 34 100Q31 110 37 119Q44 122 49 118Z'],
+ gmed:['M33 100Q30 106 32 114Q35 114 37 106Z','M33 92Q29 98 31 106Q35 106 38 98Q36 94 33 92Z'],
+ quad:['M36 113Q31 124 32 140Q33 150 37 154L39.5 140Q40 124 38 113ZM40.5 114Q43.5 118 43.5 130L43 146Q41.5 149 40 146L40 128ZM44.5 134Q48.5 139 47.5 150Q45.5 154 42.8 152Q43 142 44.5 134Z',''],
+ adduct:['M49 118L49 126L47.5 134L46 126Z',''],
+ ham:['','M36 124Q33 138 35 152Q38 156 41 153L41 126ZM43 124L49 122Q48 138 45 153Q42 156 41 153Q43 140 43 124Z'],
+ calf:['M37 160Q41 158 42 164L41 184Q38 187 36 183Z','M34 158Q38 156 41 160Q42 172 39 184Q36 182 34 170ZM43 160Q47 158 48 163Q48 174 45 184Q42 180 42 168Z']
+};
+function mir(d){return d.replace(/([MLQHVZ])([^MLQHVZ]*)/g,function(m,c,a){if(c==='Z')return m;var n=a.trim().split(/[\s,]+/).map(parseFloat);for(var i=0;i<n.length;i+=2)n[i]=100-n[i];return c+n.join(' ')})}
+function mirOut(d){return mir(d)}
+var NAME=window.GYM_NAME||{};
+function body(back,roles,id){
+  var o='<defs><linearGradient id="gb'+id+'" x1="0" x2="1"><stop offset="0" stop-color="#e7ecf4"/><stop offset=".5" stop-color="#f6f8fc"/><stop offset="1" stop-color="#d8dfeb"/></linearGradient><pattern id="gh'+id+'" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(58)"><line x1="0" y1="0" x2="0" y2="2.4" stroke="#fff" stroke-opacity=".42" stroke-width=".55"/></pattern></defs>';
+  var out=OUT;
+  o+='<g fill="url(#gb'+id+')" stroke="#a9b6ca" stroke-width=".9" stroke-linejoin="round"><circle cx="50" cy="13" r="9.4"/><path d="M45 21H55V26H45Z"/><path d="'+out+'Z"/><path d="'+mir(out)+'Z"/></g>';
+  if(!back)o+='<g fill="none" stroke="#c3cddc" stroke-width=".6"><path d="M50 58V100M44 117L50 112L56 117"/><path d="M33 70Q42 76 49 74M33 80Q42 86 49 84M34 90Q42 94 49 92" opacity=".7"/></g>';
+  else o+='<g fill="none" stroke="#c3cddc" stroke-width=".6"><path d="M50 40V112"/></g>';
+  var keys=Object.keys(SH);
+  keys.forEach(function(k){var d=SH[k][back?1:0];if(!d||roles[k])return;o+='<g fill="#e3e9f2" fill-opacity=".55" stroke="#bcc7d8" stroke-width=".6" stroke-linejoin="round"><path d="'+d+'"/><path d="'+mir(d)+'"/></g>'});
+  keys.forEach(function(k){var d=SH[k][back?1:0],ro=roles[k];if(!d||!ro)return;var c=COL[ro],pp='<path d="'+d+'"/><path d="'+mir(d)+'"/>';
+    o+='<g fill="'+c+'" fill-opacity=".94" stroke="rgba(120,20,30,.45)" stroke-width=".6" stroke-linejoin="round">'+pp+'</g><g fill="url(#gh'+id+')" stroke="none">'+pp+'</g>'});
+  return '<svg viewBox="0 0 100 208" role="img" aria-label="'+(back?'背面':'正面')+'肌群圖">'+o+'</svg>';
+}
+var uid=0;
+window.gymMap=function(P,S,T){var ro={};(T||[]).forEach(function(k){ro[k]='t'});(S||[]).forEach(function(k){ro[k]='s'});(P||[]).forEach(function(k){ro[k]='p'});uid++;
+  return '<div class="gmap"><figure>'+body(false,ro,'f'+uid)+'<figcaption>正面</figcaption></figure><figure>'+body(true,ro,'b'+uid)+'<figcaption>背面</figcaption></figure></div>'};
+})();
 // ── 健身房動作庫（rev 2.27）。欄位：id,名稱,分類,器材,肌群(主/協/穩),關節,平面,[組,次,休息],步驟,錯誤,教學重點,課表理由,[起點姿勢,終點姿勢,參數]
 (function(){
 var G=window.GYM={},ORD=[];
@@ -2709,6 +2758,31 @@ g('gcabcr','纜繩跪姿捲腹',C,'纜繩機',['abs'],['obl'],['quad','glute'],'
  ['滑輪調到最高，用繩索把手，面向機器跪在墊子上，雙手握繩放在頭兩側。','臀部坐在腳跟上，核心收緊。','用腹部力量把身體往下捲，下巴朝胸口，手肘朝大腿方向。','頂端停 1 秒，慢慢回到起點。'],
  ['用手臂拉','臀部往後坐','只有髖在動，背沒捲'],'想像一個肚臍往大腿折的動作，而不是屈髖。','直接練腹直肌，並可逐步加重。',
  [4,2,-90,100,-150],[50,2,-90,100,-150],{m:'hip',at:[96,134],eq:'cab:116/8'});
+// ═══ 器械（rev 2.29）
+g('gabd','髖外展機',L,'髖外展／內收機',['gmed','glute'],[],['abs','erect'],'髖外展、骨盆穩定','額狀面（左右）',[3,'12–15 下',60],
+ ['調好座椅，背貼緊椅背，雙腳放在踏板上，膝蓋外側靠住護墊。','調整起始角度，讓雙腿從舒服的併攏位置開始。','核心收緊、骨盆貼穩，用臀部外側的力量把雙腿往兩側推開。','推到臀部外側有明顯收縮的位置停 1 秒，不用拉到最大。','慢慢（約 2–3 秒）讓雙腿回到起點，別讓重量片「啪」地碰在一起。'],
+ ['用反彈把腿甩開','屁股離開座椅、身體往前晃','重量太重只動到小幅度','回程失去控制'],'想像是用膝蓋把兩側護墊「推向牆壁」，感受的是臀部外側而不是大腿前面。','臀中肌負責側向移動時穩住骨盆，羽球的跨步、急停和變向都靠它，也能降低膝蓋內夾的受傷風險。',[],[],{});
+g('gadd','髖內收機',L,'髖外展／內收機',['adduct'],['glute'],['abs','erect'],'髖內收','額狀面（左右）',[3,'12–15 下',60],
+ ['調整機器，讓護墊在膝蓋內側，雙腿先打開到「大腿內側微微被拉伸」的角度，不要打開到痛。','背貼椅背、握住兩側把手，骨盆穩住。','大腿內側用力把雙腿夾向中間，到護墊接近併攏。','在夾緊處停 1 秒，感覺大腿內側收縮。','慢慢（2–3 秒）放回起點，保持控制。'],
+ ['打開角度過大，拉傷內側','用身體反彈','重量過重，只夾得到一小段','屁股翹起離座'],'「夾」的時候想像要把兩個膝蓋貼在一起，而不是用雙手去推。','內收肌在側向移動、滑步與突然變向時負責穩定骨盆與膝蓋，平常很少被練到，容易成為弱點。',[],[],{});
+g('gpec','蝴蝶機夾胸',U,'蝴蝶機',['chest'],['delt'],['abs'],'肩關節水平內收','橫切面（水平）',[3,'10–12 下',75],
+ ['調整座椅高度，讓把手（或護墊）大約和胸口同高。','背貼緊椅背，肩膀往後壓下，手肘彎成約 90 度，前臂靠在護墊上。','用胸口的力量把手肘往身體前方「抱」到中間。','在中間胸肌最緊的地方停 1 秒，然後慢慢（2–3 秒）打開，到胸口有拉伸感為止，不要讓肩膀被拉往前或往後過度。'],
+ ['聳肩','用手臂而不是胸去拉','打開太大，肩前側被拉傷','挺腰離開椅背'],'肩胛骨始終貼住椅背、胸口挺起，想像用手肘夾住一顆球。','專門孤立胸大肌，搭配臥推補足夾胸動作，讓胸部發展更完整，也對肩前側的穩定有幫助。',[],[],{});
+g('gbext','背伸展椅（羅馬椅）',L,'羅馬椅／背伸展椅',['erect','glute'],['ham'],['abs','lat'],'髖伸展、脊椎中立','矢狀面（前後）',[3,'10–15 下',75],
+ ['調整墊子高度，讓髖骨剛好在墊子上緣，腳跟勾在滾輪下，雙腳固定住。','雙手交叉放在胸前（或抱一個槓片），身體成一直線。','從髖部向前彎，上身往下降，背部保持平直，降到下背和大腿後側有拉緊感。','臀部和大腿後側發力，把上身抬回到與腿成一直線。','頂端夾臀，不要為了抬高而過度挺腰。'],
+ ['抬太高、過度後仰挺腰','用甩的','圓背往下掉','重量太重'],'動作是「髖折疊」，不是用腰彎曲；起身時想像用臀部把身體推上來。','強化豎脊肌與臀腿後側，是預防下背痛、加強後鏈的好動作，對羽球低重心移動很有幫助。',[],[],{});
+g('gsmith','史密斯機深蹲',L,'史密斯機',['quad','glute'],['adduct','ham'],['abs','erect'],'髖屈伸、膝屈伸','矢狀面（前後）',[3,'8–12 下',120],
+ ['調好安全鎖與槓高，讓槓大約在肩膀高度；鑽到槓下，槓放在上背，雙手握槓。','轉動手腕解鎖，雙腳站在槓正下方略往前一步（約半個腳掌），腳尖微外。','核心收緊，髖和膝一起彎，往下蹲到大腿與地面平行。','腳掌踩穩，用腿和臀的力量站起，頂端不鎖死膝蓋。','做完後把槓放回掛鉤，轉手腕鎖住。'],
+ ['腳太靠後，膝蓋和下背壓力大','腳跟離地','蹲太淺','不用安全鎖就做重量'],'腳稍微往前站，讓身體可以往後靠一點、保持軀幹較直立，這是史密斯深蹲的關鍵。','軌道固定、比較穩，適合練到力竭、單獨訓練或初學者建立動作模式。',[],[],{});
+g('ghack','哈克深蹲機',L,'哈克深蹲機',['quad'],['glute','adduct'],['abs'],'髖屈伸、膝屈伸','矢狀面（前後）',[3,'8–12 下',120],
+ ['站上踏板，雙腳與肩同寬、略往前，背和肩膀貼緊斜靠墊，肩墊壓在肩上。','解鎖安全把手，核心收緊。','膝蓋與髖同時彎曲，往下蹲到大腿與踏板平行或略低。','腳掌（特別是前腳掌到腳跟之間）踩穩推起，頂端膝蓋不鎖死。','做完後扣回安全鎖。'],
+ ['腳放太低，膝蓋壓力過大','屁股離開靠墊','下蹲過淺','膝蓋往內夾'],'整個背保持貼住靠墊，腳位越高越練到臀腿後側，越低越偏股四頭肌。','背部有支撐、軌道固定，可以更集中練股四頭肌並安全加重量，補強深蹲與弓步。',[],[],{});
+g('gpreach','牛仔椅彎舉',A_,'牛仔椅（斜板）＋EZ 槓',['bicep'],['forearm'],[],'肘屈曲','矢狀面（前後）',[3,'8–12 下',75],
+ ['調整座椅，讓腋下貼住斜板上緣，上臂完全靠在斜板上。','雙手握 EZ 槓（或啞鈴），手臂幾乎伸直但不鎖死。','手肘固定在斜板上，用二頭肌把槓彎舉到胸口前。','頂端停 1 秒擠壓二頭肌，慢慢（2–3 秒）放下，到手臂快伸直為止。'],
+ ['放下時完全鎖死手肘，傷肘','用肩膀甩動','手肘離開斜板','重量太重，只做半程'],'手肘像被「釘」在斜板上，肩膀放鬆，只有前臂在動。','固定手肘能消除借力，把刺激集中在二頭肌，也有助於肌肉量。',[],[],{});
+g('gmpress','坐姿胸推機',U,'胸推機',['chest'],['delt','tricep'],['abs'],'肩水平內收、肘伸展','橫切面（水平）',[3,'8–12 下',90],
+ ['調整座椅高度，讓把手大約在胸口中間的高度。','背貼緊椅背，肩胛骨往後夾、肩膀壓低，握住把手。','吐氣，用胸口與手臂把把手往正前方推到手臂接近伸直，但不鎖死。','頂端停 1 秒，感覺胸口夾緊。','吸氣，慢慢（2–3 秒）把把手收回，到胸口有伸展感。'],
+ ['聳肩','手肘張開到與肩同高以上','屁股離開椅子','回程失去控制，讓重量砸回去'],'肩胛骨自始至終貼住椅背，想像把胸口「推出去」而不是用手去推。','軌道穩定、不需要保護者，是新手與力竭組的好選擇，也能搭配臥推多角度訓練胸大肌。',[],[],{});
 // 順序輸出
 window.GYM_ORD=ORD;
 })();
@@ -2718,10 +2792,10 @@ var NM=window.GYM_NAME,G=window.GYM;
 function nm(a){return (a||[]).map(function(k){return NM[k]}).join('、')}
 GYM_ORD.forEach(function(id){var q=G[id];
   M[id]={id:id,n:q.n,g:q.grp,mus:'主動肌：'+nm(q.P)+(q.S.length?'；協同肌：'+nm(q.S):'')+(q.T.length?'；穩定肌：'+nm(q.T):'')+'（'+q.eq+'）',s:q.st,x:q.er.join('；'),gym:1}});
-var POOL={SQ:['gsq','ggob','gfsq','glegpress'],HG:['grdl','gdl','gsldl','gkbs'],LU:['gbss','glunge','grlunge','gstep'],HP:['ghip','glegcurl'],QD:['glegext','glegpress'],CF:['gcalf'],PB:['gbp','gdbp','gibp'],PO:['gohp','gdohp'],PA:['gdip','gpush','gcabfly'],SD:['glat'],TR:['gtri','gskull','gohtri'],VP:['gpd','gpu','gchin'],HR:['gbbr','gdbr','gsr'],RD:['gfp'],BI:['gcurl','gdbcurl','ghammer'],CO:['gplank','ghang','gwheel'],RT:['gwood','gpallof'],CA:['gfarmer','gcabcr']};
+var POOL={SQ:['gsq','ggob','gfsq','glegpress','gsmith','ghack'],HG:['grdl','gdl','gsldl','gkbs'],LU:['gbss','glunge','grlunge','gstep'],HP:['ghip','glegcurl','gbext'],QD:['glegext','glegpress','ghack','gsmith'],CF:['gcalf'],AB:['gabd','gadd'],PB:['gbp','gdbp','gibp','gmpress'],PO:['gohp','gdohp'],PA:['gdip','gpush','gcabfly','gpec'],SD:['glat'],TR:['gtri','gskull','gohtri'],VP:['gpd','gpu','gchin'],HR:['gbbr','gdbr','gsr'],RD:['gfp'],BI:['gcurl','gdbcurl','ghammer','gpreach'],CO:['gplank','ghang','gwheel'],RT:['gwood','gpallof'],CA:['gfarmer','gcabcr']};
 var SESS={fullA:['全身 A：腿＋推＋拉',['SQ','PB','HR','HG','RD','CO']],fullB:['全身 B：單腿＋肩＋拉',['LU','PO','VP','HP','BI','RT']],fullC:['全身 C：後鏈＋推＋划',['HG','PA','HR','QD','SD','CA']],
- upA:['上肢 A：推＋拉',['PB','HR','PO','VP','SD','TR','BI']],loA:['下肢 A：深蹲日',['SQ','HG','LU','HP','CF','CO']],upB:['上肢 B：肩＋拉',['PO','VP','PA','HR','RD','BI','TR']],loB:['下肢 B：硬舉日',['HG','SQ','LU','HP','CF','RT']],
- push:['推日：胸肩三頭',['PB','PO','PA','SD','TR']],pull:['拉日：背與二頭',['VP','HR','RD','BI','TR']],legs:['腿日：腿臀核心',['SQ','HG','LU','HP','CF','CO']]};
+ upA:['上肢 A：推＋拉',['PB','HR','PO','VP','SD','TR','BI']],loA:['下肢 A：深蹲日',['SQ','HG','LU','HP','CF','AB','CO']],upB:['上肢 B：肩＋拉',['PO','VP','PA','HR','RD','BI','TR']],loB:['下肢 B：硬舉日',['HG','SQ','LU','HP','CF','AB','RT']],
+ push:['推日：胸肩三頭',['PB','PO','PA','SD','TR']],pull:['拉日：背與二頭',['VP','HR','RD','BI','TR']],legs:['腿日：腿臀核心',['SQ','HG','LU','HP','CF','AB','CO']]};
 var PLAN={1:['fullA'],2:['fullA','fullB'],3:['fullA','fullB','fullC'],4:['upA','loA','upB','loB'],5:['push','pull','legs','upA','loA'],6:['push','pull','legs','push','pull','legs']};
 window.GYM_DAYS={1:[2],2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5]};
 var PH=['適應期','適應期','加量期','加量期','強化期','強化期','強化期','減量期'];
@@ -2760,7 +2834,7 @@ V('gdl',S({legs:[[50,8],[-20,6]],lean:42,arms:[[-5,8],[-3,6]]}),S({legs:[[0,8],[
 cpv('gsldl','rdl',{p:[dl,dr],hl:['ham','glute']});POSE.gsldl.A=Object.assign({},POSE.rdl.A,{la:H0,ra:H0});POSE.gsldl.B=Object.assign({},POSE.rdl.B,{la:H0,ra:H0});
 V('ggm',S({legs:[[0,7],[0,6]],arms:[[-12,70],[152,18]]}),S({legs:[[16,8],[-6,6]],lean:62,arms:[[-12,70],[152,18]]}),sq({p:[bb,['rack',34,150,120]],hl:['ham','lowback','glute']}));
 V('ghip',sup({legs:[[28,6],[-62,6]],arms:[[-60,14],[-60,12]]}),sup({legs:[[-6,6],[-88,6]],arms:[[-26,14],[-20,12]],pitch:-104}),{pin:'fl',ground:'fl',az:75,el:14,p:[bb,['bench','sl']],hl:['glute','ham']});
-V('glegext',S({legs:[[90,8],[3,8]],lean:-4,arms:[[10,16],[40,10]]}),S({legs:[[90,8],[88,8]],lean:-4,arms:[[10,16],[40,10]]}),{pin:'hip',az:80,p:[['seat','fr'],['back',66,46,12]],hl:['quad']});
+V('glegext',S({legs:[[90,8],[3,8]],lean:-4,arms:[[10,16],[40,10]]}),S({legs:[[90,8],[88,8]],lean:-4,arms:[[10,16],[40,10]]}),{pin:'hip',ground:'hip',h:46,az:80,p:[['seat','fr'],['back',66,46,12]],hl:['quad']});
 cpv('glegcurl','pcurl',{p:[['back',110,40,-12]],ground:'hip',h:32,hl:['ham','calf']});
 V('gcalf',S({legs:[[0,6],[0,5]],arms:H0}),S({legs:[[0,6],[0,5]],arms:H0}),{ground:'fl',h:[3,14],pf:[0,42],az:75,p:[dl,dr],hl:['calf']});
 V('gkbs',S({legs:[[42,6],[-12,6]],lean:56,arms:[[8,10],[2,8]]}),S({legs:[[0,6],[0,6]],lean:0,arms:[[88,8],[88,6]]}),{pin:'fr',az:75,p:[['kb']],hl:['glute','ham','lowback']});
@@ -2797,6 +2871,18 @@ V('gwood',S({legs:[[0,12],[0,10]],lean:6,twist:24,arms:[[150,20],[150,20]]}),S({
 V('gpallof',S({legs:[[0,12],[0,10]],arms:[[34,10],[100,6]]}),S({legs:[[0,12],[0,10]],arms:[[88,8],[90,6]]}),{pin:'fr',az:20,p:[['cab','wl','mid',-70,-6,0],['cab','wr','mid',-70,-6,0]],hl:['obl','abs']});
 V('gfarmer',S({ll:[[20,4],[-6,4]],rl:[[-22,4],[-6,4]],arms:H0}),S({ll:[[-22,4],[-6,4]],rl:[[20,4],[-6,4]],arms:H0}),{pin:'hip',arc:5,az:70,p:[dl,dr],hl:['fore','trap','abs']});
 V('gcabcr',S({ll:[[0,6],[-90,6]],rl:[[0,6],[-90,6]],lean:4,arms:[[120,16],[170,8]]}),S({ll:[[0,6],[-90,6]],rl:[[0,6],[-90,6]],lean:58,arms:[[120,16],[170,8]]}),{pin:'kl',az:70,p:[['cab','wl','mid',0,50,-10],['cab','wr','mid',0,50,-10]],hl:['abs','obl']});
+})();
+// ═══ 器械 rev 2.29
+(function(){
+var H0=[[0,8],[0,6]];
+V('gabd',S({legs:[[90,8],[3,8]],lean:-4,arms:[[10,16],[40,10]]}),S({legs:[[90,36],[3,36]],lean:-4,arms:[[10,16],[40,10]]}),{pin:'hip',az:20,el:14,p:[['seat','fr'],['back',66,46,12],['abdm',1]],hl:['glute']});
+V('gadd',S({legs:[[90,36],[3,36]],lean:-4,arms:[[10,16],[40,10]]}),S({legs:[[90,6],[3,6]],lean:-4,arms:[[10,16],[40,10]]}),{pin:'hip',az:20,el:14,p:[['seat','fr'],['back',66,46,12],['abdm',-1]],hl:['add']});
+V('gpec',S({legs:[[90,8],[3,8]],lean:-4,arms:[[70,86],[88,50]]}),S({legs:[[90,8],[3,8]],lean:-4,arms:[[88,16],[90,8]]}),{pin:'hip',az:25,el:14,p:[['seat','fr'],['back',70,46,12],['pecd']],hl:['chest']});
+V('gbext',S({legs:[[8,6],[-4,6]],lean:84,arms:[[10,10],[100,-10]]}),S({legs:[[8,6],[-4,6]],lean:12,arms:[[10,10],[100,-10]]}),{pin:'fl',az:75,el:10,p:[['roman']],hl:['lowback','glute','ham']});
+V('gsmith',S({legs:[[0,7],[0,6]],arms:[[-12,70],[152,18]]}),S({legs:[[92,9],[-14,6]],lean:20,arms:[[-12,70],[152,18]]}),{pin:'fr',az:60,el:10,p:[['bb','wl','wr',100,.6],['smith']],hl:['quad','glute']});
+V('ghack',S({legs:[[0,7],[0,6]],lean:-30,arms:[[0,12],[0,10]]}),S({legs:[[78,9],[-22,6]],lean:-30,arms:[[0,12],[0,10]]}),{pin:'fr',az:75,el:10,p:[['back',96,42,14,56],['plate']],hl:['quad','glute']});
+V('gpreach',S({legs:[[90,8],[3,8]],lean:8,arms:[[48,8],[52,6]]}),S({legs:[[90,8],[3,8]],lean:8,arms:[[48,8],[160,6]]}),{pin:'hip',az:75,el:12,p:[['seat','fr'],['preach'],['bb','wl','wr',48,.35]],hl:['bi']});
+V('gmpress',S({legs:[[90,8],[3,8]],lean:-4,arms:[[44,40],[88,14]]}),S({legs:[[90,8],[3,8]],lean:-4,arms:[[90,14],[90,10]]}),{pin:'hip',az:60,el:14,p:[['seat','fr'],['back',70,46,12],['bb','wl','wr',50,0]],hl:['chest','tri','delt']});
 })();
 // ── 蹬轉影片檢查：選手機裡的影片 → 在手機上做姿態辨識（不上傳）→ 跟標準範圍比對，給文字回饋
 (function(){
