@@ -607,7 +607,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.37</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.38</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -3027,7 +3027,7 @@ V('gbp',sup({legs:[[-10,12],[-88,12]],arms:[[-29,36],[98,-5]]}),sup({legs:[[-10,
 V('gdbp',sup({legs:[[-10,12],[-88,12]],arms:[[-36,50],[98,-6]]}),sup({legs:[[-10,12],[-88,12]],arms:[[86,16],[90,0]]}),{pin:'hip',az:70,el:14,p:[dl,dr,['bench','hip']],hl:['chest','tri','delt']});
 V('gibp',S({legs:[[40,10],[-30,10]],arms:[[-33,24],[122,8]],pitch:-52,lean:0}),S({legs:[[40,10],[-30,10]],arms:[[120,16],[128,0]],pitch:-52}),{pin:'hip',az:70,el:14,p:[dl,dr,['back',74,46,12]],hl:['chest','delt','tri']});
 V('gohp',S({legs:[[0,7],[0,6]],arms:[[30,10],[172,8]]}),S({legs:[[0,7],[0,6]],arms:[[174,8],[176,6]]}),{pin:'fr',az:60,p:[bb],hl:['delt','tri','trap']});
-V('gdohp',S({legs:[[90,8],[3,8]],lean:-4,arms:[[22,70],[170,30]]}),S({legs:[[90,8],[3,8]],lean:-4,arms:[[170,22],[176,10]]}),{pin:'hip',az:65,p:[dl,dr,['seat','fr'],['back',70,46,12]],hl:['delt','tri']});
+V('gdohp',S({legs:[[90,8],[3,8]],lean:-4,arms:[[22,70],[172,8]]}),S({legs:[[90,8],[3,8]],lean:-4,arms:[[170,22],[176,10]]}),{pin:'hip',az:65,p:[dl,dr,['seat','fr'],['back',70,46,12]],hl:['delt','tri']});
 cpv('gpush','push',{hl:['chest','tri','delt']});
 V('gdip',S({legs:[[8,6],[-52,6]],arms:[[0,16],[0,14]],lean:8}),S({legs:[[16,6],[-62,6]],arms:[[-72,16],[-4,14]],lean:24}),{pin:'gl',hold:['gl',118],az:70,p:[['dips']],hl:['chest','tri','delt']});
 V('gcabfly',S({legs:[[0,7],[0,6]],lean:12,arms:[[16,82],[16,82]]}),S({legs:[[0,7],[0,6]],lean:12,arms:[[70,14],[80,10]]}),{pin:'fr',az:25,el:14,p:[['cab','wl','wl',46,48,0],['cab','wr','wr',-46,48,0]],hl:['chest','delt']});
@@ -3038,7 +3038,7 @@ cpv('gchin','gpu',{hl:['back','bi']});
 V('gbbr',S({legs:[[26,6],[-10,6]],lean:60,arms:H0}),S({legs:[[26,6],[-10,6]],lean:60,arms:[[-86,10],[0,8]]}),{pin:'fr',az:75,p:[bb],hl:['back','bi','lowback']});
 V('gdbr',S({legs:[[26,6],[-10,6]],lean:62,la:[[36,10],[34,8]],ra:H0}),S({legs:[[26,6],[-10,6]],lean:62,la:[[36,10],[34,8]],ra:[[-86,10],[0,8]]}),{pin:'fr',az:70,p:[dr,['under','wl',18]],hl:['back','bi']});
 V('gsr',S({legs:[[88,6],[84,6]],lean:26,arms:[[86,14],[88,12]]}),S({legs:[[88,6],[84,6]],lean:0,arms:[[-14,14],[76,10]]}),{pin:'hip',az:70,p:[['seat','fr'],['bb','wl','wr',34,0],['cab','wl','mid',0,-8,70],['cab','wr','mid',0,-8,70]],hl:['back','bi']});
-V('gfp',S({legs:[[0,7],[0,6]],lean:-6,arms:[[88,10],[88,8]]}),S({legs:[[0,7],[0,6]],lean:-6,arms:[[78,58],[160,40]]}),{pin:'fr',az:50,p:[['cab','wl','mid',0,10,70],['cab','wr','mid',0,10,70]],hl:['back','delt','trap']});
+V('gfp',S({legs:[[0,7],[0,6]],lean:-6,arms:[[88,10],[88,8]]}),S({legs:[[0,7],[0,6]],lean:-6,arms:[[70,50],[170,-20]]}),{pin:'fr',az:50,p:[['cab','wl','mid',0,10,70],['cab','wr','mid',0,10,70]],hl:['back','delt','trap']});
 // ═══ 肩臂
 V('glat',S({legs:[[0,7],[0,6]],arms:[[0,12],[0,10]]}),S({legs:[[0,7],[0,6]],arms:[[0,84],[0,84]]}),{pin:'fr',az:20,el:10,p:[dl,dr],hl:['delt','trap']});
 V('gtri',S({legs:[[0,7],[0,6]],lean:8,arms:[[-4,8],[96,8]]}),S({legs:[[0,7],[0,6]],lean:8,arms:[[-4,8],[2,8]]}),{pin:'fr',az:75,p:[['cab','wl','mid',0,60,10],['cab','wr','mid',0,60,10],['bb','wl','wr',34,0]],hl:['tri']});
@@ -3051,7 +3051,7 @@ cpv('ghammer','gdbcurl',{hl:['bi','fore']});
 cpv('gplank','plank',{hl:['abs','obl']});
 V('ghang',S({legs:[[2,4],[-3,4]],arms:[[176,24],[178,20]]}),S({legs:[[90,4],[88,4]],arms:[[176,24],[178,20]]}),{pin:'gl',hold:['gl',238],az:60,p:[['pbar']],hl:['abs','hipflex']});
 V('gwheel',S({legs:[[0,6],[-90,6]],lean:8,arms:[[40,10],[90,8]]}),S({legs:[[0,6],[-90,6]],lean:80,arms:[[24,10],[24,8]]}),{pin:'kl',az:70,p:[['ball','wl','wr',7]],hl:['abs']});
-V('gwood',S({legs:[[0,12],[0,10]],lean:6,twist:24,arms:[[150,20],[150,20]]}),S({legs:[[8,12],[-4,10]],lean:16,twist:-24,arms:[[30,-20],[28,-20]]}),{pin:'fr',az:75,p:[['cab','wl','mid',70,10,0],['cab','wr','mid',70,10,0]],hl:['obl','abs']});
+V('gwood',S({legs:[[0,12],[0,10]],lean:6,twist:24,la:[[150,-14],[150,-20]],ra:[[150,-14],[150,-20]]}),S({legs:[[8,12],[-4,10]],lean:16,twist:-24,arms:[[30,-20],[28,-20]]}),{pin:'fr',az:75,p:[['cab','wl','mid',70,10,0],['cab','wr','mid',70,10,0]],hl:['obl','abs']});
 V('gpallof',S({legs:[[0,12],[0,10]],arms:[[34,10],[100,6]]}),S({legs:[[0,12],[0,10]],arms:[[88,8],[90,6]]}),{pin:'fr',az:20,p:[['cab','wl','mid',-70,-6,0],['cab','wr','mid',-70,-6,0]],hl:['obl','abs']});
 V('gfarmer',S({ll:[[20,4],[-6,4]],rl:[[-22,4],[-6,4]],arms:H0}),S({ll:[[-22,4],[-6,4]],rl:[[20,4],[-6,4]],arms:H0}),{pin:'hip',arc:5,az:70,p:[dl,dr],hl:['fore','trap','abs']});
 V('gcabcr',S({ll:[[0,6],[-90,6]],rl:[[0,6],[-90,6]],lean:4,arms:[[120,16],[170,8]]}),S({ll:[[0,6],[-90,6]],rl:[[0,6],[-90,6]],lean:58,arms:[[120,16],[170,8]]}),{pin:'kl',az:70,p:[['cab','wl','mid',0,50,-10],['cab','wr','mid',0,50,-10]],hl:['abs','obl']});
@@ -3066,7 +3066,7 @@ V('gbext',S({legs:[[8,6],[-4,6]],lean:84,arms:[[10,10],[100,-10]]}),S({legs:[[8,
 V('gsmith',S({legs:[[0,7],[0,6]],arms:[[-11,44],[-166,-16]]}),S({legs:[[92,9],[-14,6]],lean:20,arms:[[-58,23],[146,4]]}),{pin:'fr',az:60,el:10,p:[['bb','wl','wr',100,.6],['smith']],hl:['quad','glute']});
 V('ghack',S({legs:[[30,7],[30,6]],lean:-30,arms:[[0,12],[0,10]]}),S({legs:[[88,9],[-28,6]],lean:-30,arms:[[0,12],[0,10]]}),{pin:'fr',az:75,el:10,p:[['back',96,42,14,56],['plate']],hl:['quad','glute']});
 V('gpreach',S({legs:[[90,8],[3,8]],lean:8,arms:[[48,8],[52,6]]}),S({legs:[[90,8],[3,8]],lean:8,arms:[[48,8],[160,6]]}),{pin:'hip',az:75,el:12,p:[['seat','fr'],['preach'],['bb','wl','wr',48,.35]],hl:['bi']});
-V('gmpress',S({legs:[[90,8],[3,8]],lean:-4,arms:[[44,40],[88,14]]}),S({legs:[[90,8],[3,8]],lean:-4,arms:[[90,14],[90,10]]}),{pin:'hip',az:60,el:14,p:[['seat','fr'],['back',70,46,12],['bb','wl','wr',50,0]],hl:['chest','tri','delt']});
+V('gmpress',S({legs:[[90,8],[3,8]],lean:-4,arms:[[44,40],[88,14]]}),S({legs:[[90,8],[3,8]],lean:-4,arms:[[83,14],[85,10]]}),{pin:'hip',az:60,el:14,p:[['seat','fr'],['back',70,46,12],['bb','wl','wr',50,0]],hl:['chest','tri','delt']});
 })();
 // 健身房動作一律用運動員體型
 (function(){GYM_ORD.forEach(function(id){if(POSE[id])POSE[id].body='ath'})})();
