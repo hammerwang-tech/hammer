@@ -607,7 +607,7 @@ addEventListener('pageshow',function(ev){if(ev.persisted)go()});setTimeout(funct
 </header>
 <nav aria-label="主要分頁"><div id="tabs"></div></nav>
 <div id="view"></div>
-<p class="ver">千錘百練 Hammer ・ rev. 2.33</p>
+<p class="ver">千錘百練 Hammer ・ rev. 2.34</p>
 </main>
 <div id="timer" hidden role="status"><span>休息</span><b></b><button type="button">略過</button></div>
 
@@ -957,6 +957,7 @@ function bodyData(vr){
   for(var it6=0;it6<10;it6++){var lq=P.slice();Fr.forEach(function(v){if(!nb[v].length)return;for(var c6=0;c6<3;c6++){var s6=0;for(k=0;k<nb[v].length;k++)s6+=lq[nb[v][k]*3+c6];P[v*3+c6]=lq[v*3+c6]*.45+s6/nb[v].length*.55}})}
   var eyeC=new T.Vector3(),ec=0;
   for(i=BODY.eye;i<nf;i++)for(k=0;k<4;k++){eyeC.add(new T.Vector3().fromArray(P,F[i*4+k]*3));ec++}eyeC.divideScalar(ec||1);
+  var eyeS={L:{c:new T.Vector3(),n:0,r:0},R:{c:new T.Vector3(),n:0,r:0}};for(i=BODY.eye;i<nf;i++)for(k=0;k<4;k++){var ev=new T.Vector3().fromArray(P,F[i*4+k]*3),es=ev.x>eyeC.x?'L':'R';eyeS[es].c.add(ev);eyeS[es].n++}['L','R'].forEach(function(q){eyeS[q].c.divideScalar(eyeS[q].n||1)});for(i=BODY.eye;i<nf;i++)for(k=0;k<4;k++){var ev2=new T.Vector3().fromArray(P,F[i*4+k]*3),es2=ev2.x>eyeC.x?'L':'R';eyeS[es2].r=Math.max(eyeS[es2].r,ev2.distanceTo(eyeS[es2].c))}
   var ENDS={ua:['sh','el'],fa:['el','wr'],ha:['wr','hn'],th:['hp','kn'],sh:['kn','an'],ft:['an','to']};
   // 每個面的主要骨頭
   var info=[];
@@ -1019,7 +1020,7 @@ function bodyData(vr){
   for(var t=0;t<tri.length;t+=3){
     var fi=tf[t/3],f=info[fi],eye=fi>=BODY.eye,tv=[vert(tri[t]),vert(tri[t+1]),vert(tri[t+2])];
     if(eye)continue;
-    if(f.base==='head'&&(tv[0].p[1]+tv[1].p[1]+tv[2].p[1])/3>6.45)continue;
+    if(!ATH&&f.base==='head'&&(tv[0].p[1]+tv[1].p[1]+tv[2].p[1])/3>6.45)continue;
     if(f.base==='ha'&&tOf(f,[(tv[0].p[0]+tv[1].p[0]+tv[2].p[0])/3,(tv[0].p[1]+tv[1].p[1]+tv[2].p[1])/3,(tv[0].p[2]+tv[1].p[2]+tv[2].p[2])/3])>.12)continue;
     if(f.base==='ft'||f.base==='sh'){if(tv[0].p[1]<-7.45&&tv[1].p[1]<-7.45&&tv[2].p[1]<-7.45)continue} // 腳掌換成球鞋
     var mc=[0,1,2].map(function(k){return (tv[0].p[k]+tv[1].p[k]+tv[2].p[k])/3}),mn=[0,1,2].map(function(k){return (tv[0].n[k]+tv[1].n[k]+tv[2].n[k])/3});
@@ -1051,7 +1052,7 @@ function bodyData(vr){
     for(it2=0;it2<8;it2++){var nv=new T.Vector3();pts.forEach(function(p){nv.addScaledVector(p,p.dot(v))});nv.addScaledVector(y,-nv.dot(y));v=nv.normalize()}
     hands[s]={o:a,y:y,x:v}});
   if(ATH)sculpt(pos,nor,face,si,sw);
-  return BD[vr]={hands:hands,HP:HP,J:J,face:face,pos:new T.BufferAttribute(new Float32Array(pos),3),nor:new T.BufferAttribute(new Float32Array(nor),3),si:new T.BufferAttribute(new Uint16Array(si),4),sw:new T.BufferAttribute(new Float32Array(sw),4),eye:eyeC,n:n3};
+  return BD[vr]={eyeS:eyeS,hands:hands,HP:HP,J:J,face:face,pos:new T.BufferAttribute(new Float32Array(pos),3),nor:new T.BufferAttribute(new Float32Array(nor),3),si:new T.BufferAttribute(new Uint16Array(si),4),sw:new T.BufferAttribute(new Float32Array(sw),4),eye:eyeC,n:n3};
 }
 var SKCA={skin:0xdba88a,shirt:0x22b8cf,shorts:0x123a52,sole:0xf6f6f4,bandL:0x2f7fd0,bandR:0xf08a24,sockL:0x2f7fd0,sockR:0xf08a24};
 var SKC={skin:0xf6dcc8,shirt:0x22b8cf,shorts:0x2a3550,sole:0xf6f6f4,bandL:0x2f7fd0,bandR:0xf08a24,sockL:0x2f7fd0,sockR:0xf08a24};
@@ -1128,13 +1129,19 @@ function faceParts(D,ghost,vr){var ATH=vr==='ath'; // 圓頭微笑臉與圓手�
   var skin=lm((ATH?SKCA:SKC).skin,ghost?.13:0),C=[0,7.52,.42],R=[1.14,1.24,1.16];
   function ball_(g,p,s,m){var o=new T.Mesh(sph,m);o.position.set(p[0],p[1],p[2]);o.scale.set(s[0],s[1],s[2]);o.castShadow=!ghost;g.add(o);return o}
   function sz(x,y,lift){var q=1-Math.pow(x/R[0],2)-Math.pow((y-C[1])/R[1],2);return C[2]+R[2]*Math.sqrt(Math.max(0,q))+(lift||0)}
-  var head=new T.Group();ball_(head,C,R,skin);ball_(head,[0,6.35,.14],[.58,.78,.56],skin);
-  if(!ghost&&ATH){
+  var head=new T.Group();if(!ATH){ball_(head,C,R,skin);ball_(head,[0,6.35,.14],[.58,.78,.56],skin)}
+  if(ATH){
+    var ES=D.eyeS;['L','R'].forEach(function(q){var e=ES[q],r=e.r*.92;if(!e.n)return;
+      ball_(head,[e.c.x,e.c.y,e.c.z+r*.3],[r,r*.8,r],lm(0xf1ece6,ghost?.13:0));
+      if(!ghost){ball_(head,[e.c.x,e.c.y,e.c.z+r*.95],[r*.5,r*.5,r*.3],lm(0x4a3426));ball_(head,[e.c.x,e.c.y,e.c.z+r*1.12],[r*.26,r*.26,r*.2],lm(0x0d0908));ball_(head,[e.c.x+r*.12,e.c.y+r*.14,e.c.z+r*1.2],[r*.1,r*.1,r*.06],lm(0xffffff))}});
+    if(!ghost){var hc3=lm(0x2a1d17),cap3=new T.Mesh(PART.cap3||(PART.cap3=new T.SphereGeometry(1,32,20,0,Math.PI*2,0,Math.PI*.46)),hc3);cap3.position.set(0,7.62,.5);cap3.scale.set(.93,1.1,1.16);cap3.rotation.x=-.42;cap3.castShadow=true;head.add(cap3)}
+  }
+  if(false){
     [-1,1].forEach(function(s){var ex=s*.38,ey=7.2;ball_(head,[ex,ey,sz(ex,ey,-.02)],[.15,.085,.07],lm(0xf3efe8));ball_(head,[ex,ey,sz(ex,ey,.03)],[.085,.085,.05],lm(0x3a2a22));ball_(head,[ex,ey+.02,sz(ex,ey,.06)],[.04,.04,.03],lm(0x0f0b09));var br=ball_(head,[s*.4,7.5,sz(s*.4,7.5,-.01)],[.27,.055,.06],lm(0x2a1d17));br.rotation.z=s*.1;ball_(head,[s*1.12,7.0,.0],[.12,.3,.2],skin)});
     ball_(head,[0,6.95,sz(0,6.95,.02)],[.15,.22,.18],skin);ball_(head,[0,6.5,.3],[.74,.5,.72],skin);
     var mp=[];for(var mi=0;mi<=10;mi++){var mx=-.22+.44*mi/10,my=6.58-.03*(1-Math.pow(mx/.22,2));mp.push(new T.Vector3(mx,my,sz(mx,my,.015)))}head.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(mp),16,.04,6),lm(0x9a4a45)));
     var hc2=lm(0x2a1d17),cap2=new T.Mesh(PART.cap2||(PART.cap2=new T.SphereGeometry(1,28,18,0,Math.PI*2,0,Math.PI*.5)),hc2);cap2.position.set(C[0],C[1]+.1,C[2]-.12);cap2.scale.set(R[0]*1.05,R[1]*1.0,R[2]*1.05);cap2.rotation.x=-.3;cap2.castShadow=true;head.add(cap2);
-  }else if(!ghost){
+  }else if(!ghost&&!ATH){
     // 臉部比例（動漫／Q 版準則）：眼睛在頭部中線偏下、間距約一眼寬、鼻省略、嘴小且低、腮紅淡
     [-1,1].forEach(function(s){var ex=s*.35,ey=7.18;
       ball_(head,[ex,ey,sz(ex,ey,-.03)],[.155,.2,.08],lm(0xfbfbfd));          // 眼白
@@ -1156,6 +1163,10 @@ function faceParts(D,ghost,vr){var ATH=vr==='ath'; // 圓頭微笑臉與圓手�
   }
   var hands={};['L','R'].forEach(function(s){var h=D.hands[s],g=new T.Group(),x=h.x.clone(),y=h.y.clone(),z=new T.Vector3().crossVectors(x,y).normalize(),m=new T.Matrix4().makeBasis(x,y,z),q=new T.Quaternion().setFromRotationMatrix(m);
     var palm=new T.Group();palm.position.copy(h.o);palm.quaternion.copy(q);g.add(palm);
+    if(ATH){var sd=(s==='L'?1:-1);ball_(palm,[0,.5,0],[.42,.5,.2],skin);
+      [[-.27,.3,.6],[-.09,.34,.68],[.09,.33,.64],[.27,.3,.52]].forEach(function(f,fi){var x0=f[0]*sd,L1=f[2]*.5,L2=f[2]*.5,c=.55;
+        var k1=ball_(palm,[x0,.95+L1*.5,0],[.095,L1*.62,.1],skin);var k2=ball_(palm,[x0,.95+L1+L2*.4,L2*.3],[.085,L2*.6,.09],skin);k2.rotation.x=-c;k1.rotation.x=-.2});
+      var th=ball_(palm,[sd*.42,.62,.05],[.11,.3,.11],skin);th.rotation.z=-sd*.5;ball_(palm,[sd*.5,.9,.1],[.09,.2,.09],skin).rotation.z=-sd*.7;hands[s]=g;return}
     ball_(palm,[0,.62,0],[.45,.72,.25],skin);var t=ball_(palm,[(s==='L'?1:-1)*.36,.38,.06],[.15,.34,.15],skin);t.rotation.z=(s==='L'?-1:1)*.55;hands[s]=g});
   return {head:head,hands:hands};
 }
