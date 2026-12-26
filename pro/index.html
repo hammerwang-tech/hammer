@@ -2,8 +2,8 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#060b14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="千錘 Pro">
-<title>千錘百練 Pro</title>
+<meta name="theme-color" content="#060b14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="千錘測試">
+<title>千錘百練 測試版</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}html{height:100%;-webkit-text-size-adjust:100%}
@@ -17,8 +17,8 @@ button{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:14px;ba
 button:disabled{opacity:.6}#m{min-height:1.7em;margin:14px 0 0;color:#ffd08a}
 .go form,.go .t{display:none}
 </style></head>
-<body class="go"><main><img src="icon-192.png" alt=""><h1>千錘百練 <span>Pro</span></h1><p class="t">這個版本需要通行碼。輸入一次，這支手機之後會直接打開。</p>
-<form><label for="c">通行碼</label><input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX"><button>打開</button></form><p id="m" role="status">開啟中…</p></main>
+<body class="go"><main><img src="icon-192.png" alt=""><h1>千錘百練 <span>測試版</span></h1><p class="t">這個版本需要通行碼。輸入一次，這支手機之後會直接打開。</p>
+<form><label for="c">通行碼</label><input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="例如 ABC-1234"><button>打開</button></form><p id="m" role="status">開啟中…</p></main>
 <script>
 (function(){
 var LK='hammer-pro-key',S=crypto.subtle,B=document.body,M=document.getElementById('m'),F=document.querySelector('form'),I=document.getElementById('c'),app=null;
