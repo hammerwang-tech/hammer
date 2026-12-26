@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060b14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="千錘 Pro">
+<title>千錘百練 Pro</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 20px;background:radial-gradient(120% 70% at 50% 0,#12304a,#060b14 70%);color:#eaf4ff;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+main{width:100%;max-width:380px;text-align:center}img{width:104px;height:104px;border-radius:24px}
+h1{font-size:1.75rem;margin:16px 0 4px}h1 span{color:#ffc53d}p{margin:0 0 20px;font-size:1.06rem;color:#b9cbe0}
+label{display:block;text-align:left;font-size:1rem;margin:0 0 6px}
+input{width:100%;min-height:56px;border-radius:14px;border:1.5px solid #2f5474;background:#0c1826;color:#fff;font:700 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;text-align:center;text-transform:uppercase;padding:0 8px}
+input:focus-visible,button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
+button{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:14px;background:linear-gradient(180deg,#52e6f8,#22bdd6);color:#04222b;font-family:inherit;font-size:1.2rem;font-weight:700}
+button:disabled{opacity:.6}#m{min-height:1.7em;margin:14px 0 0;color:#ffd08a}
+.go form,.go .t{display:none}
+</style></head>
+<body class="go"><main><img src="icon-192.png" alt=""><h1>千錘百練 <span>Pro</span></h1><p class="t">這個版本需要通行碼。輸入一次，這支手機之後會直接打開。</p>
+<form><label for="c">通行碼</label><input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX"><button>打開</button></form><p id="m" role="status">開啟中…</p></main>
+<script>
+(function(){
+var LK='hammer-pro-key',S=crypto.subtle,B=document.body,M=document.getElementById('m'),F=document.querySelector('form'),I=document.getElementById('c'),app=null;
+function u8(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function b64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function norm(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function net(e){return Object.assign(new Error('net'),{net:1,cause:e})}
+function load(){return app||(app=fetch('app.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(e){app=null;throw net(e)}))}
+// 內容金鑰 → 解開整個 App，直接在這一頁打開
+function open(raw){return load().then(function(b){return S.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))})}).then(function(h){
+  try{localStorage.setItem(LK,b64(raw))}catch(e){}
+  var t=new TextDecoder().decode(h);document.open();document.write(t);document.close()})}
+// 通行碼 → 內容金鑰；每個人一組，試到解得開的那一組
+function key(code){return fetch('keys.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){throw net(e)}).then(function(K){
+  return S.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']).then(function(p){return S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u8(K.salt),iterations:K.n},p,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(w){
+    return K.k.reduce(function(q,e){return q.catch(function(){return S.decrypt({name:'AES-GCM',iv:u8(e[0])},w,u8(e[1]))})},Promise.reject())})})}
+function ask(m){B.className='';M.textContent=m||''}
+function use(code){B.className='go';M.textContent='開啟中…';return key(code).then(open).catch(function(e){ask(e&&e.net?'連不上網路，請再試一次。':'通行碼不對，請再確認一次。');I.value=code})}
+F.addEventListener('submit',function(e){e.preventDefault();var c=norm(I.value);if(!c){ask('請輸入通行碼。');I.focus();return}use(c)});
+var h=norm(location.hash.slice(1)),old=get(LK);if(h)history.replaceState(null,'',location.pathname+location.search);
+if(old)open(u8(old)).catch(function(e){if(e&&e.net)return ask('連不上網路，請再試一次。');if(h)return use(h);try{localStorage.removeItem(LK)}catch(x){}ask('請重新輸入通行碼。')});else if(h)use(h);else ask();
+})();
+</script></body></html>
