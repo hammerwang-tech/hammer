@@ -1,4 +1,4 @@
-var C='hammertest-2.54',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png'];
+var C='hammertest-2.55',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('hammertest-')===0&&x.indexOf('hammertest-mp-')!==0&&x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return clients.claim()}))});
 var MP='hammertest-mp-1.4.0'; // 辨識檔案很大又不會變：先用快取，App 換版也不重新下載
