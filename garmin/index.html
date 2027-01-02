@@ -39,11 +39,27 @@ function list_(since) {
     a = get_(&#x27;/activitylist-service/activities/search/activities?start=&#x27; + n * 100 + &#x27;&amp;limit=100&amp;startDate=&#x27; + since);
     a.forEach(function (x) {
       var z = [1, 2, 3, 4, 5].map(function (i) { return Math.round(x[&#x27;hrTimeInZone_&#x27; + i] || 0); });
-      o.push({ id: String(x.activityId), k: (x.activityType || {}).typeKey || &#x27;&#x27;, n: x.activityName || &#x27;&#x27;, t: x.startTimeLocal, s: Math.round(x.duration || 0), hr: Math.round(x.averageHR || 0), mx: Math.round(x.maxHR || 0), cal: Math.round(x.calories || 0), z: z });
+      o.push({ id: String(x.activityId), k: (x.activityType || {}).typeKey || &#x27;&#x27;, n: x.activityName || &#x27;&#x27;, t: x.startTimeLocal, s: Math.round(x.duration || 0), hr: Math.round(x.averageHR || 0), mx: Math.round(x.maxHR || 0), cal: Math.round(x.calories || 0), l: Math.round(x.activityTrainingLoad || 0), z: z,
+        te: x.aerobicTrainingEffect, an: x.anaerobicTrainingEffect, db: x.differenceBodyBattery, st: x.steps, di: Math.round(x.distance || 0), se: x.activeSets, re: x.totalReps });
     });
     n++;
   } while (a.length === 100 &amp;&amp; n &lt; 4);
   return o;
+}
+// 每天的恢復資料：靜止心率、身體能量、壓力、睡眠、心率變異。缺哪一項就少哪一項，不會整個失敗
+function hm_(v) { var m = /[T ](\d\d):(\d\d)/.exec(String(v)); if (m) return m[1] * 60 + +m[2]; v = +v; return v &gt; 1e11 ? Math.floor(v / 6e4) % 1440 : null; }
+function zones_() {
+  try { var a = [].concat(get_(&#x27;/biometric-service/heartRateZones/v2&#x27;)), x = a.filter(function (q) { return q.sport === &#x27;DEFAULT&#x27;; })[0] || a[0]; return x &amp;&amp; x.zone1Floor ? [x.zone1Floor, x.zone2Floor, x.zone3Floor, x.zone4Floor, x.zone5Floor, x.maxHeartRateUsed] : null; } catch (e) { if (/key|busy/.test(e.message)) throw e; return null; }
+}
+function health_(from, to) {
+  var D = {}, bad = 0, f = function (t) { return new Date(t).toISOString().slice(0, 10); }, day = function (d) { return D[d] || (D[d] = {}); };
+  for (var a = Date.parse(from), z = Math.min(Date.parse(to), a + 92 * 864e5); a &lt;= z; a += 28 * 864e5) {
+    var s = f(a), e = f(Math.min(z, a + 27 * 864e5));
+    try { (get_(&#x27;/usersummary-service/v2/dailysummaries?startDate=&#x27; + s + &#x27;&amp;endDate=&#x27; + e).data || []).forEach(function (x) { var o = day(x.calendarDate), h = x.heartRate || {}, b = x.bodyBattery || {}; o.r = h.restingValue; o.b = b.maxValue; o.bl = b.latestValue; o.s = (x.stress || {}).avgLevel; var i = x.intensityMinutes || {}; o.mo = i.moderate; o.vi = i.vigorous; o.ch = b.chargedValue; o.dr = b.drainedValue; o.st = ((x.movement || {}).steps || {}).value; }); } catch (x) { if (/key|busy/.test(x.message)) throw x; bad++; }
+    try { get_(&#x27;/sleep-service/sleep/dailySleepSummariesByDate?startDate=&#x27; + s + &#x27;&amp;endDate=&#x27; + e).forEach(function (x) { if (!x.sleepTimeSeconds) return; var o = day(x.calendarDate); o.sl = x.sleepTimeSeconds; o.sc = ((x.sleepScores || {}).overall || {}).value; o.dp = x.deepSleepSeconds; o.lt = x.lightSleepSeconds; o.rm = x.remSleepSeconds; o.aw = x.awakeSleepSeconds; o.ac = x.awakeCount; o.sh = x.avgHeartRate; o.nd = (x.sleepNeed || {}).actual; var p = hm_(x.sleepStartTimestampLocal), w = hm_(x.sleepEndTimestampLocal); if (p != null) o.be = (p + 720) % 1440; if (w != null) o.wk = w; }); } catch (x) { if (/key|busy/.test(x.message)) throw x; bad++; }
+    try { (get_(&#x27;/hrv-service/hrv/daily/&#x27; + s + &#x27;/&#x27; + e).hrvSummaries || []).forEach(function (x) { var o = day(x.calendarDate), b = x.baseline || {}; o.h = x.lastNightAvg; o.hw = x.weeklyAvg; o.lo = b.balancedLow; o.hi = b.balancedUpper; }); } catch (x) { if (/key|busy/.test(x.message)) throw x; bad++; }
+  }
+  return { d: D, bad: bad };
 }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function doPost(e) {
@@ -51,7 +67,9 @@ function doPost(e) {
     var q = JSON.parse(e.postData.contents), c = P_().getProperty(&#x27;CODE&#x27;);
     if (!c || q.c !== c) return out_({ err: &#x27;code&#x27; });
     if (!/^\d{4}-\d\d-\d\d$/.test(q.since)) return out_({ err: &#x27;garmin&#x27; });
-    return out_({ ok: 1, list: list_(q.since) });
+    var o = { ok: 1, v: 2, list: list_(q.since) };
+    if (/^\d{4}-\d\d-\d\d$/.test(q.h) &amp;&amp; /^\d{4}-\d\d-\d\d$/.test(q.to)) { o.h = health_(q.h, q.to); o.zf = zones_(); }
+    return out_(o);
   } catch (x) { return out_({ err: /^(key|busy|garmin)$/.test(x.message) ? x.message : &#x27;garmin&#x27; }); }
 }
 // 設定網頁呼叫：先向 Garmin 確認金鑰能用才存
